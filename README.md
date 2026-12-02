@@ -57,7 +57,7 @@ For automatic reload while editing, use the **Live Server** extension in VS Code
 1. In each HTML page, replace every **[WRITE HERE]** (Ctrl+F finds them).
    A comment next to each one says what belongs there.
 2. Replace **Your Name** and **YN** (initials) in the shared nav and footer of all three pages,
-   and update the footer links (GitHub, LinkedIn, email).
+   and update the LinkedIn and email links. The GitHub icon already links to this repository.
 3. Add a profile photo: save a square photo as `images/profile.jpg`. The Home and About
    pages show it automatically.
 4. Add project images as `images/project1.jpg`, `images/project2.jpg` and `images/project3.jpg`.
