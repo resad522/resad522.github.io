@@ -52,10 +52,12 @@ For automatic reload while editing, use the **Live Server** extension in VS Code
 
 ## Make it yours
 
-1. Replace **Your Name**, **YN** (initials), **Your University**, **Your Degree** and **Your City**
-   in all three HTML files.
+1. In `index.html`, replace every **[WRITE HERE]** (your name, one-line title and intro).
+   Then replace **Your Name**, **YN** (initials), **Your University**, **Your Degree** and
+   **Your City** in the other pages and in the shared footer.
 2. Update the footer links (GitHub, LinkedIn, email). They appear in all three pages.
-3. Add a profile photo: save it as `images/profile.jpg`, then replace `YN` inside each
+3. Add a profile photo: save a square photo as `images/profile.jpg`. The Home page shows it
+   automatically. To use it on the About page too, replace `YN` inside its
    `<div class="avatar">` with `<img src="images/profile.jpg" alt="Your Name">`.
 4. Replace the example projects in `projects.html` with your own. Each card's
    `data-category` (`web`, `programming`, `design`) controls which filter shows it.

@@ -12,6 +12,7 @@ document.documentElement.classList.add('js');
 
 document.addEventListener('DOMContentLoaded', function () {
   initMobileNav();
+  initProfilePhoto();
   initProjectFilter();
   initScrollReveal();
   setFooterYear();
@@ -57,6 +58,25 @@ function initMobileNav() {
   const desktop = window.matchMedia('(min-width: 768px)');
   desktop.addEventListener('change', function (event) {
     if (event.matches) setOpen(false);
+  });
+}
+
+/* --------------------------------------------------------------------------
+   Profile photo: if images/profile.jpg is missing, remove the broken image
+   so the coloured circle shows instead of a broken-image icon.
+   -------------------------------------------------------------------------- */
+function initProfilePhoto() {
+  document.querySelectorAll('.avatar img').forEach(function (img) {
+    function removeImage() {
+      img.remove();
+    }
+
+    // The image may already have failed before this code ran.
+    if (img.complete && img.naturalWidth === 0) {
+      removeImage();
+    } else {
+      img.addEventListener('error', removeImage);
+    }
   });
 }
 

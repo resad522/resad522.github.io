@@ -408,19 +408,6 @@ h3 {
   color: var(--color-muted);
 }
 
-.card-icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 1.1rem;
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: var(--color-primary);
-  background: var(--color-primary-soft);
-  border-radius: 12px;
-}
-
 /* Tags (skills, project technologies) */
 .tag-list {
   display: flex;
@@ -500,15 +487,15 @@ h3 {
 }
 
 .hero-title {
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.5rem;
   font-size: clamp(2.4rem, 6vw, 4rem);
 }
 
-.highlight {
-  color: transparent;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
-  -webkit-background-clip: text;
-  background-clip: text;
+.hero-subtitle {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+  font-weight: 600;
+  color: var(--color-primary);
 }
 
 .hero-text {
@@ -529,8 +516,8 @@ h3 {
   justify-content: center;
 }
 
-/* Round profile picture. Shows initials until you add a photo
-   (see README: put an <img> inside the .avatar div). */
+/* Round profile picture. Holds an <img> (Home) or initials (About).
+   If the photo is missing, script.js removes it and the gradient shows. */
 .avatar {
   display: grid;
   place-items: center;
@@ -559,9 +546,11 @@ h3 {
   font-size: clamp(2.75rem, 6vw, 4rem);
 }
 
+/* Photo on top on phones, photo left of the text on wider screens. */
 @media (min-width: 860px) {
   .hero-inner {
-    grid-template-columns: 1.4fr 1fr;
+    grid-template-columns: auto 1fr;
+    gap: 4rem;
   }
 }
 
