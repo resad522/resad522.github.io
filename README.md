@@ -11,7 +11,7 @@ so it can be hosted for free on **GitHub Pages**.
 | Page | File | Contents |
 | --- | --- | --- |
 | Home | `index.html` | Introduction, what I do, link to projects |
-| About | `about.html` | Bio, quick facts, skills, education timeline |
+| About | `about.html` | Background & education, skills, activities & experience |
 | Projects | `projects.html` | Project cards with category filters |
 
 All pages share the same navigation bar (Home, About, Projects) and footer.
@@ -52,13 +52,12 @@ For automatic reload while editing, use the **Live Server** extension in VS Code
 
 ## Make it yours
 
-1. In `index.html`, replace every **[WRITE HERE]** (your name, one-line title and intro).
-   Then replace **Your Name**, **YN** (initials), **Your University**, **Your Degree** and
-   **Your City** in the other pages and in the shared footer.
-2. Update the footer links (GitHub, LinkedIn, email). They appear in all three pages.
-3. Add a profile photo: save a square photo as `images/profile.jpg`. The Home page shows it
-   automatically. To use it on the About page too, replace `YN` inside its
-   `<div class="avatar">` with `<img src="images/profile.jpg" alt="Your Name">`.
+1. In `index.html` and `about.html`, replace every **[WRITE HERE]** (Ctrl+F finds them).
+   A comment next to each one says what belongs there.
+2. Replace **Your Name** and **YN** (initials) in the shared nav and footer of all three pages,
+   and update the footer links (GitHub, LinkedIn, email).
+3. Add a profile photo: save a square photo as `images/profile.jpg`. The Home and About
+   pages show it automatically.
 4. Replace the example projects in `projects.html` with your own. Each card's
    `data-category` (`web`, `programming`, `design`) controls which filter shows it.
 5. To change the colour scheme, edit the variables at the top of `css/style.css`
