@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="About Your Name: background, skills and education.">
-  <title>About | Your Name</title>
+  <!-- Replace each [WRITE HERE] on this page (Ctrl+F finds them all). -->
+  <meta name="description" content="About [WRITE HERE]: background, education, skills, activities and experience.">
+  <title>About | [WRITE HERE]</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js"></script>
@@ -34,106 +35,154 @@
       <div class="container">
         <span class="eyebrow">About me</span>
         <h1 class="page-title">A little about me</h1>
-        <p class="page-lead">Who I am, what I'm studying and what I'm learning to do.</p>
+        <!-- One sentence that sums you up -->
+        <p class="page-lead">[WRITE HERE]</p>
       </div>
     </header>
 
-    <!-- Intro -->
-    <section class="section">
-      <div class="container about-intro reveal">
-        <!-- To use a photo: replace "YN" with <img src="images/profile.jpg" alt="Your Name"> -->
-        <div class="avatar avatar-sm" aria-hidden="true">YN</div>
-        <div>
-          <div class="prose">
-            <p>
-              Hi! I'm <strong>Your Name</strong>, a student at <strong>Your University</strong>
-              studying <strong>Your Degree</strong>. Write two or three sentences here about
-              where you're from and what got you interested in technology.
-            </p>
-            <p>
-              In SITE 1101 I'm learning the foundations of information technology and how
-              websites are built and published. This portfolio is one of my course projects:
-              I built it from scratch with HTML, CSS and JavaScript and host it on GitHub Pages.
-            </p>
-            <p>
-              Outside of class I enjoy your hobbies here. Mention anything that makes you
-              you: sports, music, volunteering, languages you speak.
-            </p>
+    <!-- ===== Background & Education ===== -->
+    <section class="section" aria-labelledby="background-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Who I am</span>
+          <h2 class="section-title" id="background-title">Background &amp; Education</h2>
+        </div>
+
+        <div class="about-intro reveal">
+          <!-- Same photo as the Home page: images/profile.jpg -->
+          <div class="avatar avatar-sm">
+            <img src="images/profile.jpg" alt="Photo of [WRITE HERE]" width="220" height="220">
           </div>
-          <ul class="fact-list">
-            <li class="fact"><span class="fact-label">University</span><span class="fact-value">Your University</span></li>
-            <li class="fact"><span class="fact-label">Studying</span><span class="fact-value">Your Degree</span></li>
-            <li class="fact"><span class="fact-label">Based in</span><span class="fact-value">Your City</span></li>
-            <li class="fact"><span class="fact-label">Course</span><span class="fact-value">SITE 1101</span></li>
-          </ul>
+          <div>
+            <div class="prose">
+              <!-- Where you're from, how you got interested in your field -->
+              <p>[WRITE HERE]</p>
+              <!-- What you're studying now and what you want to do next -->
+              <p>[WRITE HERE]</p>
+            </div>
+            <ul class="fact-list">
+              <li class="fact"><span class="fact-label">University</span><span class="fact-value">[WRITE HERE]</span></li>
+              <li class="fact"><span class="fact-label">Major</span><span class="fact-value">[WRITE HERE]</span></li>
+              <li class="fact"><span class="fact-label">Year of study</span><span class="fact-value">[WRITE HERE]</span></li>
+              <li class="fact"><span class="fact-label">Based in</span><span class="fact-value">[WRITE HERE]</span></li>
+            </ul>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Skills -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Skills</span>
-          <h2 class="section-title">What I work with</h2>
-          <p class="section-lead">Tools and skills I've been practising, and keep adding to.</p>
-        </div>
-        <div class="grid reveal">
-          <article class="card">
-            <h3>Languages</h3>
-            <ul class="tag-list">
-              <li class="tag">HTML5</li>
-              <li class="tag">CSS3</li>
-              <li class="tag">JavaScript</li>
-              <li class="tag">Python</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Tools</h3>
-            <ul class="tag-list">
-              <li class="tag">Git</li>
-              <li class="tag">GitHub</li>
-              <li class="tag">VS Code</li>
-              <li class="tag">Chrome DevTools</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Soft skills</h3>
-            <ul class="tag-list">
-              <li class="tag">Teamwork</li>
-              <li class="tag">Communication</li>
-              <li class="tag">Time management</li>
-              <li class="tag">Problem solving</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Education</span>
-          <h2 class="section-title">Where I've been</h2>
-        </div>
+        <h3 class="subsection-title reveal">Education</h3>
+        <!-- Most recent first. Copy an <li> block to add more. -->
         <ol class="timeline reveal">
           <li class="timeline-item">
-            <span class="timeline-date">Fall 2026</span>
-            <h3>SITE 1101</h3>
-            <p>Learned the basics of IT, web technologies and version control, and built and published this portfolio.</p>
+            <span class="timeline-date">[WRITE HERE]</span><!-- e.g. 2025 – Present -->
+            <h4>[WRITE HERE]</h4><!-- Degree and university -->
+            <p>[WRITE HERE]</p><!-- Key courses, clubs, achievements -->
           </li>
           <li class="timeline-item">
-            <span class="timeline-date">20XX &ndash; Present</span>
-            <h3>Your Degree, Your University</h3>
-            <p>Describe your programme and any courses, clubs or achievements you're proud of.</p>
-          </li>
-          <li class="timeline-item">
-            <span class="timeline-date">20XX</span>
-            <h3>Your High School</h3>
-            <p>Graduated. Add a highlight such as a subject you excelled in or an award.</p>
+            <span class="timeline-date">[WRITE HERE]</span><!-- e.g. 2021 – 2025 -->
+            <h4>[WRITE HERE]</h4><!-- High school -->
+            <p>[WRITE HERE]</p><!-- Favourite subjects, awards, final results -->
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section class="section section-alt" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">What I can do</span>
+          <h2 class="section-title" id="skills-title">Skills</h2>
+          <p class="section-lead">[WRITE HERE]</p>
+        </div>
+        <!-- One skill per <li class="tag">. Add or remove tags as needed. -->
+        <div class="grid reveal">
+          <article class="card">
+            <h3>Technical skills</h3><!-- e.g. HTML, CSS, JavaScript, Python -->
+            <ul class="tag-list">
+              <li class="tag">[WRITE HERE]</li>
+              <li class="tag">[WRITE HERE]</li>
+              <li class="tag">[WRITE HERE]</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Tools &amp; software</h3><!-- e.g. Git, GitHub, VS Code, Excel, Figma -->
+            <ul class="tag-list">
+              <li class="tag">[WRITE HERE]</li>
+              <li class="tag">[WRITE HERE]</li>
+              <li class="tag">[WRITE HERE]</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Languages</h3><!-- Spoken languages and level, e.g. English (C1) -->
+            <ul class="tag-list">
+              <li class="tag">[WRITE HERE]</li>
+              <li class="tag">[WRITE HERE]</li>
+              <li class="tag">[WRITE HERE]</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Soft skills</h3><!-- e.g. teamwork, public speaking, time management -->
+            <ul class="tag-list">
+              <li class="tag">[WRITE HERE]</li>
+              <li class="tag">[WRITE HERE]</li>
+              <li class="tag">[WRITE HERE]</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Activities & Experience ===== -->
+    <section class="section" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Beyond the classroom</span>
+          <h2 class="section-title" id="experience-title">Activities &amp; Experience</h2>
+          <p class="section-lead">[WRITE HERE]</p>
+        </div>
+        <!--
+          Include things from outside this course too: clubs, volunteering, jobs or
+          internships, competitions, sports, personal projects, events you organised.
+          Copy an <article> block to add more; delete any you don't need.
+        -->
+        <div class="grid reveal">
+          <article class="card">
+            <div class="card-meta">
+              <span class="tag">[WRITE HERE]</span><!-- Type, e.g. Club, Volunteering, Work -->
+              <span>[WRITE HERE]</span><!-- Dates, e.g. Sep 2025 – Present -->
+            </div>
+            <h3>[WRITE HERE]</h3><!-- Your role, e.g. Member, Volunteer, Intern -->
+            <p class="card-org">[WRITE HERE]</p><!-- Organisation or event -->
+            <p>[WRITE HERE]</p><!-- What you did and what you learned -->
+          </article>
+          <article class="card">
+            <div class="card-meta">
+              <span class="tag">[WRITE HERE]</span>
+              <span>[WRITE HERE]</span>
+            </div>
+            <h3>[WRITE HERE]</h3>
+            <p class="card-org">[WRITE HERE]</p>
+            <p>[WRITE HERE]</p>
+          </article>
+          <article class="card">
+            <div class="card-meta">
+              <span class="tag">[WRITE HERE]</span>
+              <span>[WRITE HERE]</span>
+            </div>
+            <h3>[WRITE HERE]</h3>
+            <p class="card-org">[WRITE HERE]</p>
+            <p>[WRITE HERE]</p>
+          </article>
+          <article class="card">
+            <div class="card-meta">
+              <span class="tag">Course project</span>
+              <span>[WRITE HERE]</span>
+            </div>
+            <h3>Personal portfolio website</h3>
+            <p class="card-org">SITE 1101</p>
+            <p>[WRITE HERE]</p><!-- What you built and what you learned (HTML, CSS, JS, Git, GitHub Pages) -->
+          </article>
+        </div>
       </div>
     </section>
 

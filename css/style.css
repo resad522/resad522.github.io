@@ -614,7 +614,30 @@ h3 {
   }
 }
 
-/* Timeline (education and milestones) */
+/* Smaller heading inside a section, e.g. "Education" */
+.subsection-title {
+  margin: 3.5rem 0 1.5rem;
+  font-size: 1.4rem;
+}
+
+/* Activity / experience cards: type tag and dates above the title */
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-bottom: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.card .card-org {
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Timeline (education) */
 .timeline {
   position: relative;
   max-width: 760px;
@@ -660,7 +683,7 @@ h3 {
   color: var(--color-primary);
 }
 
-.timeline-item h3 {
+.timeline-item h4 {
   margin: 0.2rem 0 0.35rem;
   font-size: 1.15rem;
 }
