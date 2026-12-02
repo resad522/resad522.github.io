@@ -761,8 +761,30 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   gap: 1.25rem;
+  align-items: center;
   padding: 0;
   list-style: none;
+}
+
+/* Round icon link (GitHub). The SVG uses currentColor, so it follows the text colour. */
+.footer-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.footer-icon:hover,
+.footer-icon:focus-visible {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
 }
 
 .footer-links a {
