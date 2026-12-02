@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projects by Your Name: course assignments and personal web projects.">
+  <title>Projects | Your Name</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Navigation (same on every page) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-logo" href="index.html">YN<span>.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="page-header">
+      <div class="container">
+        <span class="eyebrow">Portfolio</span>
+        <h1 class="page-title">Projects</h1>
+        <p class="page-lead">A selection of course assignments and personal projects. Use the filters to browse by type.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web</button>
+          <button class="filter-btn" type="button" data-filter="programming" aria-pressed="false">Programming</button>
+          <button class="filter-btn" type="button" data-filter="design" aria-pressed="false">Design</button>
+        </div>
+        <p class="visually-hidden" id="filter-status" aria-live="polite"></p>
+
+        <!--
+          Example projects: replace them with your own.
+          data-category decides which filter shows the card: web, programming, design
+          (separate several with spaces). To show a screenshot, put
+          <img src="images/your-screenshot.png" alt=""> inside .project-thumb.
+        -->
+        <div class="grid reveal">
+          <article class="project-card" data-category="web">
+            <div class="project-thumb thumb-1" aria-hidden="true">&lt;/&gt;</div>
+            <div class="project-body">
+              <h3>Personal Portfolio Website</h3>
+              <p>This site: a responsive multi-page portfolio built with semantic HTML, Flexbox and Grid, and vanilla JavaScript, hosted on GitHub Pages.</p>
+              <ul class="tag-list">
+                <li class="tag">HTML</li>
+                <li class="tag">CSS</li>
+                <li class="tag">JavaScript</li>
+              </ul>
+              <ul class="project-links">
+                <li><a href="index.html">Live site</a></li>
+                <li><a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener noreferrer">Source code</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <div class="project-thumb thumb-2" aria-hidden="true">&check;</div>
+            <div class="project-body">
+              <h3>To-Do List App</h3>
+              <p>Add, complete and delete tasks. The list is saved in the browser with localStorage, so it's still there after a refresh.</p>
+              <ul class="tag-list">
+                <li class="tag">JavaScript</li>
+                <li class="tag">DOM</li>
+                <li class="tag">localStorage</li>
+              </ul>
+              <ul class="project-links">
+                <li><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">Source code</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="programming">
+            <div class="project-thumb thumb-3" aria-hidden="true">?</div>
+            <div class="project-body">
+              <h3>Number Guessing Game</h3>
+              <p>A small game that picks a random number and gives "higher" or "lower" hints while counting your attempts.</p>
+              <ul class="tag-list">
+                <li class="tag">JavaScript</li>
+                <li class="tag">Logic</li>
+              </ul>
+              <ul class="project-links">
+                <li><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">Source code</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="programming">
+            <div class="project-thumb thumb-4" aria-hidden="true">A+</div>
+            <div class="project-body">
+              <h3>Grade Calculator</h3>
+              <p>A Python program that calculates weighted course averages and converts them into letter grades.</p>
+              <ul class="tag-list">
+                <li class="tag">Python</li>
+              </ul>
+              <ul class="project-links">
+                <li><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">Source code</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="design">
+            <div class="project-thumb thumb-5" aria-hidden="true">Aa</div>
+            <div class="project-body">
+              <h3>Landing Page Redesign</h3>
+              <p>A mobile-first redesign of a landing page, focused on clear typography, consistent spacing and accessible colour contrast.</p>
+              <ul class="tag-list">
+                <li class="tag">UI design</li>
+                <li class="tag">CSS</li>
+              </ul>
+              <ul class="project-links">
+                <li><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">Source code</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="web design">
+            <div class="project-thumb thumb-6" aria-hidden="true">&#9680;</div>
+            <div class="project-body">
+              <h3>Colour Palette Generator</h3>
+              <p>Generates random colour palettes and copies a colour's hex code to the clipboard with one click.</p>
+              <ul class="tag-list">
+                <li class="tag">JavaScript</li>
+                <li class="tag">CSS</li>
+              </ul>
+              <ul class="project-links">
+                <li><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">Source code</a></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Your Name &middot; Built for SITE 1101</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:you@example.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

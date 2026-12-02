@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About Your Name: background, skills and education.">
+  <title>About | Your Name</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Navigation (same on every page) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-logo" href="index.html">YN<span>.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="page-header">
+      <div class="container">
+        <span class="eyebrow">About me</span>
+        <h1 class="page-title">A little about me</h1>
+        <p class="page-lead">Who I am, what I'm studying and what I'm learning to do.</p>
+      </div>
+    </header>
+
+    <!-- Intro -->
+    <section class="section">
+      <div class="container about-intro reveal">
+        <!-- To use a photo: replace "YN" with <img src="images/profile.jpg" alt="Your Name"> -->
+        <div class="avatar avatar-sm" aria-hidden="true">YN</div>
+        <div>
+          <div class="prose">
+            <p>
+              Hi! I'm <strong>Your Name</strong>, a student at <strong>Your University</strong>
+              studying <strong>Your Degree</strong>. Write two or three sentences here about
+              where you're from and what got you interested in technology.
+            </p>
+            <p>
+              In SITE 1101 I'm learning the foundations of information technology and how
+              websites are built and published. This portfolio is one of my course projects:
+              I built it from scratch with HTML, CSS and JavaScript and host it on GitHub Pages.
+            </p>
+            <p>
+              Outside of class I enjoy your hobbies here. Mention anything that makes you
+              you: sports, music, volunteering, languages you speak.
+            </p>
+          </div>
+          <ul class="fact-list">
+            <li class="fact"><span class="fact-label">University</span><span class="fact-value">Your University</span></li>
+            <li class="fact"><span class="fact-label">Studying</span><span class="fact-value">Your Degree</span></li>
+            <li class="fact"><span class="fact-label">Based in</span><span class="fact-value">Your City</span></li>
+            <li class="fact"><span class="fact-label">Course</span><span class="fact-value">SITE 1101</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Skills</span>
+          <h2 class="section-title">What I work with</h2>
+          <p class="section-lead">Tools and skills I've been practising, and keep adding to.</p>
+        </div>
+        <div class="grid reveal">
+          <article class="card">
+            <h3>Languages</h3>
+            <ul class="tag-list">
+              <li class="tag">HTML5</li>
+              <li class="tag">CSS3</li>
+              <li class="tag">JavaScript</li>
+              <li class="tag">Python</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Tools</h3>
+            <ul class="tag-list">
+              <li class="tag">Git</li>
+              <li class="tag">GitHub</li>
+              <li class="tag">VS Code</li>
+              <li class="tag">Chrome DevTools</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Soft skills</h3>
+            <ul class="tag-list">
+              <li class="tag">Teamwork</li>
+              <li class="tag">Communication</li>
+              <li class="tag">Time management</li>
+              <li class="tag">Problem solving</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Education</span>
+          <h2 class="section-title">Where I've been</h2>
+        </div>
+        <ol class="timeline reveal">
+          <li class="timeline-item">
+            <span class="timeline-date">Fall 2026</span>
+            <h3>SITE 1101</h3>
+            <p>Learned the basics of IT, web technologies and version control, and built and published this portfolio.</p>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-date">20XX &ndash; Present</span>
+            <h3>Your Degree, Your University</h3>
+            <p>Describe your programme and any courses, clubs or achievements you're proud of.</p>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-date">20XX</span>
+            <h3>Your High School</h3>
+            <p>Graduated. Add a highlight such as a subject you excelled in or an award.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="section">
+      <div class="container">
+        <div class="cta reveal">
+          <h2 class="section-title">Want to see my work?</h2>
+          <p>Browse the projects I've built during the course and in my own time.</p>
+          <a class="btn btn-light" href="projects.html">View projects <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Your Name &middot; Built for SITE 1101</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:you@example.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
