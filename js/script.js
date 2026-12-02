@@ -6,14 +6,13 @@
    ========================================================================== */
 
 // Tell the CSS that JavaScript is available. JS-only features (the collapsible
-// mobile menu, project filters, scroll animations) are styled under ".js", so
+// mobile menu, scroll animations) are styled under ".js", so
 // the site still works, with everything visible, if JavaScript is turned off.
 document.documentElement.classList.add('js');
 
 document.addEventListener('DOMContentLoaded', function () {
   initMobileNav();
-  initProfilePhoto();
-  initProjectFilter();
+  initImageFallbacks();
   initScrollReveal();
   setFooterYear();
 });
@@ -62,11 +61,11 @@ function initMobileNav() {
 }
 
 /* --------------------------------------------------------------------------
-   Profile photo: if images/profile.jpg is missing, remove the broken image
-   so the coloured circle shows instead of a broken-image icon.
+   Missing images: if the profile photo or a project image can't be loaded,
+   remove it so the coloured background shows instead of a broken-image icon.
    -------------------------------------------------------------------------- */
-function initProfilePhoto() {
-  document.querySelectorAll('.avatar img').forEach(function (img) {
+function initImageFallbacks() {
+  document.querySelectorAll('.avatar img, .project-thumb img').forEach(function (img) {
     function removeImage() {
       img.remove();
     }
@@ -77,41 +76,6 @@ function initProfilePhoto() {
     } else {
       img.addEventListener('error', removeImage);
     }
-  });
-}
-
-/* --------------------------------------------------------------------------
-   Project filter (projects.html only)
-   Each button has data-filter="all|web|programming|design".
-   Each card has data-category with one or more of those words.
-   -------------------------------------------------------------------------- */
-function initProjectFilter() {
-  const buttons = document.querySelectorAll('.filter-btn');
-  const cards = document.querySelectorAll('.project-card');
-  const status = document.getElementById('filter-status');
-  if (buttons.length === 0) return;
-
-  buttons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      const filter = button.dataset.filter;
-      let shown = 0;
-
-      buttons.forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b === button));
-      });
-
-      cards.forEach(function (card) {
-        const categories = (card.dataset.category || '').split(' ');
-        const match = filter === 'all' || categories.includes(filter);
-        card.hidden = !match;
-        if (match) shown++;
-      });
-
-      // Announce the result to screen-reader users.
-      if (status) {
-        status.textContent = 'Showing ' + shown + (shown === 1 ? ' project' : ' projects');
-      }
-    });
   });
 }
 

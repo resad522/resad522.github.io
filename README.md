@@ -10,9 +10,9 @@ so it can be hosted for free on **GitHub Pages**.
 
 | Page | File | Contents |
 | --- | --- | --- |
-| Home | `index.html` | Introduction, what I do, link to projects |
+| Home | `index.html` | Profile photo, name, one-line title, short intro |
 | About | `about.html` | Background & education, skills, activities & experience |
-| Projects | `projects.html` | Project cards with category filters |
+| Projects | `projects.html` | Project cards with image, title and description |
 
 All pages share the same navigation bar (Home, About, Projects) and footer.
 
@@ -21,7 +21,7 @@ All pages share the same navigation bar (Home, About, Projects) and footer.
 - Responsive layout (mobile, tablet, desktop) using CSS Grid and Flexbox
 - Sticky navigation bar that collapses into a hamburger menu on small screens
 - Current page highlighted in the navigation
-- Project filter (All / Web / Programming / Design)
+- Project cards in a grid that rearranges itself as you add more
 - Fade-in animations on scroll, turned off for visitors who prefer reduced motion
 - Accessible: semantic HTML, skip link, keyboard-friendly menu, visible focus styles
 - Still usable with JavaScript turned off
@@ -38,9 +38,11 @@ my-website/
 ├── css/
 │   └── style.css     All styles (colours and sizes are variables at the top)
 ├── js/
-│   └── script.js     Mobile menu, project filter, scroll animations, footer year
+│   └── script.js     Mobile menu, missing-image fallback, scroll animations, footer year
 ├── images/
-│   └── favicon.svg   Browser tab icon (add your photo and screenshots here)
+│   ├── favicon.svg   Browser tab icon
+│   ├── profile.jpg   Your photo (add it)
+│   └── project1.jpg  Project images: project1.jpg, project2.jpg, ... (add them)
 └── README.md
 ```
 
@@ -52,14 +54,16 @@ For automatic reload while editing, use the **Live Server** extension in VS Code
 
 ## Make it yours
 
-1. In `index.html` and `about.html`, replace every **[WRITE HERE]** (Ctrl+F finds them).
+1. In each HTML page, replace every **[WRITE HERE]** (Ctrl+F finds them).
    A comment next to each one says what belongs there.
 2. Replace **Your Name** and **YN** (initials) in the shared nav and footer of all three pages,
    and update the footer links (GitHub, LinkedIn, email).
 3. Add a profile photo: save a square photo as `images/profile.jpg`. The Home and About
    pages show it automatically.
-4. Replace the example projects in `projects.html` with your own. Each card's
-   `data-category` (`web`, `programming`, `design`) controls which filter shows it.
+4. Add project images as `images/project1.jpg`, `images/project2.jpg` and `images/project3.jpg`.
+   Any size works: they are cropped to the same 16:9 shape. To add a project, save its image as
+   `images/project4.jpg`, copy one `<article class="project-card">` block in `projects.html`,
+   paste it after the last one and change the image, title and description.
 5. To change the colour scheme, edit the variables at the top of `css/style.css`
    (for example `--color-primary`).
 
