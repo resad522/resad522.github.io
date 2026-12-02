@@ -1,95 +1,67 @@
-# Personal Portfolio Website (SITE 1101)
+# Personal Portfolio Website
 
-A responsive, three-page personal portfolio built for the SITE 1101 course.
-It uses only **HTML, CSS and vanilla JavaScript**, with no frameworks, build tools or backend,
-so it can be hosted for free on **GitHub Pages**.
+My personal portfolio website, built for the **SITE 1101** course. It introduces who I am,
+my background and skills, and the projects I have worked on, both in this course and outside it.
 
-**Live site:** https://your-username.github.io/your-repo/ *(update after deploying)*
+The site is written by hand in plain HTML, CSS and JavaScript, with no frameworks, libraries,
+build tools or backend, and is hosted for free on GitHub Pages.
+
+## Live site
+
+**https://resad522.github.io**
 
 ## Pages
 
-| Page | File | Contents |
+| Page | File | What it shows |
 | --- | --- | --- |
-| Home | `index.html` | Profile photo, name, one-line title, short intro |
-| About | `about.html` | Background & education, skills, activities & experience |
-| Projects | `projects.html` | Project cards with image, title and description |
+| Home | `index.html` | Profile photo, name, a one-line title and a short introduction |
+| About | `about.html` | Background & Education, Skills, and Activities & Experience |
+| Projects | `projects.html` | Project cards, each with an image, a title and a description |
 
-All pages share the same navigation bar (Home, About, Projects) and footer.
+Every page shares the same navigation bar (Home, About, Projects) and the same footer,
+which includes a GitHub icon linking to this repository.
 
-## Features
+The layout is responsive: on phones the navigation collapses into a menu button, and the
+cards rearrange from three columns down to one.
 
-- Responsive layout (mobile, tablet, desktop) using CSS Grid and Flexbox
-- Sticky navigation bar that collapses into a hamburger menu on small screens
-- Current page highlighted in the navigation
-- Project cards in a grid that rearranges itself as you add more
-- Fade-in animations on scroll, turned off for visitors who prefer reduced motion
-- Accessible: semantic HTML, skip link, keyboard-friendly menu, visible focus styles
-- Still usable with JavaScript turned off
-- All styles in one file, all scripts in one file, no inline CSS or JS
-- Relative paths everywhere, so the site works locally and on GitHub Pages
-
-## File structure
+## Folder structure
 
 ```
-my-website/
-├── index.html        Home page
-├── about.html        About page
-├── projects.html     Projects page
+resad522.github.io/
+├── index.html          Home page
+├── about.html          About page
+├── projects.html       Projects page
 ├── css/
-│   └── style.css     All styles (colours and sizes are variables at the top)
+│   └── style.css       All styles for every page
 ├── js/
-│   └── script.js     Mobile menu, missing-image fallback, scroll animations, footer year
+│   └── script.js       All scripts for every page
 ├── images/
-│   ├── favicon.svg   Browser tab icon
-│   ├── profile.jpg   Your photo (add it)
-│   └── project1.jpg  Project images: project1.jpg, project2.jpg, ... (add them)
-└── README.md
+│   ├── favicon.svg     Browser tab icon
+│   ├── profile.jpg     Profile photo (Home and About)
+│   ├── project1.jpg    Image for Project 1
+│   ├── project2.jpg    Image for Hour of Code
+│   └── project3.jpg    Image for Robotics
+└── README.md           This file
 ```
 
-## Run it locally
+All styles live in `css/style.css` and all scripts in `js/script.js`; there is no inline CSS
+or JavaScript in the HTML. Every link and file path is relative, so the site works the same
+when opened from the folder and when served from GitHub Pages.
 
-No installation needed: open `index.html` in a browser.
-For automatic reload while editing, use the **Live Server** extension in VS Code
-(right-click `index.html` and choose **Open with Live Server**).
+## Technologies used
 
-## Make it yours
-
-1. In each HTML page, replace every **[WRITE HERE]** (Ctrl+F finds them).
-   A comment next to each one says what belongs there.
-2. Replace **Your Name** and **YN** (initials) in the shared nav and footer of all three pages,
-   and update the LinkedIn and email links. The GitHub icon already links to this repository.
-3. Add a profile photo: save a square photo as `images/profile.jpg`. The Home and About
-   pages show it automatically.
-4. Add project images as `images/project1.jpg`, `images/project2.jpg` and `images/project3.jpg`.
-   Any size works: they are cropped to the same 16:9 shape. To add a project, save its image as
-   `images/project4.jpg`, copy one `<article class="project-card">` block in `projects.html`,
-   paste it after the last one and change the image, title and description.
-5. To change the colour scheme, edit the variables at the top of `css/style.css`
-   (for example `--color-primary`).
-
-## Deploy to GitHub Pages
-
-1. Create a new public repository on GitHub and push this folder to it:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial website structure"
-   git branch -M main
-   git remote add origin https://github.com/your-username/your-repo.git
-   git push -u origin main
-   ```
-2. On GitHub, open the repository's **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then **Save**.
-4. After a minute or two the site is live at `https://your-username.github.io/your-repo/`.
-
-> Tip: name the repository `your-username.github.io` to publish at `https://your-username.github.io/`.
-
-## Built with
-
-- HTML5
-- CSS3 (custom properties, Grid, Flexbox, media queries)
-- JavaScript (ES6, no libraries)
+- **HTML5**: semantic page structure (`header`, `nav`, `main`, `section`, `article`, `footer`)
+  with accessibility features such as a skip link, labelled navigation and image alt text.
+- **CSS3**: custom properties (variables) for colours and sizes, Flexbox and Grid for layout,
+  media queries for the responsive design, and transitions for hover effects.
+- **JavaScript (vanilla)**: the mobile navigation menu, fade-in animations on scroll
+  (`IntersectionObserver`, turned off for visitors who prefer reduced motion), a fallback
+  for missing images, and the current year in the footer.
+- **SVG**: the browser tab icon and the GitHub icon in the footer, written directly in the
+  code instead of using an icon library.
+- **Git and GitHub**: version control and code hosting.
+- **GitHub Pages**: free static hosting for the live site.
 
 ## Author
 
-**Your Name**, SITE 1101 student
+**[WRITE HERE]**, SITE 1101
