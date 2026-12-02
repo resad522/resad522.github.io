@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Projects by Your Name: course assignments and personal web projects.">
-  <title>Projects | Your Name</title>
+  <!-- Replace each [WRITE HERE] on this page (Ctrl+F finds them all). -->
+  <meta name="description" content="Projects by [WRITE HERE]">
+  <title>Projects | [WRITE HERE]</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js"></script>
@@ -34,118 +35,60 @@
       <div class="container">
         <span class="eyebrow">Portfolio</span>
         <h1 class="page-title">Projects</h1>
-        <p class="page-lead">A selection of course assignments and personal projects. Use the filters to browse by type.</p>
+        <!-- One sentence introducing your projects -->
+        <p class="page-lead">[WRITE HERE]</p>
       </div>
     </header>
 
     <section class="section">
       <div class="container">
-        <div class="filters" role="group" aria-label="Filter projects">
-          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web</button>
-          <button class="filter-btn" type="button" data-filter="programming" aria-pressed="false">Programming</button>
-          <button class="filter-btn" type="button" data-filter="design" aria-pressed="false">Design</button>
-        </div>
-        <p class="visually-hidden" id="filter-status" aria-live="polite"></p>
-
         <!--
-          Example projects: replace them with your own.
-          data-category decides which filter shows the card: web, programming, design
-          (separate several with spaces). To show a screenshot, put
-          <img src="images/your-screenshot.png" alt=""> inside .project-thumb.
+          HOW TO ADD A PROJECT
+          1. Save its image as images/project4.jpg (then project5.jpg, ...).
+             Any size works: it is cropped to a 16:9 shape.
+          2. Copy one whole <article class="project-card"> ... </article> block
+             and paste it after the last one.
+          3. Change the image file name, the alt text, the title and the description.
+          The grid places the new card automatically.
         -->
         <div class="grid reveal">
-          <article class="project-card" data-category="web">
-            <div class="project-thumb thumb-1" aria-hidden="true">&lt;/&gt;</div>
+
+          <!-- ===== Project 1 ===== -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <img src="images/project1.jpg" alt="[WRITE HERE]" width="640" height="360">
+            </div>
             <div class="project-body">
-              <h3>Personal Portfolio Website</h3>
-              <p>This site: a responsive multi-page portfolio built with semantic HTML, Flexbox and Grid, and vanilla JavaScript, hosted on GitHub Pages.</p>
-              <ul class="tag-list">
-                <li class="tag">HTML</li>
-                <li class="tag">CSS</li>
-                <li class="tag">JavaScript</li>
-              </ul>
-              <ul class="project-links">
-                <li><a href="index.html">Live site</a></li>
-                <li><a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener noreferrer">Source code</a></li>
-              </ul>
+              <h2 class="project-title">[WRITE HERE]</h2>
+              <!-- What the project is, what you did, and what you learned -->
+              <p>[WRITE HERE]</p>
             </div>
           </article>
 
-          <article class="project-card" data-category="web">
-            <div class="project-thumb thumb-2" aria-hidden="true">&check;</div>
+          <!-- ===== Project 2 ===== -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <img src="images/project2.jpg" alt="Hour of Code project" width="640" height="360">
+            </div>
             <div class="project-body">
-              <h3>To-Do List App</h3>
-              <p>Add, complete and delete tasks. The list is saved in the browser with localStorage, so it's still there after a refresh.</p>
-              <ul class="tag-list">
-                <li class="tag">JavaScript</li>
-                <li class="tag">DOM</li>
-                <li class="tag">localStorage</li>
-              </ul>
-              <ul class="project-links">
-                <li><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">Source code</a></li>
-              </ul>
+              <h2 class="project-title">Hour of Code</h2>
+              <!-- Which activity you did, what you built, and what you learned -->
+              <p>[WRITE HERE]</p>
             </div>
           </article>
 
-          <article class="project-card" data-category="programming">
-            <div class="project-thumb thumb-3" aria-hidden="true">?</div>
+          <!-- ===== Project 3 ===== -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <img src="images/project3.jpg" alt="Robotics project" width="640" height="360">
+            </div>
             <div class="project-body">
-              <h3>Number Guessing Game</h3>
-              <p>A small game that picks a random number and gives "higher" or "lower" hints while counting your attempts.</p>
-              <ul class="tag-list">
-                <li class="tag">JavaScript</li>
-                <li class="tag">Logic</li>
-              </ul>
-              <ul class="project-links">
-                <li><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">Source code</a></li>
-              </ul>
+              <h2 class="project-title">Robotics</h2>
+              <!-- What the robot does, how you built or programmed it, and what you learned -->
+              <p>[WRITE HERE]</p>
             </div>
           </article>
 
-          <article class="project-card" data-category="programming">
-            <div class="project-thumb thumb-4" aria-hidden="true">A+</div>
-            <div class="project-body">
-              <h3>Grade Calculator</h3>
-              <p>A Python program that calculates weighted course averages and converts them into letter grades.</p>
-              <ul class="tag-list">
-                <li class="tag">Python</li>
-              </ul>
-              <ul class="project-links">
-                <li><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">Source code</a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="design">
-            <div class="project-thumb thumb-5" aria-hidden="true">Aa</div>
-            <div class="project-body">
-              <h3>Landing Page Redesign</h3>
-              <p>A mobile-first redesign of a landing page, focused on clear typography, consistent spacing and accessible colour contrast.</p>
-              <ul class="tag-list">
-                <li class="tag">UI design</li>
-                <li class="tag">CSS</li>
-              </ul>
-              <ul class="project-links">
-                <li><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">Source code</a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="web design">
-            <div class="project-thumb thumb-6" aria-hidden="true">&#9680;</div>
-            <div class="project-body">
-              <h3>Colour Palette Generator</h3>
-              <p>Generates random colour palettes and copies a colour's hex code to the clipboard with one click.</p>
-              <ul class="tag-list">
-                <li class="tag">JavaScript</li>
-                <li class="tag">CSS</li>
-              </ul>
-              <ul class="project-links">
-                <li><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">Source code</a></li>
-              </ul>
-            </div>
-          </article>
         </div>
       </div>
     </section>

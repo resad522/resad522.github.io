@@ -103,7 +103,7 @@ h3 {
   border-radius: 4px;
 }
 
-/* Make the HTML "hidden" attribute win over any display rule (used by the project filter). */
+/* Make the HTML "hidden" attribute win over any display rule. */
 [hidden] {
   display: none !important;
 }
@@ -692,42 +692,9 @@ h3 {
   color: var(--color-muted);
 }
 
-/* 9. Projects page */
-/* The filter buttons only work with JavaScript, so they only appear with it. */
-.filters {
-  display: none;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
-}
-
-.js .filters {
-  display: flex;
-}
-
-.filter-btn {
-  padding: 0.5rem 1.1rem;
-  font: inherit;
-  font-weight: 500;
-  color: var(--color-muted);
-  cursor: pointer;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  transition: color var(--transition), background-color var(--transition), border-color var(--transition);
-}
-
-.filter-btn:hover {
-  color: var(--color-primary);
-  border-color: var(--color-primary);
-}
-
-.filter-btn[aria-pressed="true"] {
-  color: #fff;
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-}
-
+/* 9. Projects page
+   Cards sit in a .grid, so a new card fills the next free spot automatically:
+   1 column on phones, 2 on tablets, 3 on wide screens. */
 .project-card {
   display: flex;
   flex-direction: column;
@@ -745,15 +712,12 @@ h3 {
   box-shadow: var(--shadow);
 }
 
-/* Thumbnail: a coloured panel with a symbol, or a screenshot if you add an <img>. */
+/* Project image: every image is cropped to the same 16:9 shape so the cards
+   line up. The gradient shows if the image file is missing. */
 .project-thumb {
-  display: grid;
-  place-items: center;
   aspect-ratio: 16 / 9;
-  font-size: 2.25rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #fff;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
 }
 
 .project-thumb img {
@@ -761,13 +725,6 @@ h3 {
   height: 100%;
   object-fit: cover;
 }
-
-.thumb-1 { background: linear-gradient(135deg, #4f46e5, #06b6d4); }
-.thumb-2 { background: linear-gradient(135deg, #059669, #34d399); }
-.thumb-3 { background: linear-gradient(135deg, #ea580c, #f59e0b); }
-.thumb-4 { background: linear-gradient(135deg, #0f172a, #475569); }
-.thumb-5 { background: linear-gradient(135deg, #db2777, #a855f7); }
-.thumb-6 { background: linear-gradient(135deg, #7c3aed, #4f46e5); }
 
 .project-body {
   display: flex;
@@ -777,27 +734,12 @@ h3 {
   padding: 1.5rem;
 }
 
-.project-body h3 {
+.project-title {
   font-size: 1.2rem;
 }
 
 .project-body p {
-  flex: 1;
   color: var(--color-muted);
-}
-
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  padding: 1rem 0 0;
-  margin-top: 0.25rem;
-  list-style: none;
-  border-top: 1px solid var(--color-border);
-}
-
-.project-links a {
-  font-weight: 600;
 }
 
 /* 10. Footer */
