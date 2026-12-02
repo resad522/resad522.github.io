@@ -1,0 +1,857 @@
+/* ==========================================================================
+   SITE 1101 Portfolio: shared stylesheet for every page
+   --------------------------------------------------------------------------
+   1. Design tokens (colours, fonts, sizes)
+   2. Base and reset
+   3. Layout helpers
+   4. Header and navigation
+   5. Buttons
+   6. Sections and headings
+   7. Home page
+   8. About page
+   9. Projects page
+   10. Footer
+   11. Scroll-reveal animation
+   12. Reduced motion
+   ========================================================================== */
+
+/* 1. Design tokens
+   Change these values to restyle the whole site. */
+:root {
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-muted: #475569;
+  --color-border: #e2e8f0;
+  --color-primary: #4f46e5;
+  --color-primary-dark: #4338ca;
+  --color-primary-soft: #eef2ff;
+  --color-accent: #06b6d4;
+  --color-footer: #0f172a;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow: 0 12px 32px -12px rgb(15 23 42 / 0.2);
+
+  --container: 1120px;
+  --header-h: 68px;
+  --transition: 200ms ease;
+}
+
+/* 2. Base and reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Make the HTML "hidden" attribute win over any display rule (used by the project filter). */
+[hidden] {
+  display: none !important;
+}
+
+/* 3. Layout helpers */
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+/* Hidden visually but still read by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  color: #fff;
+  background: var(--color-primary);
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* 4. Header and navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgb(248 250 252 / 0.85);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--header-h);
+}
+
+.nav-logo {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.nav-logo span {
+  color: var(--color-primary);
+}
+
+.nav-logo:hover {
+  text-decoration: none;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-menu a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  border-radius: var(--radius-pill);
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.nav-menu a:hover {
+  color: var(--color-text);
+  text-decoration: none;
+  background: var(--color-primary-soft);
+}
+
+/* The current page is marked with aria-current="page" in each HTML file. */
+.nav-menu a[aria-current="page"] {
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.nav-toggle {
+  display: none;
+}
+
+/* Mobile menu. The .js class comes from script.js, so without JavaScript the
+   links simply stay visible instead of being trapped behind a dead button. */
+@media (max-width: 767px) {
+  .js .nav-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0 11px;
+    cursor: pointer;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .nav-toggle-bar {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--color-text);
+    border-radius: 2px;
+    transition: transform var(--transition), opacity var(--transition);
+  }
+
+  /* Turn the three bars into an "X" while the menu is open. */
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .js .nav-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    padding: 0.75rem 1.25rem 1.25rem;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow);
+  }
+
+  .js .nav-menu.is-open {
+    display: flex;
+  }
+
+  .js .nav-menu a {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* 5. Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.4rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition), border-color var(--transition),
+    color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--color-primary);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  box-shadow: 0 10px 24px -10px rgb(79 70 229 / 0.6);
+}
+
+.btn-outline {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.btn-outline:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.btn-light {
+  color: var(--color-primary-dark);
+  background: #fff;
+}
+
+.btn-light:hover {
+  box-shadow: 0 10px 24px -10px rgb(15 23 42 / 0.4);
+}
+
+/* 6. Sections and headings */
+.section {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+
+.section-alt {
+  background: var(--color-surface);
+  border-block: 1px solid var(--color-border);
+}
+
+.section-header {
+  max-width: 640px;
+  margin-bottom: 2.5rem;
+}
+
+.section-header.center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.section-title {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.section-lead {
+  font-size: 1.075rem;
+  color: var(--color-muted);
+}
+
+.page-header {
+  padding-block: clamp(3rem, 8vw, 5rem) clamp(1rem, 3vw, 2rem);
+}
+
+/* Pull the first section closer to the page header. */
+.page-header + .section {
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.page-title {
+  margin-bottom: 0.75rem;
+  font-size: clamp(2.2rem, 5vw, 3.25rem);
+}
+
+.page-lead {
+  max-width: 40rem;
+  font-size: 1.15rem;
+  color: var(--color-muted);
+}
+
+/* Shared card */
+.card {
+  padding: 1.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #c7d2fe;
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.card p {
+  color: var(--color-muted);
+}
+
+.card-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1.1rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  border-radius: 12px;
+}
+
+/* Tags (skills, project technologies) */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-primary-dark);
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-pill);
+}
+
+/* Call-to-action banner (Home and About) */
+.cta {
+  padding: clamp(2.5rem, 6vw, 4rem) 1.5rem;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-primary), #7c3aed);
+  border-radius: calc(var(--radius) * 1.5);
+}
+
+.cta .section-title {
+  color: inherit;
+}
+
+.cta p {
+  max-width: 36rem;
+  margin: 0 auto 1.75rem;
+  opacity: 0.9;
+}
+
+/* 7. Home page */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(4rem, 10vw, 7.5rem);
+}
+
+/* Soft decorative colour blobs behind the hero */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero::before {
+  top: -160px;
+  right: -120px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgb(79 70 229 / 0.18), transparent 70%);
+}
+
+.hero::after {
+  bottom: -200px;
+  left: -160px;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgb(6 182 212 / 0.14), transparent 70%);
+}
+
+.hero-inner {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-title {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+}
+
+.highlight {
+  color: transparent;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hero-text {
+  max-width: 34rem;
+  margin-bottom: 2rem;
+  font-size: 1.15rem;
+  color: var(--color-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+/* Round profile picture. Shows initials until you add a photo
+   (see README: put an <img> inside the .avatar div). */
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: clamp(200px, 30vw, 300px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  border: 6px solid var(--color-surface);
+  border-radius: 50%;
+  box-shadow: 0 30px 60px -20px rgb(79 70 229 / 0.5);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-sm {
+  width: clamp(160px, 22vw, 220px);
+  font-size: clamp(2.75rem, 6vw, 4rem);
+}
+
+@media (min-width: 860px) {
+  .hero-inner {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+/* 8. About page */
+.about-intro {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.about-intro .avatar {
+  justify-self: center;
+}
+
+.prose {
+  font-size: 1.075rem;
+  color: var(--color-muted);
+}
+
+.prose p + p {
+  margin-top: 1rem;
+}
+
+.prose strong {
+  color: var(--color-text);
+}
+
+.fact-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin-top: 2rem;
+  list-style: none;
+}
+
+.fact {
+  padding: 1rem 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.fact-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.fact-value {
+  font-weight: 600;
+}
+
+@media (min-width: 860px) {
+  .about-intro {
+    grid-template-columns: auto 1fr;
+    gap: 4rem;
+  }
+}
+
+/* Timeline (education and milestones) */
+.timeline {
+  position: relative;
+  max-width: 760px;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 7px;
+  width: 2px;
+  background: var(--color-border);
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 2.5rem;
+  padding-bottom: 2rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  background: var(--color-surface);
+  border: 3px solid var(--color-primary);
+  border-radius: 50%;
+}
+
+.timeline-date {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.timeline-item h3 {
+  margin: 0.2rem 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+.timeline-item p {
+  color: var(--color-muted);
+}
+
+/* 9. Projects page */
+/* The filter buttons only work with JavaScript, so they only appear with it. */
+.filters {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.js .filters {
+  display: flex;
+}
+
+.filter-btn {
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  font-weight: 500;
+  color: var(--color-muted);
+  cursor: pointer;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+.filter-btn:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.filter-btn[aria-pressed="true"] {
+  color: #fff;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: #c7d2fe;
+  box-shadow: var(--shadow);
+}
+
+/* Thumbnail: a coloured panel with a symbol, or a screenshot if you add an <img>. */
+.project-thumb {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb-1 { background: linear-gradient(135deg, #4f46e5, #06b6d4); }
+.thumb-2 { background: linear-gradient(135deg, #059669, #34d399); }
+.thumb-3 { background: linear-gradient(135deg, #ea580c, #f59e0b); }
+.thumb-4 { background: linear-gradient(135deg, #0f172a, #475569); }
+.thumb-5 { background: linear-gradient(135deg, #db2777, #a855f7); }
+.thumb-6 { background: linear-gradient(135deg, #7c3aed, #4f46e5); }
+
+.project-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.project-body h3 {
+  font-size: 1.2rem;
+}
+
+.project-body p {
+  flex: 1;
+  color: var(--color-muted);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding: 1rem 0 0;
+  margin-top: 0.25rem;
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.project-links a {
+  font-weight: 600;
+}
+
+/* 10. Footer */
+.site-footer {
+  padding-block: 2rem;
+  color: #cbd5e1;
+  background: var(--color-footer);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links a {
+  color: #e2e8f0;
+}
+
+.footer-links a:hover {
+  color: #fff;
+}
+
+.site-footer :focus-visible {
+  outline-color: #a5b4fc;
+}
+
+/* 11. Scroll-reveal animation
+   Elements with .reveal fade in when they scroll into view (see script.js).
+   Without JavaScript they are simply visible. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 12. Reduced motion: respect the visitor's system setting */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

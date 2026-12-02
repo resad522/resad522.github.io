@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal portfolio of Your Name, a university student learning web development (SITE 1101).">
+  <title>Home | Your Name</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Navigation (same on every page) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-logo" href="index.html">YN<span>.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="eyebrow">Student &middot; Aspiring developer</span>
+          <h1 class="hero-title">Hi, I'm <span class="highlight">Your Name</span>.</h1>
+          <p class="hero-text">
+            I'm a university student learning how to build for the web. This site is my
+            portfolio for SITE 1101: a place to share what I'm learning and the projects
+            I've made along the way.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="projects.html">View my projects <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-outline" href="about.html">About me</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <!-- To use a photo: replace "YN" with <img src="images/profile.jpg" alt="Your Name"> -->
+          <div class="avatar" aria-hidden="true">YN</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What I do -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">What I do</span>
+          <h2 class="section-title">Learning by building</h2>
+          <p class="section-lead">The areas I'm focusing on this semester.</p>
+        </div>
+        <div class="grid reveal">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">&lt;/&gt;</div>
+            <h3>Web development</h3>
+            <p>Building responsive, accessible pages with semantic HTML, modern CSS and vanilla JavaScript.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">{ }</div>
+            <h3>Problem solving</h3>
+            <p>Breaking problems into small steps and writing clear, readable code to solve them.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">Aa</div>
+            <h3>Design</h3>
+            <p>Using layout, colour and typography to make interfaces that are simple and easy to use.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="section">
+      <div class="container">
+        <div class="cta reveal">
+          <h2 class="section-title">Curious what I've built?</h2>
+          <p>Take a look at my course assignments and personal projects.</p>
+          <a class="btn btn-light" href="projects.html">See projects <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Your Name &middot; Built for SITE 1101</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:you@example.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
