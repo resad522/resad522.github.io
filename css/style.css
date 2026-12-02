@@ -10,9 +10,10 @@
    7. Home page
    8. About page
    9. Projects page
-   10. Footer
-   11. Scroll-reveal animation
-   12. Reduced motion
+   10. "Spot the Lie" mini game (About page)
+   11. Footer
+   12. Scroll-reveal animation
+   13. Reduced motion
    ========================================================================== */
 
 /* 1. Design tokens
@@ -281,7 +282,9 @@ h3 {
   align-items: center;
   gap: 0.5rem;
   padding: 0.8rem 1.4rem;
+  font: inherit;
   font-weight: 600;
+  cursor: pointer;
   border: 2px solid transparent;
   border-radius: var(--radius-pill);
   transition: background-color var(--transition), border-color var(--transition),
@@ -742,7 +745,236 @@ h3 {
   color: var(--color-muted);
 }
 
-/* 10. Footer */
+/* 10. "Spot the Lie" mini game (About page)
+   The game needs JavaScript, so the whole section only appears with it. */
+.game-section {
+  display: none;
+}
+
+.js .game-section {
+  display: block;
+}
+
+.lie-game {
+  max-width: 760px;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) * 1.5);
+  box-shadow: var(--shadow);
+}
+
+/* Top bar: case counter, progress pips, score */
+.game-hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.game-pips {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.game-pip {
+  width: 28px;
+  height: 6px;
+  background: var(--color-border);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition);
+}
+
+.game-pip.is-current { background: var(--color-primary); }
+.game-pip.is-correct { background: #16a34a; }
+.game-pip.is-wrong { background: #dc2626; }
+
+.game-prompt {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* The three statements. A, B, C letters come from a CSS counter, so they
+   stay in order after the statements are shuffled. */
+.game-options {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: option;
+}
+
+.game-option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  font: inherit;
+  text-align: left;
+  color: var(--color-text);
+  cursor: pointer;
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition), background-color var(--transition),
+    transform var(--transition), opacity var(--transition);
+}
+
+.game-option::before {
+  counter-increment: option;
+  content: counter(option, upper-alpha);
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  border-radius: 50%;
+}
+
+.game-option:not([aria-disabled="true"]):hover {
+  border-color: var(--color-primary);
+  transform: translateX(4px);
+}
+
+.game-option[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* After answering: true statements fade back, the lie is highlighted. */
+.game-option.is-true {
+  opacity: 0.65;
+}
+
+.game-option.is-lie {
+  background: #fffbeb;
+  border-color: #f59e0b;
+}
+
+/* The visitor's pick: green if it was the lie, red (and a shake) if not. */
+.game-option.is-picked.is-lie {
+  background: #f0fdf4;
+  border-color: #16a34a;
+  animation: game-pop 0.35s ease;
+}
+
+.game-option.is-picked.is-true {
+  opacity: 1;
+  background: #fef2f2;
+  border-color: #dc2626;
+  animation: game-shake 0.4s ease;
+}
+
+/* "Lie" / "True" label added to each statement after answering */
+.game-verdict {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+}
+
+.is-true .game-verdict { color: #334155; background: #e2e8f0; }
+.is-lie .game-verdict { color: #92400e; background: #fef3c7; }
+.is-picked.is-lie .game-verdict { color: #166534; background: #dcfce7; }
+
+.game-explain {
+  padding: 0.9rem 1.1rem;
+  margin-top: 1rem;
+  background: var(--color-primary-soft);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+}
+
+.game-feedback {
+  min-height: 1.65em;
+  margin-top: 1.25rem;
+  font-weight: 700;
+}
+
+.game-feedback.is-good { color: #166534; }
+.game-feedback.is-bad { color: #b91c1c; }
+
+.game-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+/* End screen */
+.game-result {
+  padding-block: 1rem;
+  text-align: center;
+}
+
+.game-result-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.game-result-score {
+  margin-top: 0.5rem;
+  font-size: clamp(3rem, 10vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-primary);
+  animation: game-pop 0.5s ease;
+}
+
+.game-result-title {
+  margin: 0.75rem 0 0.4rem;
+  font-size: 1.5rem;
+}
+
+.game-result-text {
+  max-width: 30rem;
+  margin-inline: auto;
+  color: var(--color-muted);
+}
+
+.game-best {
+  margin: 1rem 0 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+@keyframes game-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes game-pop {
+  0% { transform: scale(0.85); }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* 11. Footer */
 .site-footer {
   padding-block: 2rem;
   color: #cbd5e1;
@@ -799,7 +1031,7 @@ h3 {
   outline-color: #a5b4fc;
 }
 
-/* 11. Scroll-reveal animation
+/* 12. Scroll-reveal animation
    Elements with .reveal fade in when they scroll into view (see script.js).
    Without JavaScript they are simply visible. */
 .js .reveal {
@@ -813,7 +1045,7 @@ h3 {
   transform: none;
 }
 
-/* 12. Reduced motion: respect the visitor's system setting */
+/* 13. Reduced motion: respect the visitor's system setting */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

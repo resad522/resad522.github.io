@@ -186,6 +186,83 @@
       </div>
     </section>
 
+    <!-- ===== Mini game: Spot the Lie (needs JavaScript; hidden without it) ===== -->
+    <section class="section section-alt game-section" aria-labelledby="game-title">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">Mini game</span>
+          <h2 class="section-title" id="game-title">Spot the Lie</h2>
+          <p class="section-lead">Three cases, three statements each. Two are true facts about me and one is made up. Can you find the lie?</p>
+        </div>
+
+        <!--
+          HOW TO EDIT THE GAME
+          - Each <div class="game-round"> is one case with three statements.
+          - Write two TRUE facts about yourself and one LIE that sounds believable.
+          - The lie is the button with data-lie. Keep exactly one per case.
+          - Order doesn't matter: the game shuffles the statements every time.
+          - <p class="game-explain"> appears after answering. Use it to reveal the truth,
+            e.g. "The lie: I've never been to Japan, but it's top of my travel list."
+          - To add a case, copy a whole game-round block. The counter updates itself.
+        -->
+        <div class="lie-game reveal">
+          <div class="game-play">
+            <div class="game-hud">
+              <span>Case <span class="game-case-number">1</span> of <span class="game-case-total">3</span></span>
+              <ol class="game-pips" aria-hidden="true"></ol>
+              <span>Lies found: <span class="game-score-value">0</span></span>
+            </div>
+
+            <p class="game-prompt">Which statement is the lie?</p>
+
+            <!-- Case 1 -->
+            <div class="game-round">
+              <ul class="game-options">
+                <li><button class="game-option" type="button">[WRITE HERE]</button></li><!-- true -->
+                <li><button class="game-option" type="button">[WRITE HERE]</button></li><!-- true -->
+                <li><button class="game-option" type="button" data-lie>[WRITE HERE]</button></li><!-- the lie -->
+              </ul>
+              <p class="game-explain" hidden>[WRITE HERE]</p>
+            </div>
+
+            <!-- Case 2 -->
+            <div class="game-round">
+              <ul class="game-options">
+                <li><button class="game-option" type="button">[WRITE HERE]</button></li><!-- true -->
+                <li><button class="game-option" type="button">[WRITE HERE]</button></li><!-- true -->
+                <li><button class="game-option" type="button" data-lie>[WRITE HERE]</button></li><!-- the lie -->
+              </ul>
+              <p class="game-explain" hidden>[WRITE HERE]</p>
+            </div>
+
+            <!-- Case 3 -->
+            <div class="game-round">
+              <ul class="game-options">
+                <li><button class="game-option" type="button">[WRITE HERE]</button></li><!-- true -->
+                <li><button class="game-option" type="button">[WRITE HERE]</button></li><!-- true -->
+                <li><button class="game-option" type="button" data-lie>[WRITE HERE]</button></li><!-- the lie -->
+              </ul>
+              <p class="game-explain" hidden>[WRITE HERE]</p>
+            </div>
+
+            <p class="game-feedback" aria-live="polite"></p>
+            <div class="game-actions">
+              <button class="btn btn-primary game-next" type="button" hidden>Next case</button>
+            </div>
+          </div>
+
+          <div class="game-result" hidden>
+            <p class="game-result-label">Case closed</p>
+            <p class="game-result-score">0/3</p>
+            <h3 class="game-result-title" tabindex="-1">Detective</h3>
+            <p class="game-result-text"></p>
+            <p class="game-best"></p>
+            <button class="btn btn-outline game-again" type="button">Play again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Call to action -->
     <section class="section">
       <div class="container">

@@ -15,7 +15,7 @@ build tools or backend, and is hosted for free on GitHub Pages.
 | Page | File | What it shows |
 | --- | --- | --- |
 | Home | `index.html` | Profile photo, name, a one-line title and a short introduction |
-| About | `about.html` | Background & Education, Skills, and Activities & Experience |
+| About | `about.html` | Background & Education, Skills, Activities & Experience, and the *Spot the Lie* mini game |
 | Projects | `projects.html` | Project cards, each with an image, a title and a description |
 
 Every page shares the same navigation bar (Home, About, Projects) and the same footer,
@@ -54,7 +54,10 @@ when opened from the folder and when served from GitHub Pages.
   with accessibility features such as a skip link, labelled navigation and image alt text.
 - **CSS3**: custom properties (variables) for colours and sizes, Flexbox and Grid for layout,
   media queries for the responsive design, and transitions for hover effects.
-- **JavaScript (vanilla)**: the mobile navigation menu, fade-in animations on scroll
+- **JavaScript (vanilla)**: the *Spot the Lie* game on the About page (each case shows two
+  true statements and one lie about me in random order; visitors pick the lie, get a score
+  and a detective rank, and their best score is saved with `localStorage`),
+  the mobile navigation menu, fade-in animations on scroll
   (`IntersectionObserver`, turned off for visitors who prefer reduced motion), a fallback
   for missing images, and the current year in the footer.
 - **SVG**: the browser tab icon and the GitHub icon in the footer, written directly in the
