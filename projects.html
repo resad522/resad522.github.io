@@ -35,8 +35,7 @@
       <div class="container">
         <span class="eyebrow">Portfolio</span>
         <h1 class="page-title">Projects</h1>
-        <!-- One sentence introducing your projects -->
-        <p class="page-lead">[WRITE HERE]</p>
+        <p class="page-lead">Here are projects from my university courses and my own work.</p>
       </div>
     </header>
 
@@ -48,20 +47,23 @@
              Any size works: it is cropped to a 16:9 shape.
           2. Copy one whole <article class="project-card"> ... </article> block
              and paste it after the last one.
-          3. Change the image file name, the alt text, the title and the description.
+          3. Change the image file name, the alt text, the title, the description
+             and the Technologies line.
+          4. Optional: keep the <ul class="card-links"> block for an external link
+             (see the Nannyhere card), or leave it out.
           The grid places the new card automatically.
         -->
-        <div class="grid reveal">
+        <div class="grid grid-2 reveal">
 
           <!-- ===== Project 1 ===== -->
           <article class="project-card">
             <div class="project-thumb">
-              <img src="images/project1.jpg" alt="[WRITE HERE]" width="640" height="360">
+              <img src="images/project1.jpg" alt="Project 1" width="640" height="360">
             </div>
             <div class="project-body">
-              <h2 class="project-title">[WRITE HERE]</h2>
-              <!-- What the project is, what you did, and what you learned -->
+              <h2 class="project-title">Project 1</h2>
               <p>[WRITE HERE]</p>
+              <p class="project-tech"><span class="project-label">Technologies:</span> [WRITE HERE]</p>
             </div>
           </article>
 
@@ -72,8 +74,8 @@
             </div>
             <div class="project-body">
               <h2 class="project-title">Hour of Code</h2>
-              <!-- Which activity you did, what you built, and what you learned -->
               <p>[WRITE HERE]</p>
+              <p class="project-tech"><span class="project-label">Technologies:</span> [WRITE HERE]</p>
             </div>
           </article>
 
@@ -84,8 +86,27 @@
             </div>
             <div class="project-body">
               <h2 class="project-title">Robotics</h2>
-              <!-- What the robot does, how you built or programmed it, and what you learned -->
               <p>[WRITE HERE]</p>
+              <p class="project-tech"><span class="project-label">Technologies:</span> [WRITE HERE]</p>
+            </div>
+          </article>
+
+          <!-- ===== Project 4 ===== -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <img src="images/project4.jpg" alt="Nannyhere project" width="640" height="360">
+            </div>
+            <div class="project-body">
+              <h2 class="project-title">Nannyhere &ndash; Backend Development</h2>
+              <p>
+                Nannyhere is a parental phone-tracking application that helps parents keep track of their
+                children's phone activity. I am currently working on the backend of the project as part of
+                the team. A new version of the app is expected to be released soon.
+              </p>
+              <p class="project-tech"><span class="project-label">Technologies:</span> [WRITE HERE]</p>
+              <ul class="card-links">
+                <li><a href="https://nannyhere.com/" target="_blank" rel="noopener noreferrer">Visit Nannyhere <span aria-hidden="true">&#8599;</span></a></li>
+              </ul>
             </div>
           </article>
 

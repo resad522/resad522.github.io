@@ -888,6 +888,16 @@ h3 {
   color: var(--color-muted);
 }
 
+/* "Technologies:" line under the description */
+.project-body .project-tech {
+  font-size: 0.95rem;
+}
+
+.project-label {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
 /* 10. "Spot the Lie" mini game (About page)
    The game needs JavaScript, so the whole section only appears with it. */
 .game-section {
