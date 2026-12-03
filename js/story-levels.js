@@ -28,6 +28,14 @@ const CONFIG = {
   readyTime: 0.5,          // s the player waits at a checkpoint before running again
   worldCompleteTime: 4.5,  // s the "world complete" card stays before the next world
 
+  // Inside the PC: OVERCLOCK and the ending
+  speedChange: 45,         // px/s per second: how quickly the run speed eases to a new value
+  overclockWarningTime: 2.4, // s the OVERCLOCK warning flashes
+  messageTime: 4,          // s a message (like the one in the network port) stays on screen
+  transitionTime: 2.6,     // s for the city to turn into pixels and circuit lines
+  lightSpreadTime: 2.4,    // s for the light to spread along the circuit lines
+  zoomOutTime: 5,          // s for the camera to zoom out over the whole journey
+
   // Camera and limits
   cameraLead: 120,         // how far from the left edge the player runs
   fallMargin: 32           // px past the top or bottom edge that counts as falling off
@@ -43,10 +51,18 @@ const CONFIG = {
    v  spike under the ceiling, pointing down
    b  stack of books   (on the floor, or hanging from the ceiling)
    d  school desk      (on the floor, or hanging from the ceiling)
+   c  capacitor        (on the floor, or hanging from the ceiling)
+   i  computer chip    (on the floor, or hanging from the ceiling)
    M  memory chip to collect
    P  player start (stands on the block below)
    C  checkpoint (place it above a floor block)
+   N  network port: put it right under the port's metal housing (a row of
+      blocks); "Currently building: Nannyhere backend" appears here
+   O  OVERCLOCK starts here: a warning flashes and the speed goes up
+      (put a checkpoint before it)
+   X  OVERCLOCK ends here: everything calms down and the AI chip appears
    E  end of the world
+   A  the AI chip at the end of the last world (stands on the block below)
    .  empty space                                                          */
 const CHUNKS = {
   /* ----- Basic pieces, used in every world ----- */
@@ -587,17 +603,299 @@ const CHUNKS = {
     '......................',
     '###....#########....##',
     '###....#########....##'
+  ],
+
+  /* ----- Inside the PC: chips and capacitors on the motherboard ----- */
+  pcbChip: [
+    '##########',
+    '##########',
+    '..........',
+    '..........',
+    '..........',
+    '..........',
+    '..........',
+    '..........',
+    '..........',
+    '..........',
+    '..........',
+    '.....i....',
+    '##########',
+    '##########'
+  ],
+  pcbCaps: [
+    '##########',
+    '##########',
+    '.......c..',
+    '..........',
+    '..........',
+    '..........',
+    '..........',
+    '..........',
+    '..........',
+    '..........',
+    '..........',
+    '...c......',
+    '##########',
+    '##########'
+  ],
+  pcbRow: [
+    '################',
+    '################',
+    '..........cc....',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '...ii...........',
+    '################',
+    '################'
+  ],
+  pcbWeave: [
+    '################',
+    '################',
+    '.........ii.....',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '..cc............',
+    '################',
+    '################'
+  ],
+  port: [                    // run through the network port; a memory chip waits on its roof
+    '########################',
+    '########################',
+    '.c...################...',
+    '.....################...',
+    '.....################...',
+    '.....################...',
+    '.......N....M...........',
+    '........................',
+    '........................',
+    '........................',
+    '........................',
+    '........................',
+    '########################',
+    '########################'
+  ],
+
+  /* ----- OVERCLOCK: fast obstacles from the floor and the ceiling ----- */
+  ocStart: [                 // its own checkpoint, then the warning
+    '########################',
+    '########################',
+    '........................',
+    '........................',
+    '........................',
+    '........................',
+    '........O...............',
+    '........................',
+    '........................',
+    '........................',
+    '........................',
+    '...C....................',
+    '########################',
+    '########################'
+  ],
+  ocA: [
+    '################',
+    '################',
+    '............cc..',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '....ii..........',
+    '################',
+    '################'
+  ],
+  ocB: [
+    '################',
+    '################',
+    '.............i..',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '####....########',
+    '####....########'
+  ],
+  ocC: [                     // flip up early and stay on the ceiling
+    '####################',
+    '####################',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....ii...c...i......',
+    '####################',
+    '####################'
+  ],
+  ocD: [
+    '################',
+    '################',
+    '...cc...........',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '##########....##',
+    '##########....##'
+  ],
+  ocChip: [                  // the chip floats mid-air: flip up early to pass through it
+    '####################',
+    '####################',
+    '....i...............',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '............M.......',
+    '....................',
+    '....................',
+    '....................',
+    '...............cc...',
+    '####################',
+    '####################'
+  ],
+  ocE: [
+    '##################',
+    '##################',
+    '...ii.............',
+    '..................',
+    '..................',
+    '..................',
+    '..................',
+    '..................',
+    '..................',
+    '..................',
+    '..................',
+    '...........c......',
+    '##################',
+    '##################'
+  ],
+  ocF: [
+    '################',
+    '################',
+    '...c............',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '..........ii....',
+    '################',
+    '################'
+  ],
+  ocG: [
+    '####....########',
+    '####....########',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '...........c....',
+    '################',
+    '################'
+  ],
+  ocH: [
+    '################',
+    '################',
+    '...cc...........',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '################',
+    '################'
+  ],
+
+  /* ----- The end of the journey ----- */
+  calm: [                    // OVERCLOCK ends: the speed drops and the AI chip appears
+    '########################',
+    '########################',
+    '........................',
+    '........................',
+    '........................',
+    '........................',
+    '..X.....................',
+    '........................',
+    '........................',
+    '........................',
+    '........................',
+    '........................',
+    '########################',
+    '########################'
+  ],
+  aiEnd: [
+    '##########################',
+    '##########################',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '..........................',
+    '........A.................',
+    '##########################',
+    '##########################'
   ]
 };
 
 /* ---------- Worlds ----------
-   Each world has a name for the HUD, its own run speed, the line shown when
-   it is complete, a list of chunks, and a theme: sky colours, block
-   materials, the look of its spikes and the background layers (drawn back
-   to front; parallax 0 = fixed, 1 = moves with the level). */
+   Each world has a name for the HUD, a short name for the journey view at
+   the end, its own run speed, the line shown when it is complete, a list of
+   chunks, and a theme: sky colours, block materials, the look of its spikes
+   and the background layers (drawn back to front; parallax 0 = fixed,
+   1 = moves with the level). "postcard" is where the camera stands (in
+   pixels from the start) for this world's picture in the journey view. */
 const WORLDS = [
   {
     name: 'Dasta Kend',
+    shortName: 'Dasta Kend',
+    postcard: 0,
     runSpeed: 120,
     endText: 'Dasta Kend, Nakhchivan — where it started.',
     chunks: [
@@ -626,6 +924,8 @@ const WORLDS = [
   },
   {
     name: 'School',
+    shortName: 'School',
+    postcard: 0,
     runSpeed: 135,
     endText: '2024 — graduated with a score of 648.',
     chunks: [
@@ -655,6 +955,8 @@ const WORLDS = [
   },
   {
     name: 'ADA University, Baku',
+    shortName: 'ADA University',
+    postcard: 1344,
     runSpeed: 150,
     endText: '2024 — started Computer Engineering at ADA University.',
     chunks: [
@@ -679,6 +981,41 @@ const WORLDS = [
           color: '#1c1f4d', window: '#fde68a', windowOff: '#2a2e66' },
         { type: 'campus', parallax: 0.6, start: 900, end: 2500, base: 192, spacing: 96,
           color: '#3b4a6b', glass: '#7cc4f0', glassDark: '#4f8fc0', trim: '#e2e8f0', tree: '#2f5d50', trunk: '#3b2f2a' }
+      ]
+    }
+  },
+  {
+    // The last world: no "complete" card. It ends at the AI chip (A), followed
+    // by the light, "Next stop: AI hardware.", the journey view and the results.
+    name: 'Inside the PC',
+    shortName: 'Inside the PC',
+    intro: 'pixels',         // the city turns into pixels and circuit lines first
+    runSpeed: 150,
+    overclockSpeed: 190,     // speed during OVERCLOCK (between O and X)
+    calmSpeed: 100,          // speed after X, on the way to the AI chip
+    chunks: [
+      'start', 'flat8', 'pcbChip', 'flat8', 'pcbCaps', 'gapFloor4', 'chipCeil', 'pcbRow',
+      'gapCeil4', 'rooftop', 'flat8', 'pcbWeave', 'port',
+      'checkpoint',
+      'cityRun', 'pcbRow', 'gapFloor5', 'pcbCaps', 'flat8',
+      'ocStart', 'ocA', 'ocB', 'ocC', 'ocD', 'ocChip', 'ocE', 'ocF', 'ocG', 'ocH', 'ocA', 'ocB',
+      'calm', 'aiEnd'
+    ],
+    theme: {
+      sky: ['#063223'],      // the board itself: one flat colour
+      playerOutline: '#bbf7d0',
+      // traces: copper lines on the blocks; lit: their colour once the light
+      // reaches them; hot: the glowing edge during OVERCLOCK.
+      floor: { base: '#0f3f2c', detail: '#a16207', via: '#ca8a04', edge: '#04261a', face: '#34d399',
+        under: '#0a3021', traces: true, lit: '#ecfeff', hot: '#fb7185' },
+      ceiling: { base: '#0d3a29', detail: '#a16207', via: '#ca8a04', edge: '#04261a', face: '#34d399',
+        under: '#0a3021', traces: true, lit: '#ecfeff', hot: '#fb7185' },
+      spike: { dark: '#94a3b8', light: '#e2e8f0' },
+      layers: [
+        { type: 'board', parallax: 0.3, top: 40, gap: 16, lanes: 9, spacing: 150, seed: 6,
+          trace: '#0f5e40', pad: '#7c6224', pulse: '#6ee7b7', hot: '#fb923c', lit: '#a5f3fc', litPad: '#fde68a' },
+        { type: 'components', parallax: 0.55, spacing: 124, seed: 8,
+          body: '#0a1f17', edge: '#1d4434', pin: '#4b6a5c', mark: '#2c5546', cap: '#1d2b4d', capTop: '#33456f' }
       ]
     }
   }

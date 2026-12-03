@@ -17,7 +17,7 @@ build tools or backend, and is hosted for free on GitHub Pages.
 | Home | `index.html` | Profile photo, name, a one-line title and a short introduction. On the first visit of a browser session, a welcome screen lets visitors choose between *Play my story* and *Enter website* |
 | About | `about.html` | Background & Education, Skills, Courses & Self-Learning and Activities & Experience |
 | Projects | `projects.html` | Project cards, each with an image, a title, a description, the technologies used and an optional link |
-| My Story | `story.html` | *My Story*, a 2D gravity-flip runner through three worlds of my story: Dasta Kend, School and ADA University in Baku |
+| My Story | `story.html` | *My Story*, a 2D gravity-flip runner through four worlds of my story: Dasta Kend, School, ADA University in Baku and Inside the PC, followed by a results screen |
 
 Every page shares the same navigation bar (Home, About, Projects, My Story) and the same footer,
 which includes a GitHub icon linking to this repository.
@@ -71,10 +71,15 @@ opened from the folder and when served from GitHub Pages.
   with Space, a click or a tap; obstacles and falls send them back to the last checkpoint.
   Each world has its own background (flat shapes in parallax layers), colours, obstacles,
   three memory chips to collect and a checkpoint in the middle, and a HUD shows the world,
-  the chips and the time. It uses a fixed physics timestep, so the speed is the same at any
-  frame rate, and the canvas scales to the screen with crisp pixel art. Speeds, gravity and
-  the canvas size are in the `CONFIG` object at the top of `js/story-levels.js`; level pieces
-  are drawn there as rows of characters, and each world is a list of those pieces.
+  the chips and the time. The last world, Inside the PC, starts with the city turning into
+  pixels and circuit lines, passes through a network port, speeds up in an OVERCLOCK part
+  and ends at an AI chip: light spreads along the circuit lines and the camera zooms out over
+  the whole journey. The results screen shows the time, flips, falls and memory chips, and
+  keeps the best time with `localStorage`. It uses a fixed physics timestep, so the speed is
+  the same at any frame rate, and the canvas scales to the screen with crisp pixel art.
+  Speeds, gravity, timings and the canvas size are in the `CONFIG` object at the top of
+  `js/story-levels.js`; level pieces are drawn there as rows of characters, and each world
+  is a list of those pieces.
 - **SVG**: the browser tab icon, the GitHub icon in the footer and the icons on the welcome screen,
   written directly in the code instead of using an icon library.
 - **Git and GitHub**: version control and code hosting.
