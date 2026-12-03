@@ -8,8 +8,47 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js"></script>
+  <!-- Loaded in the head (not deferred) so the welcome overlay is in place
+       before the Home page is drawn. -->
+  <script src="js/welcome.js"></script>
 </head>
 <body>
+  <!-- ===== Welcome overlay (Home page only) =====
+       Shown once per browser session by js/welcome.js. Styles: section 10 of
+       css/style.css. Without JavaScript it stays hidden. -->
+  <div class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-subtitle" tabindex="-1">
+    <div class="welcome-inner">
+      <p class="welcome-logo" aria-hidden="true">RA<span>.</span></p>
+      <h2 class="welcome-title" id="welcome-title">Hi, I'm <span>Rashad Asgarov</span></h2>
+      <p class="welcome-subtitle" id="welcome-subtitle">Computer Engineering student at ADA University</p>
+
+      <ul class="welcome-options">
+        <li>
+          <a class="welcome-card welcome-card-primary" href="story.html">
+            <span class="welcome-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" focusable="false">
+                <path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.24-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14Z"/>
+              </svg>
+            </span>
+            <span class="welcome-card-title">Play my story <span class="welcome-card-arrow" aria-hidden="true">&rarr;</span></span>
+            <span class="welcome-card-text">From Dasta Kend to AI hardware &middot; 2&ndash;3 min</span>
+          </a>
+        </li>
+        <li>
+          <button class="welcome-card welcome-enter" type="button">
+            <span class="welcome-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" focusable="false">
+                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1Z"/>
+              </svg>
+            </span>
+            <span class="welcome-card-title">Enter website <span class="welcome-card-arrow" aria-hidden="true">&rarr;</span></span>
+            <span class="welcome-card-text">About, skills and projects</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===== Navigation (same on every page) ===== -->
@@ -25,6 +64,7 @@
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="projects.html">Projects</a></li>
+        <li><a href="story.html">My Story</a></li>
       </ul>
     </nav>
   </header>

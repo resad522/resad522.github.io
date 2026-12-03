@@ -14,11 +14,12 @@ build tools or backend, and is hosted for free on GitHub Pages.
 
 | Page | File | What it shows |
 | --- | --- | --- |
-| Home | `index.html` | Profile photo, name, a one-line title and a short introduction |
-| About | `about.html` | Background & Education, Skills, Courses & Self-Learning, Activities & Experience, and the *Build my PC* mini game |
+| Home | `index.html` | Profile photo, name, a one-line title and a short introduction. On the first visit of a browser session, a welcome screen lets visitors choose between *Play my story* and *Enter website* |
+| About | `about.html` | Background & Education, Skills, Courses & Self-Learning and Activities & Experience |
 | Projects | `projects.html` | Project cards, each with an image, a title, a description, the technologies used and an optional link |
+| My Story | `story.html` | The game area for *My Story*, a 2D game (coming soon) |
 
-Every page shares the same navigation bar (Home, About, Projects) and the same footer,
+Every page shares the same navigation bar (Home, About, Projects, My Story) and the same footer,
 which includes a GitHub icon linking to this repository.
 
 The layout is responsive: on phones the navigation collapses into a menu button, and the
@@ -31,11 +32,12 @@ resad522.github.io/
 ├── index.html          Home page
 ├── about.html          About page
 ├── projects.html       Projects page
+├── story.html          My Story page (game)
 ├── css/
 │   └── style.css       All styles for every page
 ├── js/
 │   ├── script.js       Shared script for every page
-│   └── pc-game.js      "Build my PC" game (About page only)
+│   └── welcome.js      Welcome screen (Home page only)
 ├── images/
 │   ├── favicon.svg     Browser tab icon
 │   ├── profile.jpg     Profile photo (Home and About)
@@ -47,8 +49,9 @@ resad522.github.io/
 ```
 
 All styles live in `css/style.css`. Scripts live in `js/script.js` (every page) and
-`js/pc-game.js` (loaded only on the About page); there is no inline CSS or JavaScript in the HTML. Every link between pages and every file path is relative, so the
-site works the same when opened from the folder and when served from GitHub Pages.
+`js/welcome.js` (loaded only on the Home page); there is no inline CSS or JavaScript in the HTML.
+Every link between pages and every file path is relative, so the site works the same when
+opened from the folder and when served from GitHub Pages.
 
 ## Technologies used
 
@@ -56,14 +59,13 @@ site works the same when opened from the folder and when served from GitHub Page
   with accessibility features such as a skip link, labelled navigation and image alt text.
 - **CSS3**: custom properties (variables) for colours and sizes, Flexbox and Grid for layout,
   media queries for the responsive design, and transitions for hover effects.
-- **JavaScript (vanilla)**: the *Build my PC* game on the About page (visitors drag five parts,
-  or tap a part and then a slot, onto a motherboard; each installed part unlocks an info card
-  about me, built from `<template>` elements in the HTML; it also works with the keyboard),
+- **JavaScript (vanilla)**: the welcome screen on the Home page (shown once per browser session
+  with `sessionStorage`, closes with a fade or the Esc key, and works with the keyboard),
   the mobile navigation menu, fade-in animations on scroll
   (`IntersectionObserver`, turned off for visitors who prefer reduced motion), a fallback
   for missing images, and the current year in the footer.
-- **SVG**: the browser tab icon, the GitHub icon in the footer and the PC parts in the game, written directly in the
-  code instead of using an icon library.
+- **SVG**: the browser tab icon, the GitHub icon in the footer and the icons on the welcome screen,
+  written directly in the code instead of using an icon library.
 - **Git and GitHub**: version control and code hosting.
 - **GitHub Pages**: free static hosting for the live site.
 
