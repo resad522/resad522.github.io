@@ -121,41 +121,98 @@
         <div class="section-header reveal">
           <span class="eyebrow">What I can do</span>
           <h2 class="section-title" id="skills-title">Skills</h2>
-          <p class="section-lead">[WRITE HERE]</p>
+          <p class="section-lead">
+            These are the main skills I use and am developing as a Computer Engineering student.
+            Java is the language I know best, and I am still learning Python and web development.
+          </p>
         </div>
-        <!-- One skill per <li class="tag">. Add or remove tags as needed. -->
+        <!--
+          Skills with a level: one <li> per skill in a .skill-list.
+          Skills without a level: one <li class="tag"> per skill in a .tag-list.
+          Add or remove items as needed; the cards adjust their height.
+        -->
+        <div class="grid grid-2 reveal">
+          <article class="card">
+            <h3>Technical skills</h3>
+            <ul class="skill-list">
+              <li><span class="skill-name">Java</span><span class="skill-level">Good working knowledge</span></li>
+              <li><span class="skill-name">Python</span><span class="skill-level">Learning</span></li>
+              <li><span class="skill-name">HTML and CSS</span><span class="skill-level">Basic to intermediate</span></li>
+              <li><span class="skill-name">JavaScript</span><span class="skill-level">Basic</span></li>
+              <li><span class="skill-name">Microsoft Excel</span><span class="skill-level">Upper-intermediate</span></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Tools &amp; software</h3>
+            <ul class="tag-list">
+              <li class="tag">Visual Studio Code</li>
+              <li class="tag">IntelliJ IDEA</li>
+              <li class="tag">PyCharm</li>
+              <li class="tag">Git and GitHub</li>
+              <li class="tag">Microsoft Excel</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Languages</h3>
+            <ul class="skill-list">
+              <li><span class="skill-name">Azerbaijani</span><span class="skill-level">Native</span></li>
+              <li><span class="skill-name">English</span><span class="skill-level">Upper-intermediate (B2)</span></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Soft skills</h3>
+            <ul class="tag-list">
+              <li class="tag">Problem solving</li>
+              <li class="tag">Analytical thinking</li>
+              <li class="tag">Independent learning</li>
+              <li class="tag">Adaptability</li>
+              <li class="tag">Teamwork</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Courses & Self-Learning ===== -->
+    <section class="section" aria-labelledby="courses-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Online courses</span>
+          <h2 class="section-title" id="courses-title">Courses &amp; Self-Learning</h2>
+          <p class="section-lead">I use Udemy to improve my technical knowledge and build practical programming skills.</p>
+        </div>
+        <!--
+          Status badge: <span class="status status-completed">Completed</span>
+                    or  <span class="status status-progress">In progress</span>
+          To add a link to a course, uncomment the <a> line in its card and put the URL in href.
+        -->
         <div class="grid reveal">
-          <article class="card">
-            <h3>Technical skills</h3><!-- e.g. HTML, CSS, JavaScript, Python -->
-            <ul class="tag-list">
-              <li class="tag">[WRITE HERE]</li>
-              <li class="tag">[WRITE HERE]</li>
-              <li class="tag">[WRITE HERE]</li>
-            </ul>
+          <article class="card course-card">
+            <div class="course-meta">
+              <span class="course-platform">Udemy</span>
+              <span class="status status-completed">Completed</span>
+            </div>
+            <h3>Java Backend Development</h3>
+            <p><span class="course-label">Focus:</span> Java, object-oriented programming and backend development</p>
+            <!-- <a class="course-link" href="" target="_blank" rel="noopener noreferrer">View course</a> -->
           </article>
-          <article class="card">
-            <h3>Tools &amp; software</h3><!-- e.g. Git, GitHub, VS Code, Excel, Figma -->
-            <ul class="tag-list">
-              <li class="tag">[WRITE HERE]</li>
-              <li class="tag">[WRITE HERE]</li>
-              <li class="tag">[WRITE HERE]</li>
-            </ul>
+          <article class="card course-card">
+            <div class="course-meta">
+              <span class="course-platform">Udemy</span>
+              <span class="status status-progress">In progress</span>
+            </div>
+            <h3>Python Programming</h3>
+            <p><span class="course-label">Focus:</span> Python fundamentals and programming concepts</p>
+            <!-- <a class="course-link" href="" target="_blank" rel="noopener noreferrer">View course</a> -->
           </article>
-          <article class="card">
-            <h3>Languages</h3><!-- Spoken languages and level, e.g. English (C1) -->
-            <ul class="tag-list">
-              <li class="tag">[WRITE HERE]</li>
-              <li class="tag">[WRITE HERE]</li>
-              <li class="tag">[WRITE HERE]</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Soft skills</h3><!-- e.g. teamwork, public speaking, time management -->
-            <ul class="tag-list">
-              <li class="tag">[WRITE HERE]</li>
-              <li class="tag">[WRITE HERE]</li>
-              <li class="tag">[WRITE HERE]</li>
-            </ul>
+          <article class="card course-card">
+            <div class="course-meta">
+              <span class="course-platform">Udemy</span>
+              <span class="status status-progress">In progress</span>
+            </div>
+            <h3>Frontend Web Development</h3>
+            <p><span class="course-label">Focus:</span> HTML, CSS, JavaScript and frontend fundamentals</p>
+            <!-- <a class="course-link" href="" target="_blank" rel="noopener noreferrer">View course</a> -->
           </article>
         </div>
       </div>

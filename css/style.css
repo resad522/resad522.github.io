@@ -121,6 +121,13 @@ h3 {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
 }
 
+/* Two columns at most, e.g. four skill cards as a 2 x 2 block. */
+@media (min-width: 760px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* Hidden visually but still read by screen readers. */
 .visually-hidden {
   position: absolute;
@@ -712,6 +719,104 @@ h3 {
   margin-bottom: 0.35rem;
   font-weight: 600;
   color: var(--color-text);
+}
+
+/* Skills with a level: skill name on the left, level on the right */
+.skill-list {
+  padding: 0;
+  margin-top: 0.75rem;
+  list-style: none;
+}
+
+.skill-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.skill-list li:first-child {
+  padding-top: 0;
+}
+
+.skill-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.skill-name {
+  font-weight: 600;
+}
+
+.skill-level {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* Course cards (Courses & Self-Learning) */
+.course-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.course-platform {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.course-label {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.course-link {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-weight: 600;
+}
+
+/* Status badge with a coloured dot */
+.status {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+}
+
+.status::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.status-completed {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.status-progress {
+  color: #92400e;
+  background: #fef3c7;
 }
 
 /* 9. Projects page
