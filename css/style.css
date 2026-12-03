@@ -577,6 +577,17 @@ h3 {
   margin-top: 1rem;
 }
 
+/* Subheadings inside the background text */
+.prose h3 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.15rem;
+  color: var(--color-text);
+}
+
+.prose h3:first-child {
+  margin-top: 0;
+}
+
 .prose strong {
   color: var(--color-text);
 }
@@ -611,8 +622,10 @@ h3 {
 }
 
 @media (min-width: 860px) {
+  /* Photo stays at the top next to the longer background text. */
   .about-intro {
     grid-template-columns: auto 1fr;
+    align-items: start;
     gap: 4rem;
   }
 }
@@ -693,6 +706,12 @@ h3 {
 
 .timeline-item p {
   color: var(--color-muted);
+}
+
+.timeline-item .timeline-degree {
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+  color: var(--color-text);
 }
 
 /* 9. Projects page
