@@ -15,14 +15,14 @@ build tools or backend, and is hosted for free on GitHub Pages.
 | Page | File | What it shows |
 | --- | --- | --- |
 | Home | `index.html` | Profile photo, name, a one-line title and a short introduction |
-| About | `about.html` | Background & Education, Skills, Activities & Experience, and the *Spot the Lie* mini game |
-| Projects | `projects.html` | Project cards, each with an image, a title and a description |
+| About | `about.html` | Background & Education, Skills, Courses & Self-Learning, Activities & Experience, and the *Spot the Lie* mini game |
+| Projects | `projects.html` | Project cards, each with an image, a title, a description, the technologies used and an optional link |
 
 Every page shares the same navigation bar (Home, About, Projects) and the same footer,
 which includes a GitHub icon linking to this repository.
 
 The layout is responsive: on phones the navigation collapses into a menu button, and the
-cards rearrange from three columns down to one.
+cards rearrange into fewer columns, down to one.
 
 ## Folder structure
 
@@ -46,8 +46,8 @@ resad522.github.io/
 ```
 
 All styles live in `css/style.css` and all scripts in `js/script.js`; there is no inline CSS
-or JavaScript in the HTML. Every link and file path is relative, so the site works the same
-when opened from the folder and when served from GitHub Pages.
+or JavaScript in the HTML. Every link between pages and every file path is relative, so the
+site works the same when opened from the folder and when served from GitHub Pages.
 
 ## Technologies used
 
