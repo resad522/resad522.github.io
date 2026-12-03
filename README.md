@@ -67,4 +67,4 @@ when opened from the folder and when served from GitHub Pages.
 
 ## Author
 
-**[WRITE HERE]**, SITE 1101
+**Rashad Asgarov**, SITE 1101
