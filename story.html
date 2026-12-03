@@ -40,7 +40,7 @@
       <div class="container">
         <h1 class="visually-hidden" id="story-title">My Story</h1>
         <div class="story-stage" id="story-game" tabindex="0" role="group" aria-label="My Story game" aria-describedby="story-help">
-          <canvas class="story-canvas" role="img" aria-label="A boy runs through the places of my story: Dasta Kend, my school and ADA University in Baku."></canvas>
+          <canvas class="story-canvas" role="img" aria-label="A boy runs through the places of my story: Dasta Kend, my school, ADA University in Baku and the inside of a computer."></canvas>
 
           <!-- HUD: world, memory chips and time (updated by story-game.js) -->
           <div class="story-hud" aria-hidden="true" hidden>
@@ -55,6 +55,9 @@
             </span>
             <span class="story-hud-time">0:00.0</span>
           </div>
+
+          <!-- Messages during the game: the network port, the OVERCLOCK warning, the last line -->
+          <p class="story-banner" aria-hidden="true" hidden></p>
 
           <!-- Start, pause, "world complete" and end screens (text set by story-game.js) -->
           <div class="story-overlay">
@@ -72,6 +75,29 @@
               <path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.24-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14Z"/>
             </svg>
           </button>
+
+          <!-- Results after the last world (numbers filled in by story-game.js) -->
+          <div class="story-results" role="region" aria-labelledby="story-results-title" hidden>
+            <h2 class="story-results-title" id="story-results-title">Journey complete</h2>
+            <dl class="story-results-stats">
+              <div><dt>Time</dt><dd class="story-result-time">0:00.0</dd></div>
+              <div><dt>Best time</dt><dd class="story-result-best">0:00.0</dd></div>
+              <div><dt>Flips</dt><dd class="story-result-flips">0</dd></div>
+              <div><dt>Falls</dt><dd class="story-result-falls">0</dd></div>
+              <div><dt>Memory chips</dt><dd class="story-result-chips">0/12</dd></div>
+            </dl>
+            <p class="story-results-record" hidden>New best time!</p>
+            <!-- Shown only when all 12 memory chips are collected -->
+            <p class="story-results-secret" hidden>
+              <span class="story-results-secret-label">Secret unlocked:</span>
+              [WRITE HERE: a fun secret fact about me]
+            </p>
+            <div class="story-results-actions">
+              <button class="btn btn-primary story-replay" type="button">Play again</button>
+              <a class="btn btn-light" href="projects.html">View my projects</a>
+              <a class="btn story-btn-ghost" href="index.html">Back to website</a>
+            </div>
+          </div>
 
           <p class="story-status visually-hidden" aria-live="polite"></p>
 

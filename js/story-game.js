@@ -6,20 +6,25 @@
    falling off the screen send the player back to the last checkpoint.
    The game is played in worlds, one after another; each world has memory
    chips to collect, a checkpoint in the middle and a short "world complete"
-   card at the end.
+   card at the end. The last world, Inside the PC, starts with the city
+   turning into pixels and circuit lines, has a network port and an
+   OVERCLOCK part, and ends at a large AI chip: light spreads along the
+   circuit lines, the camera zooms out over the whole journey and the
+   results screen appears.
 
    Settings (CONFIG), level pieces (CHUNKS) and worlds (WORLDS) live in
    js/story-levels.js, which is loaded first.
 
    Sections: sprites, level parsing, game state, physics, input, rendering
-   (blocks, obstacles, background layers), main loop.
+   (background layers, blocks, obstacles, the port and the AI chip, the
+   transition and the journey view), main loop.
    ========================================================================== */
 (function () {
   const stage = document.getElementById('story-game');
   if (!stage || typeof CONFIG === 'undefined' || typeof CHUNKS === 'undefined' || typeof WORLDS === 'undefined') return;
 
   const canvas = stage.querySelector('.story-canvas');
-  const ctx = canvas.getContext('2d');
+  let ctx = canvas.getContext('2d'); // swapped for a moment while the journey pictures are drawn
   const overlay = stage.querySelector('.story-overlay');
   const overlayEyebrow = stage.querySelector('.story-overlay-eyebrow');
   const overlayTitle = stage.querySelector('.story-overlay-title');
@@ -31,11 +36,35 @@
   const hudWorld = stage.querySelector('.story-hud-world');
   const hudChips = stage.querySelector('.story-hud-chips-count');
   const hudTime = stage.querySelector('.story-hud-time');
+  const banner = stage.querySelector('.story-banner');
+  const results = stage.querySelector('.story-results');
+  const replayButton = results.querySelector('.story-replay');
+  const resultFields = {
+    time: results.querySelector('.story-result-time'),
+    best: results.querySelector('.story-result-best'),
+    flips: results.querySelector('.story-result-flips'),
+    falls: results.querySelector('.story-result-falls'),
+    chips: results.querySelector('.story-result-chips'),
+    record: results.querySelector('.story-results-record'),
+    secret: results.querySelector('.story-results-secret')
+  };
 
   const TILE = CONFIG.tileSize;
   const ROWS = Math.round(CONFIG.height / TILE);
+  const FLOOR_Y = (ROWS - 2) * TILE; // top of the normal floor
   const STEP = 1 / CONFIG.stepsPerSecond;
   const EPS = 0.001;
+  const AI_SIZE = 64;                // the AI chip at the end, in game pixels
+  const BEST_TIME_KEY = 'myStoryBestTime';
+  const reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const fontFamily = getComputedStyle(stage).fontFamily;
+
+  // When each part of the ending starts, in seconds after reaching the AI chip.
+  const ENDING = { lightDelay: 0.6, cameraTime: 1.2 };
+  ENDING.textAt = ENDING.lightDelay + CONFIG.lightSpreadTime + 0.3;
+  ENDING.zoomAt = ENDING.textAt + 2;
+  ENDING.zoomTime = reducedMotion ? 0.01 : CONFIG.zoomOutTime;
+  ENDING.resultsAt = ENDING.zoomAt + ENDING.zoomTime + 1.6;
 
   // The player's hitbox is narrower than the 16 x 24 sprite, so near misses
   // feel fair. The sprite is drawn SPRITE_X pixels to the left of the hitbox.
@@ -213,6 +242,52 @@
   ];
   const DESK_PALETTE = { T: '#c08552', t: '#7c4a24', L: '#334155', s: '#9a6a40' };
 
+  // A capacitor on the motherboard (Inside the PC).
+  const CAPACITOR = [
+    '................',
+    '................',
+    '................',
+    '....TTTTTTTT....',
+    '...TttttttttT...',
+    '...BBBBBBBWwB...',
+    '...BbBBBBBWwB...',
+    '...BbBBBBBWwB...',
+    '...BbBBBBBWwB...',
+    '...BbBBBBBWwB...',
+    '...BbBBBBBWwB...',
+    '...BbBBBBBWwB...',
+    '...DDDDDDDDDD...',
+    '.....L....L.....',
+    '.....L....L.....',
+    '....LLL..LLL....'
+  ];
+  const CAPACITOR_PALETTE = {
+    T: '#e2e8f0', t: '#94a3b8', B: '#4338ca', b: '#6366f1', W: '#e0e7ff', w: '#a5b4fc', D: '#1e1b4b', L: '#cbd5e1'
+  };
+
+  // A small computer chip with silver legs (Inside the PC).
+  const MICROCHIP = [
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '.hhhhhhhhhhhhhh.',
+    '.KwKKKKKKKKKKKK.',
+    '.KKKggggggggKKK.',
+    '.KKKKKKKKKKKKKK.',
+    '.KKKgggggKKKKKK.',
+    '.kkkkkkkkkkkkkk.',
+    '...P.P.P.P.P.P..',
+    '...P.P.P.P.P.P..',
+    '...p.p.p.p.p.p..'
+  ];
+  const MICROCHIP_PALETTE = {
+    h: '#4b5563', K: '#111827', k: '#030712', w: '#f9fafb', g: '#6b7280', P: '#d1d5db', p: '#9ca3af'
+  };
+
   // Memory chip to collect.
   const CHIP = [
     '.y.y.y.y.y.',
@@ -318,13 +393,17 @@
     runFlipped: playerFrames.map(flipVertically),
     books: makeSprite(BOOKS, BOOKS_PALETTE),
     desk: makeSprite(DESK, DESK_PALETTE),
+    capacitor: makeSprite(CAPACITOR, CAPACITOR_PALETTE),
+    microchip: makeSprite(MICROCHIP, MICROCHIP_PALETTE),
     chip: makeSprite(CHIP, CHIP_PALETTE),
     checkpoint: makeSprite(withPole(FLAG), { p: '#64748b', b: '#475569', f: '#cbd5e1', F: '#94a3b8' }),
     checkpointOn: makeSprite(withPole(FLAG), { p: '#64748b', b: '#475569', f: '#06b6d4', F: '#0891b2' }),
     finish: makeSprite(withPole(FINISH_FLAG), { p: '#64748b', b: '#475569', k: '#0f172a', w: '#ffffff' })
   };
-  sprites.booksDown = flipVertically(sprites.books);
-  sprites.deskDown = flipVertically(sprites.desk);
+  // Obstacles hanging from the ceiling use upside-down copies.
+  ['books', 'desk', 'capacitor', 'microchip'].forEach(function (name) {
+    sprites[name + 'Down'] = flipVertically(sprites[name]);
+  });
 
   // Outlined player frames, made once per outline colour.
   const outlineCache = {};
@@ -370,11 +449,17 @@
     });
 
     const cols = grid[0].length;
+    const runSpeed = data.runSpeed || CONFIG.runSpeed;
     const world = {
       index: index,
       name: data.name,
+      shortName: data.shortName || data.name,
+      postcard: data.postcard || 0,
+      intro: data.intro || null,
       endText: data.endText,
-      runSpeed: data.runSpeed || CONFIG.runSpeed,
+      runSpeed: runSpeed,
+      overclockSpeed: data.overclockSpeed || runSpeed,
+      calmSpeed: data.calmSpeed || runSpeed,
       theme: data.theme,
       cols: cols,
       width: cols * TILE,
@@ -382,10 +467,15 @@
       hazards: [],
       chips: [],
       checkpoints: [],
+      triggers: [],           // things that happen when the player passes them
+      ports: [],
+      ai: null,
       start: spawnAt(1, ROWS - 3),
       finish: null
     };
     const isSolid = function (c, r) { return r >= 0 && r < ROWS && grid[r][c] === '#'; };
+    const STANDING = { b: 'books', d: 'desk', c: 'capacitor', i: 'microchip' };
+    const TRIGGERS = { N: 'port', O: 'overclock', X: 'calm' };
 
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < cols; c++) {
@@ -394,20 +484,33 @@
         const y = r * TILE;
         if (ch === '#') world.solid[r * cols + c] = true;
         else if (ch === '^' || ch === 'v') world.hazards.push({ kind: 'spike', x: x, y: y, up: ch === '^' });
-        else if (ch === 'b' || ch === 'd') {
-          // Books and desks stand on whatever is next to them: the floor or the ceiling.
+        else if (STANDING[ch]) {
+          // These stand on whatever is next to them: the floor or the ceiling.
           const up = isSolid(c, r + 1) || !isSolid(c, r - 1);
-          world.hazards.push({ kind: ch === 'b' ? 'books' : 'desk', x: x, y: y, up: up });
+          world.hazards.push({ kind: STANDING[ch], x: x, y: y, up: up });
         }
         else if (ch === 'M') world.chips.push({ x: x + TILE / 2, y: y + TILE / 2, taken: false });
         else if (ch === 'P') world.start = spawnAt(c, r);
         else if (ch === 'C') world.checkpoints.push(Object.assign({ col: c, row: r, active: false }, spawnAt(c, r)));
         else if (ch === 'E') world.finish = { col: c, row: r, x: c * TILE + TILE / 2 };
+        else if (ch === 'A') world.ai = { x: x, y: (r + 1) * TILE - AI_SIZE, size: AI_SIZE };
+        if (TRIGGERS[ch]) world.triggers.push({ kind: TRIGGERS[ch], x: x, done: false });
+        if (ch === 'N') {
+          // The port's metal housing is the row of blocks right above N.
+          let left = c;
+          let right = c;
+          while (isSolid(left - 1, r - 1)) left--;
+          while (isSolid(right + 1, r - 1)) right++;
+          if (!isSolid(c, r - 1)) console.warn('World "' + data.name + '": put N right under the port housing.');
+          world.ports.push({ x0: left * TILE, x1: (right + 1) * TILE, top: 2 * TILE, bottom: r * TILE });
+        }
       }
     }
 
-    // Chips in the order the player meets them.
+    // Chips and triggers in the order the player meets them.
     world.chips.sort(function (a, b) { return a.x - b.x; });
+    world.triggers.sort(function (a, b) { return a.x - b.x; });
+    if (!world.finish && !world.ai) console.warn('World "' + data.name + '" has no end (E or A).');
 
     // Spikes in this world's colours.
     const spike = data.theme.spike || { dark: '#1e293b', light: '#64748b' };
@@ -423,13 +526,25 @@
   let worlds = [];
   let worldIndex = 0;
   let level = null;           // the world being played
-  let state = 'start';        // start | running | paused | between | finished
+  // start | running | paused | between (world complete card) | transition
+  // (city to circuits) | ending (AI chip, light, zoom out) | results
+  let state = 'start';
   let respawnPoint = null;
   let particles = [];
   let flipBuffer = 0;         // > 0 while a flip press is waiting for the player to land
   let elapsed = 0;            // s of play, shown in the HUD
   let betweenTimer = 0;       // s left on the "world complete" card
   let totalChips = 0;
+  let flips = 0;
+  let falls = 0;
+  let bannerTimer = 0;        // s left on the message banner (0 = stays until hidden)
+  let transition = null;      // { t, swapped } while the city turns into circuit lines
+  let ending = null;          // { t, from, to, front, ... } after reaching the AI chip
+  let lastCamera = 0;
+  let light = null;           // { cx, cy, front } while the light spreads (screen game pixels)
+
+  // Run speed and the OVERCLOCK part of the last world.
+  const run = { speed: 0, target: 0, overclock: false, overclockTime: 0, calm: false, calmTime: 0 };
 
   const player = {
     x: 0, y: 0, prevX: 0, prevY: 0,
@@ -470,6 +585,27 @@
     flipBuffer = 0;
   }
 
+  // Back to normal speed, then replay what the triggers already passed did
+  // (only matters if a checkpoint is placed after O or X).
+  function resetRun() {
+    run.speed = run.target = level.runSpeed;
+    run.overclock = run.calm = false;
+    run.overclockTime = run.calmTime = 0;
+    level.triggers.forEach(function (trigger) {
+      if (!trigger.done) return;
+      if (trigger.kind === 'overclock') {
+        run.overclock = true;
+        run.overclockTime = CONFIG.overclockWarningTime;
+        run.speed = run.target = level.overclockSpeed;
+      } else if (trigger.kind === 'calm') {
+        run.overclock = false;
+        run.calm = true;
+        run.calmTime = 10;
+        run.speed = run.target = level.calmSpeed;
+      }
+    });
+  }
+
   function loadWorld(index) {
     worldIndex = index;
     level = worlds[index];
@@ -477,6 +613,8 @@
     particles = [];
     placePlayer(respawnPoint);
     player.ready = 0;
+    resetRun();
+    hideBanner();
     updateHud();
   }
 
@@ -484,7 +622,26 @@
     worlds = WORLDS.map(buildWorld);
     totalChips = worlds.reduce(function (sum, w) { return sum + w.chips.length; }, 0);
     elapsed = 0;
+    flips = 0;
+    falls = 0;
+    transition = null;
+    ending = null;
+    light = null;
     loadWorld(0);
+  }
+
+  // A short message in the middle of the game (the network port, the
+  // OVERCLOCK warning, the last line). kind: info | warning | final.
+  function showBanner(text, kind, seconds) {
+    banner.textContent = text;
+    banner.className = 'story-banner is-' + kind;
+    banner.hidden = false;
+    bannerTimer = seconds || 0;
+  }
+
+  function hideBanner() {
+    banner.hidden = true;
+    bannerTimer = 0;
   }
 
   function showOverlay(options) {
@@ -550,11 +707,22 @@
   }
 
   function nextWorld() {
-    if (worldIndex + 1 >= worlds.length) {
-      finish();
+    if (worldIndex + 1 >= worlds.length) return; // the last world ends at the AI chip instead
+    overlay.hidden = true;
+    if (worlds[worldIndex + 1].intro === 'pixels') {
+      // The city turns into pixels and circuit lines; the next world is
+      // loaded halfway through (see updateTransition).
+      state = 'transition';
+      transition = { t: 0, swapped: false };
+      say('The city turns into pixels and circuit lines.');
       return;
     }
     loadWorld(worldIndex + 1);
+    playWorld();
+  }
+
+  // Start running in the world that was just loaded.
+  function playWorld() {
     player.ready = CONFIG.readyTime;
     state = 'running';
     overlay.hidden = true;
@@ -563,22 +731,115 @@
     say('World ' + (worldIndex + 1) + ': ' + level.name + '.');
   }
 
-  function finish() {
-    state = 'finished';
+  function updateTransition(dt) {
+    transition.t += dt;
+    if (!transition.swapped && transition.t >= CONFIG.transitionTime / 2) {
+      transition.swapped = true;
+      loadWorld(worldIndex + 1);
+    }
+    if (transition.t >= CONFIG.transitionTime) {
+      transition = null;
+      playWorld();
+    }
+  }
+
+  // The player reached the AI chip: the timer stops and the ending plays.
+  function startEnding() {
+    state = 'ending';
     hidePauseButton();
-    showOverlay({
-      eyebrow: 'All ' + worlds.length + ' worlds complete',
-      title: 'Time ' + formatTime(elapsed),
-      note: 'Memory chips: ' + chipsCollected() + '/' + totalChips,
-      text: 'Press Space or tap to play again',
-      card: true
-    });
-    say('All worlds complete. Time ' + formatTime(elapsed) + '. Memory chips: ' + chipsCollected() + ' of ' + totalChips + '.');
+    hideBanner();
+    flipBuffer = 0;
+    player.runTime = 0;
+    // Arriving upside down? Gravity turns back to normal.
+    if (player.dir < 0) {
+      player.dir = 1;
+      player.vy = 0;
+      player.grounded = false;
+    }
+    const center = level.ai.x + level.ai.size / 2 - CONFIG.width / 2;
+    ending = { t: 0, from: lastCamera, to: clampCamera(center), front: 0, finalShown: false, cards: null, resultsShown: false };
+    say('You reached the AI chip.');
+  }
+
+  function updateEnding(dt) {
+    ending.t += dt;
+    updateParticles(dt);
+    player.prevX = player.x;
+    player.prevY = player.y;
+    if (!player.grounded) {
+      player.vy = Math.min(CONFIG.maxFallSpeed, player.vy + CONFIG.gravity * dt);
+      moveY(player.vy * dt);
+    }
+
+    // The light spreads out from the chip along every circuit line.
+    const spread = Math.min(1, Math.max(0, (ending.t - ENDING.lightDelay) / CONFIG.lightSpreadTime));
+    ending.front = (1 - Math.pow(1 - spread, 2)) * 520;
+
+    if (!ending.finalShown && ending.t >= ENDING.textAt) {
+      ending.finalShown = true;
+      hud.hidden = true;
+      showBanner('Next stop: AI hardware.', 'final', 0);
+      say('Next stop: AI hardware.');
+    }
+    if (!ending.cards && ending.t >= ENDING.zoomAt) ending.cards = makePostcards();
+    if (!ending.resultsShown && ending.t >= ENDING.resultsAt) showResults();
+  }
+
+  // Space or a tap during the ending jumps to the results (after the last line).
+  function skipEnding() {
+    if (ending.t < ENDING.textAt) return;
+    if (!ending.cards) ending.cards = makePostcards();
+    ending.t = Math.max(ending.t, ENDING.resultsAt);
+    showResults();
+  }
+
+  function readBestTime() {
+    try {
+      const value = parseFloat(localStorage.getItem(BEST_TIME_KEY));
+      return value > 0 ? value : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function saveBestTime(seconds) {
+    try {
+      localStorage.setItem(BEST_TIME_KEY, seconds.toFixed(2));
+    } catch (error) {
+      // Storage is blocked (private mode): the best time is just not kept.
+    }
+  }
+
+  function showResults() {
+    ending.resultsShown = true;
+    state = 'results';
+    hideBanner();
+    hud.hidden = true;
+
+    const best = readBestTime();
+    const isRecord = best === null || elapsed < best;
+    if (isRecord) saveBestTime(elapsed);
+    const chips = chipsCollected();
+
+    resultFields.time.textContent = formatTime(elapsed);
+    resultFields.best.textContent = formatTime(isRecord ? elapsed : best);
+    resultFields.flips.textContent = String(flips);
+    resultFields.falls.textContent = String(falls);
+    resultFields.chips.textContent = chips + '/' + totalChips;
+    resultFields.record.hidden = !isRecord;
+    resultFields.secret.hidden = chips < totalChips;
+    results.hidden = false;
+    replayButton.focus({ preventScroll: true });
+
+    say('Results. Time ' + formatTime(elapsed) + (isRecord ? ', a new best time' : ', best time ' + formatTime(best)) +
+      '. Flips: ' + flips + '. Falls: ' + falls + '. Memory chips: ' + chips + ' of ' + totalChips + '.');
   }
 
   function restart() {
+    results.hidden = true;
     resetGame();
     start();
+    stage.focus({ preventScroll: true });
   }
 
   /* ======================================================================
@@ -634,6 +895,7 @@
   }
 
   function flip() {
+    flips++;
     player.dir = -player.dir;
     player.vy = CONFIG.flipSpeed * player.dir;
     player.grounded = false;
@@ -655,6 +917,8 @@
   function hazardBox(h) {
     if (h.kind === 'books') return { x: h.x + 2, y: h.up ? h.y + 4 : h.y, w: 12, h: 12 };
     if (h.kind === 'desk') return { x: h.x + 1, y: h.up ? h.y + 4 : h.y, w: 14, h: 12 };
+    if (h.kind === 'capacitor') return { x: h.x + 4, y: h.up ? h.y + 4 : h.y, w: 8, h: 12 };
+    if (h.kind === 'microchip') return { x: h.x + 1, y: h.up ? h.y + 8 : h.y, w: 14, h: 8 };
     return { x: h.x + 2, y: h.up ? h.y + 8 : h.y, w: TILE - 4, h: TILE - 8 };
   }
 
@@ -680,6 +944,7 @@
   }
 
   function die() {
+    falls++;
     player.dead = true;
     player.deadTimer = CONFIG.respawnDelay;
     flipBuffer = 0;
@@ -690,13 +955,45 @@
   function respawn() {
     placePlayer(respawnPoint);
     player.ready = CONFIG.readyTime;
+    // Everything after the checkpoint happens again (the OVERCLOCK warning too).
+    level.triggers.forEach(function (trigger) {
+      if (trigger.x > respawnPoint.x) trigger.done = false;
+    });
+    resetRun();
+    hideBanner();
     say('Back to the last checkpoint.');
+  }
+
+  function fireTrigger(trigger) {
+    if (trigger.kind === 'port') {
+      showBanner('Currently building: Nannyhere backend', 'info', CONFIG.messageTime);
+      say('Currently building: Nannyhere backend.');
+    } else if (trigger.kind === 'overclock') {
+      run.overclock = true;
+      run.overclockTime = 0;
+      run.target = level.overclockSpeed;
+      showBanner('⚠ OVERCLOCK', 'warning', CONFIG.overclockWarningTime);
+      say('Warning: overclock. Everything speeds up.');
+    } else if (trigger.kind === 'calm') {
+      run.overclock = false;
+      run.calm = true;
+      run.calmTime = 0;
+      run.target = level.calmSpeed;
+      hideBanner();
+      say('Everything calms down.');
+    }
   }
 
   function update(dt) {
     if (state !== 'running') return;
     updateParticles(dt);
     elapsed += dt;
+    if (run.overclock) run.overclockTime += dt;
+    if (run.calm) run.calmTime += dt;
+    if (bannerTimer > 0) {
+      bannerTimer -= dt;
+      if (bannerTimer <= 0) hideBanner();
+    }
 
     player.prevX = player.x;
     player.prevY = player.y;
@@ -715,7 +1012,10 @@
 
     player.vy += CONFIG.gravity * player.dir * dt;
     player.vy = Math.max(-CONFIG.maxFallSpeed, Math.min(CONFIG.maxFallSpeed, player.vy));
-    moveX(level.runSpeed * dt);
+    // The run speed eases towards its target (faster in OVERCLOCK, slower at the end).
+    const change = CONFIG.speedChange * dt;
+    run.speed += Math.max(-change, Math.min(change, run.target - run.speed));
+    moveX(run.speed * dt);
     moveY(player.vy * dt);
 
     // A flip pressed just before landing happens as soon as the player lands.
@@ -734,12 +1034,20 @@
       }
     });
 
+    level.triggers.forEach(function (trigger) {
+      if (!trigger.done && player.x >= trigger.x) {
+        trigger.done = true;
+        fireTrigger(trigger);
+      }
+    });
+
     if (hitHazard() || player.y > CONFIG.height + CONFIG.fallMargin || player.y + PLAYER_H < -CONFIG.fallMargin) {
       die();
       return;
     }
 
-    if (level.finish && player.x >= level.finish.x) completeWorld();
+    if (level.ai && player.x + PLAYER_W >= level.ai.x - 14) startEnding(); // stop just before its legs
+    else if (level.finish && player.x >= level.finish.x) completeWorld();
   }
 
   /* ---------- Particles (dust, sparkles, hits) ---------- */
@@ -776,12 +1084,13 @@
     if (state === 'start') start();
     else if (state === 'paused') resume();
     else if (state === 'between') nextWorld();
-    else if (state === 'finished') restart();
+    else if (state === 'ending') skipEnding();
     else if (state === 'running' && !player.dead && player.ready <= 0) flipBuffer = CONFIG.flipBuffer;
+    // transition and results: nothing (the results screen has its own buttons)
   }
 
   stage.addEventListener('pointerdown', function (event) {
-    if (event.target.closest('button')) return;
+    if (state === 'results' || event.target.closest('button, a')) return;
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     event.preventDefault(); // no text selection, no double-tap zoom
     // If a button still has focus (the pause button, the menu button), let
@@ -798,8 +1107,8 @@
 
   document.addEventListener('keydown', function (event) {
     if (event.ctrlKey || event.altKey || event.metaKey) return;
-    // Let buttons and form fields keep their normal Space and key behaviour.
-    if (event.target.closest && event.target.closest('button, input, textarea, select, [contenteditable]')) return;
+    // Let buttons, links and form fields keep their normal Space and key behaviour.
+    if (event.target.closest && event.target.closest('button, a[href], input, textarea, select, [contenteditable]')) return;
 
     if (event.code === 'Space' || event.key === ' ') {
       event.preventDefault(); // Space must not scroll the page
@@ -811,6 +1120,8 @@
       pause();
     }
   });
+
+  replayButton.addEventListener('click', restart);
 
   pauseButton.addEventListener('click', function () {
     if (state === 'running') {
@@ -841,6 +1152,7 @@
   let sy = 1;
   let camPx = 0;
   let clock = 0;              // s, for background animations
+  let pixelRatio = 1;         // device pixels per CSS pixel
 
   function resize() {
     const box = canvas.getBoundingClientRect();
@@ -853,7 +1165,10 @@
     }
     sx = canvas.width / CONFIG.width;
     sy = canvas.height / CONFIG.height;
+    pixelRatio = box.width > 0 ? canvas.width / box.width : ratio;
     ctx.imageSmoothingEnabled = false;
+    // The journey pictures are drawn at the canvas size: redraw them.
+    if (ending && ending.cards) ending.cards = makePostcards();
   }
 
   function rect(x, y, w, h, color) {
@@ -876,6 +1191,42 @@
       const half = Math.round(Math.sqrt(r * r - dy * dy));
       rect(cx - half, cy + dy, half * 2, 1, color);
     }
+  }
+
+  /* ---------- Circuit lines and the spreading light ----------
+     At the end, light spreads out from the AI chip. "light" holds the chip's
+     position on screen and how far the light has reached (a diamond shape,
+     in game pixels). "left" is how far the layer is scrolled, so a point at
+     x is at x - left on screen. */
+
+  function isLit(x, y, left) {
+    return !!light && Math.abs(x - left - light.cx) + Math.abs(y - light.cy) < light.front;
+  }
+
+  // A horizontal circuit line; the part the light has reached is bright.
+  function traceH(x, y, w, h, color, bright, left) {
+    rect(x, y, w, h, color);
+    if (!light || !bright) return;
+    const reach = light.front - Math.abs(y + h / 2 - light.cy);
+    if (reach <= 0) return;
+    const a = Math.max(x, light.cx - reach + left);
+    const b = Math.min(x + w, light.cx + reach + left);
+    if (b > a) rect(a, y, b - a, h, bright);
+  }
+
+  // A 45-degree step of circuit line, drawn as 2 x 2 squares.
+  function traceDiagonal(x, y, length, dy, color, bright, left) {
+    for (let k = 0; k < length; k++) {
+      const px = x + k;
+      const py = y + dy * k;
+      rect(px, py, 2, 2, bright && isLit(px, py, left) ? bright : color);
+    }
+  }
+
+  // A square solder pad with a hole.
+  function pad(x, y, color, bright, left) {
+    rect(x - 2, y - 2, 4, 4, bright && isLit(x, y, left) ? bright : color);
+    rect(x - 1, y - 1, 2, 2, '#04190f');
   }
 
   /* ---------- Background layers ---------- */
@@ -994,10 +1345,10 @@
     corridor: function (layer, left, camera) {
       const startX = layer.from * TILE;
       const clipLeft = Math.round((startX - camera) * sx);
-      if (clipLeft >= canvas.width) return;
+      if (clipLeft >= ctx.canvas.width) return;
       ctx.save();
       ctx.beginPath();
-      ctx.rect(Math.max(0, clipLeft), 0, canvas.width, canvas.height);
+      ctx.rect(Math.max(0, clipLeft), 0, ctx.canvas.width, ctx.canvas.height);
       ctx.clip();
 
       const saved = camPx;
@@ -1106,6 +1457,93 @@
         rect(tx + 3, layer.base - 6, 2, 6, layer.trunk);
         circle(tx + 4, layer.base - 11, 6, layer.tree);
       }
+    },
+
+    // Circuit board: rows of copper lines with gold pads, and small pulses of
+    // data running along them (orange and faster during OVERCLOCK).
+    board: function (layer, left) {
+      const first = Math.floor(left / layer.spacing) - 1;
+      const last = Math.floor((left + CONFIG.width) / layer.spacing);
+      const pulse = run.overclock ? layer.hot : layer.pulse;
+      const speed = run.overclock ? 260 : 70;
+      for (let lane = 0; lane < layer.lanes; lane++) {
+        const y = layer.top + lane * layer.gap;
+        for (let i = first; i <= last; i++) {
+          const n = i * 13 + lane * 7;
+          if (hash(n, layer.seed) < 0.35) continue;
+          const x0 = i * layer.spacing + 6 + Math.floor(hash(n, layer.seed + 1) * 4) * 8;
+          const length = 64 + Math.floor(hash(n, layer.seed + 2) * 6) * 8;
+          // Some lines step up by 8 pixels and back down (always up, so lines never touch).
+          const jog = hash(n, layer.seed + 3) > 0.55;
+          const a = 8 + Math.floor(hash(n, layer.seed + 4) * 3) * 8;
+          const m = 8 + Math.floor(hash(n, layer.seed + 5) * 2) * 8;
+          if (jog) {
+            traceH(x0, y, a, 2, layer.trace, layer.lit, left);
+            traceDiagonal(x0 + a, y, 8, -1, layer.trace, layer.lit, left);
+            traceH(x0 + a + 8, y - 8, m, 2, layer.trace, layer.lit, left);
+            traceDiagonal(x0 + a + 8 + m, y - 8, 8, 1, layer.trace, layer.lit, left);
+            traceH(x0 + a + 16 + m, y, length - a - 16 - m, 2, layer.trace, layer.lit, left);
+          } else {
+            traceH(x0, y, length, 2, layer.trace, layer.lit, left);
+          }
+          pad(x0, y + 1, layer.pad, layer.litPad, left);
+          pad(x0 + length, y + 1, layer.pad, layer.litPad, left);
+
+          // A pulse of data moving along the line.
+          if (light) continue;
+          const t = (clock * speed + hash(n, layer.seed + 6) * 500) % (length + 160);
+          if (t >= length) continue;
+          let py = y;
+          if (jog) {
+            if (t >= a && t < a + 8) py = y - (t - a);
+            else if (t >= a + 8 && t < a + 8 + m) py = y - 8;
+            else if (t >= a + 8 + m && t < a + 16 + m) py = y - 8 + (t - a - 8 - m);
+          }
+          rect(x0 + Math.floor(t), Math.round(py), 3, 2, pulse);
+        }
+      }
+    },
+
+    // Parts on the board behind the play area: chips, capacitors and memory slots.
+    components: function (layer, left) {
+      const first = Math.floor(left / layer.spacing) - 1;
+      const last = Math.floor((left + CONFIG.width) / layer.spacing);
+      for (let i = first; i <= last; i++) {
+        const kind = hash(i, layer.seed);
+        const x = i * layer.spacing + Math.floor(hash(i, layer.seed + 1) * 40);
+        const y = 52 + Math.floor(hash(i, layer.seed + 2) * 8) * 10;
+        if (kind < 0.45) {
+          // A square chip with legs on all four sides
+          const s = 28 + Math.floor(hash(i, layer.seed + 3) * 3) * 6;
+          for (let k = 4; k < s - 3; k += 4) {
+            rect(x + k, y - 3, 2, 3, layer.pin);
+            rect(x + k, y + s, 2, 3, layer.pin);
+            rect(x - 3, y + k, 3, 2, layer.pin);
+            rect(x + s, y + k, 3, 2, layer.pin);
+          }
+          rect(x, y, s, s, layer.edge);
+          rect(x + 1, y + 1, s - 2, s - 2, layer.body);
+          rect(x + 4, y + 4, 3, 3, layer.mark);
+          rect(x + 8, y + s - 8, s - 16, 2, layer.mark);
+        } else if (kind < 0.75) {
+          // Two round capacitors seen from above
+          for (let k = 0; k < 2; k++) {
+            const cx = x + 8 + k * 22;
+            const cy = y + 10;
+            circle(cx, cy, 8, layer.cap);
+            circle(cx, cy, 6, layer.capTop);
+            rect(cx - 4, cy, 9, 1, layer.cap);
+            rect(cx, cy - 4, 1, 9, layer.cap);
+          }
+        } else {
+          // A memory slot
+          rect(x, y, 72, 10, layer.edge);
+          rect(x + 2, y + 3, 68, 4, layer.body);
+          rect(x + 24, y, 3, 10, layer.mark);
+          rect(x - 3, y + 1, 3, 8, layer.mark);
+          rect(x + 72, y + 1, 3, 8, layer.mark);
+        }
+      }
     }
   };
 
@@ -1146,6 +1584,10 @@
         } else if (m.panels) {
           rect(x, y + 15, TILE, 1, m.detail);
           rect(x + 15, y, 1, TILE, m.detail);
+        } else if (m.traces) {
+          // A copper line across the block and, now and then, a via.
+          traceH(x, y + 8, TILE, 1, m.detail, m.lit, camera);
+          if ((c * 3 + r) % 4 === 0) rect(x + 5, y + 4, 2, 2, m.via);
         } else {
           rect(x + (odd ? 4 : 10), y + (odd ? 5 : 9), 2, 2, m.detail);
         }
@@ -1153,16 +1595,19 @@
         const openAbove = r > 0 && !solidAt(c, r - 1);
         const openBelow = r < ROWS - 1 && !solidAt(c, r + 1);
         // The side that faces the play area gets the surface colour (grass,
-        // tiles, lamps...); the other side a plain darker edge.
+        // tiles, lamps, a glowing edge...); the other side a plain darker edge.
+        const face = run.overclock && m.hot ? m.hot : m.face;
         if (openAbove) {
-          rect(x, y, TILE, 3, upper ? m.under : m.face);
+          if (upper) rect(x, y, TILE, 3, m.under);
+          else traceH(x, y, TILE, 3, face, m.lit, camera);
           if (!upper && m.faceDark) {
             rect(x + (c * 7) % 13, y + 3, 2, 1, m.faceDark);
             rect(x + (c * 11 + 5) % 14, y + 3, 1, 2, m.faceDark);
           }
         }
         if (openBelow) {
-          rect(x, y + TILE - 3, TILE, 3, upper ? m.face : m.under);
+          if (upper) traceH(x, y + TILE - 3, TILE, 3, face, m.lit, camera);
+          else rect(x, y + TILE - 3, TILE, 3, m.under);
           if (upper && m.lamp && c % 5 === 0) rect(x + 3, y + TILE - 3, 10, 3, m.lamp);
         }
         if (!solidAt(c - 1, r)) rect(x, y, 2, TILE, m.edge);
@@ -1176,9 +1621,8 @@
     level.hazards.forEach(function (h) {
       if (!visible(h.x)) return;
       let image;
-      if (h.kind === 'books') image = h.up ? sprites.books : sprites.booksDown;
-      else if (h.kind === 'desk') image = h.up ? sprites.desk : sprites.deskDown;
-      else image = h.up ? level.spikeUp : level.spikeDown;
+      if (h.kind === 'spike') image = h.up ? level.spikeUp : level.spikeDown;
+      else image = h.up ? sprites[h.kind] : sprites[h.kind + 'Down'];
       sprite(image, h.x, h.y);
     });
     level.checkpoints.forEach(function (checkpoint) {
@@ -1201,7 +1645,7 @@
     // Blink while waiting at a checkpoint.
     if (player.ready > 0 && Math.floor(player.ready * 10) % 2 === 1) return;
 
-    const moving = state !== 'start' && player.grounded && player.ready <= 0;
+    const moving = state !== 'start' && state !== 'ending' && player.grounded && player.ready <= 0;
     let frame = 1; // standing and in the air: legs together
     if (moving) frame = Math.floor(player.runTime / CONFIG.runFrameTime) % 4;
     // Small bounce: the body is 1 pixel higher in the "passing" frames.
@@ -1217,20 +1661,327 @@
     });
   }
 
+  /* ---------- Inside the PC: the network port, the AI chip, OVERCLOCK ---------- */
+
+  function onScreen(x0, x1, camera) {
+    return x1 > camera && x0 < camera + CONFIG.width;
+  }
+
+  // Dark opening of the port, behind the player.
+  function drawPortInside(camera) {
+    level.ports.forEach(function (port) {
+      if (!onScreen(port.x0, port.x1, camera)) return;
+      const w = port.x1 - port.x0;
+      rect(port.x0, port.bottom, w, FLOOR_Y - port.bottom, '#0b1220');
+      for (let y = port.bottom + 12; y < FLOOR_Y - 4; y += 14) rect(port.x0, y, w, 1, '#141d33');
+    });
+  }
+
+  // Metal housing of the port with its latch slot, gold contacts and lights.
+  function drawPortHousing(camera) {
+    level.ports.forEach(function (port) {
+      if (!onScreen(port.x0, port.x1, camera)) return;
+      const w = port.x1 - port.x0;
+      const h = port.bottom - port.top;
+      rect(port.x0, port.top, w, h, '#9ca3af');
+      rect(port.x0, port.top, w, 2, '#e5e7eb');
+      for (let x = port.x0 + 32; x < port.x1 - 8; x += 32) rect(x, port.top + 4, 1, h - 12, '#8792a2');
+      rect(port.x0, port.bottom - 4, w, 4, '#6b7280');
+      rect(port.x0, port.top, 3, h, '#d1d5db');
+      rect(port.x1 - 3, port.top, 3, h, '#6b7280');
+      const middle = port.x0 + Math.floor(w / 2);
+      rect(middle - 20, port.bottom - 4, 40, 4, '#374151');
+      for (let k = 0; k < 8; k++) rect(port.x1 - 84 + k * 8, port.bottom, 4, 2, '#eab308');
+      // Link light (amber) and activity light (blinking green)
+      rect(port.x0 + 10, port.bottom - 12, 6, 4, '#f59e0b');
+      rect(port.x0 + 20, port.bottom - 12, 6, 4, Math.floor(clock * 6) % 3 ? '#22c55e' : '#14532d');
+      // Metal floor plate
+      rect(port.x0, FLOOR_Y, w, 3, '#cbd5e1');
+      rect(port.x0, FLOOR_Y + 3, w, CONFIG.height - FLOOR_Y - 3, '#6b7280');
+    });
+  }
+
+  // Letters for the AI chip, 1 = pixel.
+  const AI_LETTERS = [
+    ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
+    ['111', '010', '010', '010', '010', '010', '111']
+  ];
+
+  // How visible the AI chip is: it appears once OVERCLOCK ends.
+  function aiChipAlpha() {
+    if (state === 'running' || state === 'paused') return run.calm ? Math.min(1, run.calmTime / 1.2) : 0;
+    return 1;
+  }
+
+  // Circuit lines fanning out from the chip's left legs across the board
+  // (drawn before the blocks, so the floor covers the lowest ones).
+  function drawAiLines(camera) {
+    const ai = level.ai;
+    if (!ai || !onScreen(ai.x - 280, ai.x, camera)) return;
+    const alpha = aiChipAlpha();
+    if (alpha <= 0) return;
+    ctx.globalAlpha = alpha;
+    for (let k = 0; k < 7; k++) {
+      const ly = ai.y + 10 + k * 7;
+      const out = 6 + Math.abs(k - 3) * 4;
+      const spread = k < 3 ? -1 : k > 3 ? 1 : 0;   // up for the top legs, down for the bottom ones
+      const bend = Math.abs(k - 3) * 12;
+      const farY = ly + spread * bend;
+      traceH(ai.x - out, ly, out, 2, '#15803d', '#ecfeff', camera);
+      if (spread !== 0) traceDiagonal(ai.x - out - bend, farY, bend, -spread, '#15803d', '#ecfeff', camera);
+      traceH(ai.x - 260, farY, 260 - out - bend, 2, '#15803d', '#ecfeff', camera);
+      pad(ai.x - 260, farY + 1, '#7c6224', '#fde68a', camera);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawAiChip(camera) {
+    const ai = level.ai;
+    if (!ai || !onScreen(ai.x - 8, ai.x + ai.size + 8, camera)) return;
+    const alpha = aiChipAlpha();
+    if (alpha <= 0) return;
+    ctx.globalAlpha = alpha;
+    const x = ai.x;
+    const y = ai.y;
+    const s = ai.size;
+    const gold = '#d4a72c';
+
+    // Socket, legs and package
+    rect(x - 8, y + s - 6, s + 16, 6, '#1f2937');
+    rect(x - 8, y + s - 6, s + 16, 1, '#4b5563');
+    for (let k = 0; k < 7; k++) {
+      rect(x - 4, y + 8 + k * 7, 4, 3, gold);
+      rect(x + s, y + 8 + k * 7, 4, 3, gold);
+      rect(x + 8 + k * 7, y - 4, 3, 4, gold);
+    }
+    rect(x, y, s, s - 6, '#374151');
+    rect(x + 2, y + 2, s - 4, s - 10, '#111827');
+
+    // The die in the middle glows, brighter once the light has spread.
+    const glow = light ? Math.min(1, light.front / 260) : 0;
+    const pulse = (Math.sin(clock * 3) + 1) / 2;
+    const dx = x + 14;
+    const dy = y + 9;
+    rect(dx - 2, dy - 2, 40, 40, glow > 0.5 ? '#67e8f9' : '#312e81');
+    rect(dx, dy, 36, 36, glow > 0.5 ? '#22d3ee' : '#4338ca');
+    rect(dx + 4, dy + 4, 28, 28, glow > 0.5 ? '#a5f3fc' : pulse > 0.5 ? '#6366f1' : '#5b5bd6');
+    rect(dx + 8, dy + 8, 20, 20, glow > 0.5 ? '#ecfeff' : '#818cf8');
+
+    // "AI" in pixel letters
+    let lx = dx + 9;
+    AI_LETTERS.forEach(function (letter) {
+      letter.forEach(function (row, ry) {
+        for (let rx = 0; rx < row.length; rx++) {
+          if (row[rx] === '1') rect(lx + rx * 2, dy + 11 + ry * 2, 2, 2, glow > 0.5 ? '#0e7490' : '#ffffff');
+        }
+      });
+      lx += letter[0].length * 2 + 2;
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  // A red tint while OVERCLOCK runs; it flashes (2 times a second) during the warning.
+  function drawOverclockTint() {
+    let alpha = 0;
+    if (run.overclock) {
+      const warning = run.overclockTime < CONFIG.overclockWarningTime;
+      if (warning && !reducedMotion) alpha = Math.floor(run.overclockTime * 4) % 2 ? 0.06 : 0.24;
+      else alpha = 0.1;
+    } else if (run.calm) {
+      alpha = Math.max(0, 0.1 * (1 - run.calmTime / 1.5));
+    }
+    if (alpha <= 0) return;
+    camPx = 0;
+    ctx.globalAlpha = alpha;
+    rect(0, 0, CONFIG.width, CONFIG.height, '#ef4444');
+    ctx.globalAlpha = 1;
+  }
+
+  function clampCamera(camera) {
+    return Math.max(0, Math.min(level.width - CONFIG.width, camera));
+  }
+
+  // One picture of the game: background, blocks, obstacles and the player.
+  function drawScene(camera, x, y, withPlayer) {
+    drawBackground(camera);
+    drawOverclockTint();
+    camPx = Math.round(camera * sx);
+    drawPortInside(camera);
+    drawAiLines(camera);
+    drawBlocks(camera);
+    drawPortHousing(camera);
+    drawAiChip(camera);
+    drawMarkers(camera);
+    if (withPlayer) drawPlayer(x, y);
+    drawParticles();
+  }
+
   function render(alpha) {
+    if (ending && ending.cards) {
+      drawJourney();
+      return;
+    }
     const x = player.prevX + (player.x - player.prevX) * alpha;
     const y = player.prevY + (player.y - player.prevY) * alpha;
 
-    // Follow the player, but never show past the level's edges.
-    let camera = x + PLAYER_W / 2 - CONFIG.cameraLead;
-    camera = Math.max(0, Math.min(level.width - CONFIG.width, camera));
+    // Follow the player, but never show past the level's edges. At the end,
+    // glide over to the AI chip instead.
+    let camera = clampCamera(x + PLAYER_W / 2 - CONFIG.cameraLead);
+    light = null;
+    if (ending) {
+      const k = Math.min(1, ending.t / ENDING.cameraTime);
+      camera = ending.from + (ending.to - ending.from) * k * k * (3 - 2 * k);
+      light = { cx: level.ai.x + level.ai.size / 2 - camera, cy: level.ai.y + level.ai.size / 2, front: ending.front };
+    }
+    lastCamera = camera;
 
-    drawBackground(camera);
-    camPx = Math.round(camera * sx);
-    drawBlocks(camera);
-    drawMarkers(camera);
-    drawPlayer(x, y);
-    drawParticles();
+    drawScene(camera, x, y, true);
+
+    // A short flash when the light starts to spread.
+    if (ending && !reducedMotion) {
+      const flash = 1 - (ending.t - ENDING.lightDelay) / 0.5;
+      if (flash > 0 && flash < 1) {
+        camPx = 0;
+        ctx.globalAlpha = 0.35 * flash;
+        rect(0, 0, CONFIG.width, CONFIG.height, '#ecfeff');
+        ctx.globalAlpha = 1;
+      }
+    }
+    if (transition) drawTransition();
+  }
+
+  /* ---------- From the city to the motherboard ----------
+     The picture breaks into bigger and bigger pixels while circuit lines
+     grow over it; halfway through, the next world is loaded and the pixels
+     shrink back. */
+
+  const pixelCanvas = document.createElement('canvas');
+
+  function pixelate(block) {
+    const size = Math.round(block * sx);
+    if (size < 2) return;
+    const w = Math.ceil(canvas.width / size);
+    const h = Math.ceil(canvas.height / size);
+    if (pixelCanvas.width !== w || pixelCanvas.height !== h) {
+      pixelCanvas.width = w;
+      pixelCanvas.height = h;
+    }
+    const g = pixelCanvas.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.drawImage(canvas, 0, 0, canvas.width, canvas.height, 0, 0, canvas.width / size, canvas.height / size);
+    ctx.drawImage(pixelCanvas, 0, 0, w, h, 0, 0, w * size, h * size);
+  }
+
+  function drawTransition() {
+    const half = CONFIG.transitionTime / 2;
+    const t = transition.t;
+    const amount = t < half ? t / half : Math.max(0, (CONFIG.transitionTime - t) / half); // 0 -> 1 -> 0
+    pixelate(1 + Math.round(amount * amount * 11));
+    camPx = 0;
+    ctx.globalAlpha = 0.6 * amount;
+    rect(0, 0, CONFIG.width, CONFIG.height, '#052e1f');
+    // The lines grow during the first half and fade during the second.
+    ctx.globalAlpha = t < half ? 1 : amount;
+    const grown = t < half ? amount : 1;
+    for (let k = 0; k < 14; k++) {
+      const total = grown * (CONFIG.width + 40) * (0.75 + hash(k, 41) * 0.5);
+      let x = -4;
+      let y = 18 + k * 14;
+      let drawn = 0;
+      let part = 0;
+      while (drawn < total && x < CONFIG.width + 4) {
+        if (part % 2 === 0) {
+          const length = Math.min(24 + Math.floor(hash(k * 9 + part, 43) * 6) * 8, total - drawn);
+          rect(x, y, length, 2, '#34d399');
+          x += length;
+          drawn += length;
+        } else {
+          const dy = hash(k * 9 + part, 47) > 0.5 ? 1 : -1;
+          for (let j = 0; j < 6 && drawn < total; j++) {
+            rect(x, y, 2, 2, '#34d399');
+            x++;
+            y += dy;
+            drawn++;
+          }
+        }
+        part++;
+      }
+      if (grown < 1) rect(x - 1, y - 1, 4, 4, '#ecfeff');
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------- The whole journey ----------
+     One picture of each world is drawn off screen; the camera then zooms out
+     from the last one until all four are side by side. */
+
+  function makePostcards() {
+    const saved = { ctx: ctx, level: level, light: light };
+    const cards = worlds.map(function (world, i) {
+      const card = document.createElement('canvas');
+      card.width = canvas.width;
+      card.height = canvas.height;
+      ctx = card.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      level = world;
+      const last = i === worlds.length - 1;
+      const camera = last ? lastCamera : clampCamera(world.postcard);
+      light = last && world.ai ? { cx: world.ai.x + world.ai.size / 2 - camera, cy: world.ai.y + world.ai.size / 2, front: 2000 } : null;
+      drawScene(camera, player.x, player.y, last);
+      return card;
+    });
+    ctx = saved.ctx;
+    level = saved.level;
+    light = saved.light;
+    return cards;
+  }
+
+  function drawJourney() {
+    const cards = ending.cards;
+    const W = CONFIG.width;
+    const H = CONFIG.height;
+    const GAP = 20;
+    const total = cards.length * W + (cards.length - 1) * GAP;
+    const fit = (W - 24) / total;
+    let k = Math.min(1, Math.max(0, (ending.t - ENDING.zoomAt) / ENDING.zoomTime));
+    k = k * k * (3 - 2 * k);
+    const scale = Math.exp(Math.log(fit) * k);
+    const along = (1 - scale) / (1 - fit);
+    const focus = (total - W / 2) + (total / 2 - (total - W / 2)) * along;
+
+    ctx.fillStyle = '#0b1120';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.imageSmoothingEnabled = true;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+    ctx.lineWidth = Math.max(1, Math.round(pixelRatio));
+    const top = H / 2 - (H / 2) * scale;
+    const cardTop = Math.round(top * sy);
+    const cardBottom = Math.round((top + H * scale) * sy);
+    cards.forEach(function (card, i) {
+      const left = (i * (W + GAP) - focus) * scale + W / 2;
+      const x0 = Math.round(left * sx);
+      const x1 = Math.round((left + W * scale) * sx);
+      if (x1 < 0 || x0 > canvas.width) return;
+      ctx.drawImage(card, x0, cardTop, x1 - x0, cardBottom - cardTop);
+      if (scale < 0.95) ctx.strokeRect(x0 + 0.5, cardTop + 0.5, x1 - x0 - 1, cardBottom - cardTop - 1);
+    });
+    ctx.imageSmoothingEnabled = false;
+
+    // Names under the pictures once the camera has stopped.
+    const labels = Math.min(1, Math.max(0, (ending.t - ENDING.zoomAt - ENDING.zoomTime) / 0.6));
+    if (labels > 0) {
+      const size = Math.max(Math.round(7 * sy), Math.round(11 * pixelRatio));
+      ctx.globalAlpha = labels;
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '600 ' + size + 'px ' + fontFamily;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      worlds.forEach(function (world, i) {
+        const center = (i * (W + GAP) + W / 2 - focus) * scale + W / 2;
+        ctx.fillText(world.shortName, Math.round(center * sx), cardBottom + Math.round(6 * sy));
+      });
+      ctx.globalAlpha = 1;
+    }
   }
 
   /* ======================================================================
@@ -1248,10 +1999,13 @@
     lastTime = now;
     clock += passed;
 
-    if (state === 'running') {
+    if (state === 'running' || state === 'transition' || state === 'ending') {
       accumulator += passed;
       while (accumulator >= STEP) {
-        update(STEP);
+        if (state === 'running') update(STEP);
+        else if (state === 'transition') updateTransition(STEP);
+        else if (state === 'ending') updateEnding(STEP);
+        else break; // the state changed during this frame (paused, results...)
         accumulator -= STEP;
       }
     } else {
