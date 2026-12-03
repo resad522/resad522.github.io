@@ -1141,6 +1141,66 @@ h3 {
   animation: story-blink 1.6s ease-in-out infinite;
 }
 
+.story-overlay-eyebrow {
+  font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a5f3fc;
+}
+
+.story-overlay-note {
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  font-weight: 600;
+  color: #fde68a;
+}
+
+/* "World complete" and end screens: a longer line of text, so a smaller title. */
+.story-overlay.is-card .story-overlay-title {
+  max-width: 30ch;
+  margin-inline: auto;
+  font-size: clamp(1.05rem, 3.6vw, 2rem);
+  line-height: 1.25;
+}
+
+.story-overlay.is-card .story-overlay-text {
+  margin-top: 0.25rem;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+}
+
+/* HUD: world name, memory chips and time, top left */
+.story-hud {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  max-width: calc(100% - 4.5rem);
+  pointer-events: none;
+}
+
+.story-hud > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  font-size: clamp(0.65rem, 1.6vw, 0.85rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  white-space: nowrap;
+  background: rgb(15 23 42 / 0.6);
+  border-radius: var(--radius-pill);
+}
+
+.story-hud-icon {
+  display: block;
+  width: 1.1em;
+  height: auto;
+  shape-rendering: crispEdges;
+}
+
 @keyframes story-blink {
   50% { opacity: 0.55; }
 }

@@ -40,11 +40,27 @@
       <div class="container">
         <h1 class="visually-hidden" id="story-title">My Story</h1>
         <div class="story-stage" id="story-game" tabindex="0" role="group" aria-label="My Story game" aria-describedby="story-help">
-          <canvas class="story-canvas" role="img" aria-label="A boy runs through a level with floors, ceilings, gaps and spikes."></canvas>
+          <canvas class="story-canvas" role="img" aria-label="A boy runs through the places of my story: Dasta Kend, my school and ADA University in Baku."></canvas>
 
-          <!-- Start, pause and end screens (text set by story-game.js) -->
+          <!-- HUD: world, memory chips and time (updated by story-game.js) -->
+          <div class="story-hud" aria-hidden="true" hidden>
+            <span class="story-hud-world"></span>
+            <span class="story-hud-chips">
+              <svg class="story-hud-icon" viewBox="0 0 11 7" width="15" height="10" focusable="false">
+                <path fill="#fbbf24" d="M1 0h1v1H1zM3 0h1v1H3zM5 0h1v1H5zM7 0h1v1H7zM9 0h1v1H9zM1 6h1v1H1zM3 6h1v1H3zM5 6h1v1H5zM7 6h1v1H7zM9 6h1v1H9z"/>
+                <path fill="#0f172a" d="M0 1h11v5H0z"/>
+                <path fill="#22d3ee" d="M2 3h7v1H2z"/>
+              </svg>
+              <span class="story-hud-chips-count">0/0</span>
+            </span>
+            <span class="story-hud-time">0:00.0</span>
+          </div>
+
+          <!-- Start, pause, "world complete" and end screens (text set by story-game.js) -->
           <div class="story-overlay">
+            <p class="story-overlay-eyebrow" hidden></p>
             <p class="story-overlay-title">My Story</p>
+            <p class="story-overlay-note" hidden></p>
             <p class="story-overlay-text">Press Space or tap to start</p>
           </div>
 
@@ -65,8 +81,8 @@
         </div>
         <p class="story-help" id="story-help">
           Flip gravity with Space, a click or a tap. You can only flip while touching the floor or
-          the ceiling. Spikes and falls send you back to the last checkpoint. Pause with P or the
-          pause button.
+          the ceiling. Obstacles and falls send you back to the last checkpoint. Collect the memory
+          chips on the way. Pause with P or the pause button.
         </p>
       </div>
     </section>
