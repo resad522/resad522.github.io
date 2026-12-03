@@ -17,7 +17,7 @@ build tools or backend, and is hosted for free on GitHub Pages.
 | Home | `index.html` | Profile photo, name, a one-line title and a short introduction. On the first visit of a browser session, a welcome screen lets visitors choose between *Play my story* and *Enter website* |
 | About | `about.html` | Background & Education, Skills, Courses & Self-Learning and Activities & Experience |
 | Projects | `projects.html` | Project cards, each with an image, a title, a description, the technologies used and an optional link |
-| My Story | `story.html` | *My Story*, a 2D gravity-flip runner drawn on a canvas (one test level for now) |
+| My Story | `story.html` | *My Story*, a 2D gravity-flip runner through three worlds of my story: Dasta Kend, School and ADA University in Baku |
 
 Every page shares the same navigation bar (Home, About, Projects, My Story) and the same footer,
 which includes a GitHub icon linking to this repository.
@@ -38,7 +38,7 @@ resad522.github.io/
 ├── js/
 │   ├── script.js       Shared script for every page
 │   ├── welcome.js      Welcome screen (Home page only)
-│   ├── story-levels.js Game settings (CONFIG) and level data (My Story page only)
+│   ├── story-levels.js Game settings (CONFIG), level pieces and worlds (My Story page only)
 │   └── story-game.js   Game engine and pixel-art sprites (My Story page only)
 ├── images/
 │   ├── favicon.svg     Browser tab icon
@@ -68,11 +68,13 @@ opened from the folder and when served from GitHub Pages.
   (`IntersectionObserver`, turned off for visitors who prefer reduced motion), a fallback
   for missing images, and the current year in the footer.
 - **HTML canvas**: the *My Story* game. The player runs right on their own and flips gravity
-  with Space, a click or a tap; spikes and falls send them back to the last checkpoint.
-  It uses a fixed physics timestep, so the speed is the same at any frame rate, and the
-  canvas scales to the screen with crisp pixel art. Speeds, gravity and the canvas size are
-  in the `CONFIG` object at the top of `js/story-levels.js`, and levels are drawn there as
-  rows of characters.
+  with Space, a click or a tap; obstacles and falls send them back to the last checkpoint.
+  Each world has its own background (flat shapes in parallax layers), colours, obstacles,
+  three memory chips to collect and a checkpoint in the middle, and a HUD shows the world,
+  the chips and the time. It uses a fixed physics timestep, so the speed is the same at any
+  frame rate, and the canvas scales to the screen with crisp pixel art. Speeds, gravity and
+  the canvas size are in the `CONFIG` object at the top of `js/story-levels.js`; level pieces
+  are drawn there as rows of characters, and each world is a list of those pieces.
 - **SVG**: the browser tab icon, the GitHub icon in the footer and the icons on the welcome screen,
   written directly in the code instead of using an icon library.
 - **Git and GitHub**: version control and code hosting.
