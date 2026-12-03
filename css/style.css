@@ -660,6 +660,25 @@ h3 {
   color: var(--color-text);
 }
 
+/* Activity cards keep their links at the bottom, even when cards differ in length. */
+.activity-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding: 1rem 0 0;
+  margin-top: auto;
+  list-style: none;
+}
+
+.card-links a {
+  font-weight: 600;
+}
+
 /* Timeline (education) */
 .timeline {
   position: relative;
