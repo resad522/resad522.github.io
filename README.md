@@ -17,7 +17,7 @@ build tools or backend, and is hosted for free on GitHub Pages.
 | Home | `index.html` | Profile photo, name, a one-line title and a short introduction. On the first visit of a browser session, a welcome screen lets visitors choose between *Play my story* and *Enter website* |
 | About | `about.html` | Background & Education, Skills, Courses & Self-Learning and Activities & Experience |
 | Projects | `projects.html` | Project cards, each with an image, a title, a description, the technologies used and an optional link |
-| My Story | `story.html` | The game area for *My Story*, a 2D game (coming soon) |
+| My Story | `story.html` | *My Story*, a 2D gravity-flip runner drawn on a canvas (one test level for now) |
 
 Every page shares the same navigation bar (Home, About, Projects, My Story) and the same footer,
 which includes a GitHub icon linking to this repository.
@@ -37,7 +37,9 @@ resad522.github.io/
 │   └── style.css       All styles for every page
 ├── js/
 │   ├── script.js       Shared script for every page
-│   └── welcome.js      Welcome screen (Home page only)
+│   ├── welcome.js      Welcome screen (Home page only)
+│   ├── story-levels.js Game settings (CONFIG) and level data (My Story page only)
+│   └── story-game.js   Game engine and pixel-art sprites (My Story page only)
 ├── images/
 │   ├── favicon.svg     Browser tab icon
 │   ├── profile.jpg     Profile photo (Home and About)
@@ -49,7 +51,8 @@ resad522.github.io/
 ```
 
 All styles live in `css/style.css`. Scripts live in `js/script.js` (every page) and
-`js/welcome.js` (loaded only on the Home page); there is no inline CSS or JavaScript in the HTML.
+`js/welcome.js` (Home page only), and the game in `js/story-levels.js` and `js/story-game.js`
+(My Story page only); there is no inline CSS or JavaScript in the HTML.
 Every link between pages and every file path is relative, so the site works the same when
 opened from the folder and when served from GitHub Pages.
 
@@ -64,6 +67,12 @@ opened from the folder and when served from GitHub Pages.
   the mobile navigation menu, fade-in animations on scroll
   (`IntersectionObserver`, turned off for visitors who prefer reduced motion), a fallback
   for missing images, and the current year in the footer.
+- **HTML canvas**: the *My Story* game. The player runs right on their own and flips gravity
+  with Space, a click or a tap; spikes and falls send them back to the last checkpoint.
+  It uses a fixed physics timestep, so the speed is the same at any frame rate, and the
+  canvas scales to the screen with crisp pixel art. Speeds, gravity and the canvas size are
+  in the `CONFIG` object at the top of `js/story-levels.js`, and levels are drawn there as
+  rows of characters.
 - **SVG**: the browser tab icon, the GitHub icon in the footer and the icons on the welcome screen,
   written directly in the code instead of using an icon library.
 - **Git and GitHub**: version control and code hosting.

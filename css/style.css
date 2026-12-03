@@ -1072,40 +1072,127 @@ h3 {
   to { opacity: 1; transform: none; }
 }
 
-/* 11. My Story page
+/* 11. My Story page (gravity-flip runner)
    ==========================================================================
-   Markup: story.html. The game will be drawn inside .story-stage.
+   Markup: story.html. Engine: js/story-game.js. Settings: js/story-levels.js.
+   story-game.js sets --game-ratio and --game-aspect from CONFIG, so the stage
+   always has the same shape as the game.
    ========================================================================== */
 .story-section {
-  padding-block: clamp(2rem, 5vw, 3.5rem);
+  padding-block: clamp(1.5rem, 4vw, 3rem);
 }
 
+/* Full width, but never taller than the screen (useful on phones held
+   sideways): the width is capped by the height that is left. */
 .story-stage {
+  position: relative;
+  width: 100%;
+  max-width: calc((100vh - var(--header-h) - 3rem) * var(--game-aspect, 1.7857));
+  max-width: calc((100svh - var(--header-h) - 3rem) * var(--game-aspect, 1.7857));
+  min-width: min(100%, 280px);
+  margin-inline: auto;
+  aspect-ratio: var(--game-ratio, 400 / 224);
+  overflow: hidden;
+  color: #fff;
+  background: var(--color-footer);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.story-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* Start, pause and "level complete" screens */
+.story-overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-content: center;
+  gap: 0.35rem;
+  padding: 1rem;
+  text-align: center;
+  background: rgb(15 23 42 / 0.55);
+}
+
+.js .story-overlay {
+  display: grid;
+}
+
+.story-overlay-title {
+  font-size: clamp(1.4rem, 5vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.story-overlay-text {
+  font-size: clamp(0.95rem, 2.6vw, 1.3rem);
+  font-weight: 600;
+  color: #e0e7ff;
+  animation: story-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes story-blink {
+  50% { opacity: 0.55; }
+}
+
+.story-pause {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
   display: grid;
   place-items: center;
-  aspect-ratio: 3 / 4; /* tall on phones, wide (16 / 9) on bigger screens */
-  padding: 1.5rem;
-  color: #cbd5e1;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: #fff;
+  cursor: pointer;
+  background: rgb(15 23 42 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 50%;
+  transition: background-color var(--transition);
+}
+
+.story-pause:hover {
+  background: rgb(15 23 42 / 0.8);
+}
+
+.story-pause:focus-visible {
+  outline-color: #fff;
+  outline-offset: 2px;
+}
+
+/* Pause icon while playing, play icon while paused. */
+.story-pause[aria-pressed="true"] .story-icon-pause,
+.story-pause:not([aria-pressed="true"]) .story-icon-play {
+  display: none;
+}
+
+.story-noscript {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  font-weight: 600;
   text-align: center;
-  background-color: var(--color-footer);
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
-  background-size: 32px 32px;
-  border-radius: calc(var(--radius) * 1.5);
-  box-shadow: var(--shadow);
 }
 
-@media (min-width: 640px) {
-  .story-stage {
-    aspect-ratio: 16 / 9;
-  }
-}
-
-.story-placeholder {
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
-  font-weight: 700;
-  letter-spacing: -0.01em;
+.story-help {
+  max-width: 40rem;
+  margin: 1rem auto 0;
+  font-size: 0.95rem;
+  text-align: center;
+  color: var(--color-muted);
 }
 
 /* 12. Footer */

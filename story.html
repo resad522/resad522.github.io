@@ -8,6 +8,8 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js"></script>
+  <script src="js/story-levels.js" defer></script>
+  <script src="js/story-game.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,13 +34,40 @@
 
   <main id="main">
     <!-- ===== My Story game =====
-         The game will be drawn inside .story-stage. Styles: section 11 of css/style.css. -->
+         Engine: js/story-game.js. Settings and levels: js/story-levels.js.
+         Styles: section 11 of css/style.css. -->
     <section class="section story-section" aria-labelledby="story-title">
       <div class="container">
         <h1 class="visually-hidden" id="story-title">My Story</h1>
-        <div class="story-stage" id="story-game">
-          <p class="story-placeholder">Game coming soon</p>
+        <div class="story-stage" id="story-game" tabindex="0" role="group" aria-label="My Story game" aria-describedby="story-help">
+          <canvas class="story-canvas" role="img" aria-label="A boy runs through a level with floors, ceilings, gaps and spikes."></canvas>
+
+          <!-- Start, pause and end screens (text set by story-game.js) -->
+          <div class="story-overlay">
+            <p class="story-overlay-title">My Story</p>
+            <p class="story-overlay-text">Press Space or tap to start</p>
+          </div>
+
+          <button class="story-pause" type="button" aria-label="Pause game" aria-pressed="false" hidden>
+            <svg class="story-icon-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>
+            </svg>
+            <svg class="story-icon-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.24-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14Z"/>
+            </svg>
+          </button>
+
+          <p class="story-status visually-hidden" aria-live="polite"></p>
+
+          <noscript>
+            <p class="story-noscript">The game needs JavaScript to run.</p>
+          </noscript>
         </div>
+        <p class="story-help" id="story-help">
+          Flip gravity with Space, a click or a tap. You can only flip while touching the floor or
+          the ceiling. Spikes and falls send you back to the last checkpoint. Pause with P or the
+          pause button.
+        </p>
       </div>
     </section>
   </main>
