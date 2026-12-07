@@ -18,7 +18,7 @@ Vanta.js for the moving network background on the Home page.
 | Home | `index.html` | A profile header (photo, name, title and a short introduction) over a moving network background, then widget cards with quick facts (now building, learning, goal) and links to My Story, About and Projects. On the first visit of a browser session, a welcome screen lets visitors choose between *Play my story* and *Enter website* |
 | About | `about.html` | Grouped sections with large titles, like iOS Settings: Background (with an "At a glance" list), Education, Skills (with plain level labels), Courses and self-learning, and Activities and experience |
 | Projects | `projects.html` | Project cards with a cover, a title, a short text and technology tags. Clicking a card opens its details in a native `<dialog>` |
-| My Story | `story.html` | *My Story*, a 2D gravity-flip runner through four worlds of my story: Dasta Kend, School, ADA University in Baku and Inside the PC, followed by a results screen |
+| My Story | `story.html` | A large title with the four worlds of my story (Dasta Kend, School, ADA University in Baku and Inside the PC), then *My Story*, a 2D gravity-flip runner through those worlds. Start, pause and "world complete" screens are frosted cards on top of the game, the results come up as a light sheet, and a "How to play" list sits below the game |
 
 Every page shares the same navigation bar (Home, About, Projects, My Story) and the same footer,
 which includes a GitHub icon linking to this repository.
@@ -37,14 +37,16 @@ resad522.github.io/
 ├── CLAUDE.md           Rules and design direction for working on the site
 ├── MY_INFO.md          All personal text used on the site
 ├── css/
-│   ├── tokens.css      Design tokens: colours, type sizes, spacing, radii, shadows
-│   ├── base.css        Reset, typography, page layout and background
-│   ├── components.css  Navigation bar, footer, cards, buttons, tags, welcome screen
+│   ├── tokens.css      Design tokens: colours, type sizes, spacing, radii, shadows, motion
+│   ├── base.css        Reset, typography, page layout, background, reduced motion
+│   ├── components.css  Navigation bar, buttons, tags, status and level labels, profile
+│   │                   photo, footer, welcome screen, grouped lists, dialog
 │   └── pages/          Styles used by one page only
-│       ├── home.css
-│       ├── about.css
-│       ├── projects.css
-│       └── story.css
+│       ├── home.css      Profile header, widget cards, network background layers
+│       ├── about.css     Section layout and the education timeline
+│       ├── projects.css  Project cards and covers
+│       └── story.css     Title with the four worlds, game stage, cards on the game,
+│                         HUD, results sheet, "How to play" list
 ├── js/
 │   ├── script.js       Shared script for every page
 │   ├── welcome.js      Welcome screen (Home page only)
@@ -70,12 +72,29 @@ then its own file in `css/pages/`. Colours, radii and sizes are set once as vari
 Every link between pages and every file path is relative, so the site works the same when
 opened from the folder and when served from GitHub Pages.
 
+## Design and accessibility
+
+- **Look**: light mode only, inspired by iOS: a soft off-white background, white cards with
+  thin borders and large rounded corners, very light shadows, and one accent colour
+  (circuit-board green, `#0f766e`). The top bar and the cards on top of the game are
+  translucent and blurred, with a solid fallback in browsers without `backdrop-filter`.
+- **Type and icons**: the system font of each device, large bold page titles, 17px body text,
+  and simple line icons drawn in inline SVG.
+- **Hardware theme**: small touches from my story about computers and AI hardware, such as
+  the network background on Home and the worlds shown as pads joined by circuit traces.
+- **Accessibility**: text meets WCAG AA contrast (4.5:1), every page starts with a skip link,
+  all controls work with the keyboard and show a visible focus ring, images have alt text,
+  and animations are turned off for visitors who prefer reduced motion.
+- **Responsive**: checked at phone (360px and 390px), tablet (768px and 1024px) and desktop
+  (1280px and 1440px) widths, with no sideways scrolling.
+
 ## Technologies used
 
 - **HTML5**: semantic page structure (`header`, `nav`, `main`, `section`, `article`, `footer`)
   with accessibility features such as a skip link, labelled navigation and image alt text.
 - **CSS3**: custom properties (variables) for colours and sizes, Flexbox and Grid for layout,
-  media queries for the responsive design, and transitions for hover effects.
+  media queries for the responsive design, container queries so the text on the game scales
+  with the game, `backdrop-filter` for the frosted surfaces, and transitions for hover effects.
 - **JavaScript (vanilla)**: the welcome screen on the Home page (shown once per browser session
   with `sessionStorage`, closes with a fade or the Esc key, and works with the keyboard),
   the mobile navigation menu, fade-in animations on scroll
@@ -101,8 +120,9 @@ opened from the folder and when served from GitHub Pages.
   Speeds, gravity, timings and the canvas size are in the `CONFIG` object at the top of
   `js/story-levels.js`; level pieces are drawn there as rows of characters, and each world
   is a list of those pieces.
-- **SVG**: the browser tab icon, the line icons in the navigation bar, the Home widgets and the
-  welcome screen, and the GitHub icon in the footer,
+- **SVG**: the browser tab icon, the line icons in the navigation bar, the Home widgets, the
+  welcome screen, the About rows, the project covers and the "How to play" list, and the
+  GitHub icon in the footer,
   written directly in the code instead of using an icon library.
 - **Git and GitHub**: version control and code hosting.
 - **GitHub Pages**: free static hosting for the live site.

@@ -4,29 +4,124 @@
    Markup: story.html. Engine: js/story-game.js. Settings: js/story-levels.js.
    story-game.js sets --game-ratio and --game-aspect from CONFIG, so the stage
    always has the same shape as the game.
-   The game stage is dark on purpose (it shows the game's own world), so the
-   light colours inside it belong to the game art and are set here directly.
+
+   The page around the game follows the site design: a large title with the
+   four worlds, light frosted cards on top of the game (start, pause, "world
+   complete"), a light results sheet and a "How to play" group below.
+   The game stage itself stays dark, because it shows the game's own world.
+
+   1. Page title and the four worlds
+   2. Game stage
+   3. Cards on top of the game (start, pause, world complete)
+   4. HUD and pause button
+   5. Messages during the game
+   6. Results after the last world
+   7. How to play
    ========================================================================== */
-.story-section {
-  padding-block: clamp(1.5rem, 4vw, 3rem);
+
+/* The title, the game and the help share one narrower column, so the game
+   fits on a laptop screen together with the title. */
+.story-header .container,
+.story-section .container {
+  --container: 1000px;
 }
 
-/* Full width, but never taller than the screen (useful on phones held
-   sideways): the width is capped by the height that is left. */
+/* 1. Page title and the four worlds */
+.story-header {
+  padding-block: clamp(1.5rem, 4vw, 2.75rem) var(--space-4);
+}
+
+.story-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.story-header .page-title {
+  margin-bottom: var(--space-1);
+}
+
+/* The worlds as small pads joined by thin traces, like on a circuit board */
+.story-route {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) 0;
+  padding: 0;
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  list-style: none;
+}
+
+.story-route li {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  white-space: nowrap;
+}
+
+.story-route li + li::before {
+  content: "";
+  width: 1.25rem;
+  height: 2px;
+  margin-right: 0.1rem;
+  margin-left: 0.6rem;
+  background: var(--color-border-strong);
+}
+
+.story-route-pad {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent-strong);
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-xs);
+}
+
+/* Phones: two rows of two, so no trace would start a line. */
+@media (max-width: 560px) {
+  .story-route {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-4);
+    width: 100%;
+  }
+
+  .story-route li + li::before {
+    display: none;
+  }
+}
+
+/* 2. Game stage */
+.story-header + .story-section {
+  padding-top: var(--space-2);
+  padding-bottom: clamp(3.5rem, 8vw, 6rem);
+}
+
+/* Full width of the column, but never taller than the screen (useful on
+   phones held sideways): the width is capped by the height that is left. */
 .story-stage {
   position: relative;
   width: 100%;
-  max-width: calc((100vh - var(--header-h) - 3rem) * var(--game-aspect, 1.7857));
-  max-width: calc((100svh - var(--header-h) - 3rem) * var(--game-aspect, 1.7857));
+  max-width: calc((100vh - var(--header-h) - 2rem) * var(--game-aspect, 1.7857));
+  max-width: calc((100svh - var(--header-h) - 2rem) * var(--game-aspect, 1.7857));
   min-width: min(100%, 280px);
   margin-inline: auto;
   aspect-ratio: var(--game-ratio, 400 / 224);
   container-type: inline-size; /* text inside scales with the game (cqi units) */
   overflow: hidden;
-  color: #fff;
+  color: var(--color-on-accent);
   background: var(--color-game-bg);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -41,64 +136,132 @@
   image-rendering: pixelated;
 }
 
-/* Start, pause and "level complete" screens */
+.story-noscript {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* 3. Cards on top of the game: start, pause and "world complete".
+   The game is dimmed a little and a frosted white card sits in the middle
+   (solid white where blur is not supported). */
 .story-overlay {
   position: absolute;
   inset: 0;
   display: none;
-  place-content: center;
-  gap: 0.35rem;
-  padding: 1rem;
-  text-align: center;
-  background: rgb(15 23 42 / 0.55);
+  place-items: center;
+  padding: clamp(0.5rem, 3cqi, 1.5rem);
+  background: var(--color-game-dim);
 }
 
 .js .story-overlay {
   display: grid;
 }
 
-.story-overlay-title {
-  font-size: clamp(1.4rem, 5vw, 2.6rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+.story-card {
+  display: grid;
+  gap: clamp(0.25rem, 1.2cqi, 0.6rem);
+  justify-items: center;
+  max-width: min(100%, 34rem);
+  padding: clamp(0.7rem, 3.5cqi, 1.75rem) clamp(1rem, 5cqi, 2.5rem);
+  text-align: center;
+  color: var(--color-text);
+  background: var(--color-glass-fallback);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  animation: story-card-in 0.25s var(--ease);
 }
 
-.story-overlay-text {
-  font-size: clamp(0.95rem, 2.6vw, 1.3rem);
-  font-weight: 600;
-  color: #e2e8f0;
-  animation: story-blink 1.6s ease-in-out infinite;
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .story-card {
+    background: var(--color-glass-strong);
+    -webkit-backdrop-filter: var(--blur-glass);
+    backdrop-filter: var(--blur-glass);
+  }
+}
+
+@keyframes story-card-in {
+  from { opacity: 0; transform: scale(0.96); }
 }
 
 .story-overlay-eyebrow {
-  font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+  font-size: clamp(0.65rem, 1.8cqi, 0.85rem);
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #a5f3fc;
+  color: var(--color-accent-strong);
 }
 
+.story-overlay-title {
+  font-size: clamp(1.3rem, 5.5cqi, 2.6rem);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* "Memory chips: 3/4" on the "world complete" card */
 .story-overlay-note {
-  font-size: clamp(0.8rem, 2vw, 1rem);
+  padding: 0.15em 0.75em;
+  font-size: clamp(0.7rem, 2cqi, 0.95rem);
   font-weight: 600;
-  color: #fde68a;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent-strong);
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-pill);
 }
 
-/* "World complete" and end screens: a longer line of text, so a smaller title. */
+/* "Press Space or tap to start": shaped like a button, because a tap
+   anywhere on the game does exactly that. */
+.story-overlay-text {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  margin-top: clamp(0.1rem, 1cqi, 0.4rem);
+  padding: 0.55em 1.2em;
+  font-size: clamp(0.75rem, 2.3cqi, 1rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+}
+
+.story-overlay-text::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.6em;
+  height: 0.7em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* "World complete" card: a longer line of text, so a smaller title. */
 .story-overlay.is-card .story-overlay-title {
-  max-width: 30ch;
-  margin-inline: auto;
-  font-size: clamp(1.05rem, 3.6vw, 2rem);
+  max-width: 28ch;
+  font-size: clamp(1rem, 3.8cqi, 1.75rem);
   line-height: 1.25;
 }
 
-.story-overlay.is-card .story-overlay-text {
-  margin-top: 0.25rem;
-  font-size: clamp(0.8rem, 2vw, 1rem);
+/* Small game area (phones): a tighter card. */
+@container (max-width: 420px) {
+  .story-card {
+    gap: 0.2rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: var(--radius);
+  }
+
+  .story-overlay-text {
+    padding: 0.45em 1em;
+  }
 }
 
-/* HUD: world name, memory chips and time, top left */
+/* 4. HUD (world, memory chips, time) and the pause button: small frosted
+   pills in the corners. */
 .story-hud {
   position: absolute;
   top: 0.6rem;
@@ -110,17 +273,32 @@
   pointer-events: none;
 }
 
+.story-hud > span,
+.story-pause {
+  color: var(--color-text);
+  background: var(--color-glass-fallback);
+  box-shadow: var(--shadow-sm);
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .story-hud > span,
+  .story-pause {
+    background: var(--color-glass-strong);
+    -webkit-backdrop-filter: var(--blur-glass);
+    backdrop-filter: var(--blur-glass);
+  }
+}
+
 .story-hud > span {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   padding: 0.2rem 0.6rem;
-  font-size: clamp(0.65rem, 1.6vw, 0.85rem);
-  font-weight: 700;
+  font-size: clamp(0.65rem, 1.6cqi, 0.85rem);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1.4;
   white-space: nowrap;
-  background: rgb(15 23 42 / 0.6);
   border-radius: var(--radius-pill);
 }
 
@@ -129,10 +307,6 @@
   width: 1.1em;
   height: auto;
   shape-rendering: crispEdges;
-}
-
-@keyframes story-blink {
-  50% { opacity: 0.55; }
 }
 
 .story-pause {
@@ -144,20 +318,19 @@
   width: 40px;
   height: 40px;
   padding: 0;
-  color: #fff;
   cursor: pointer;
-  background: rgb(15 23 42 / 0.55);
-  border: 1px solid rgb(255 255 255 / 0.3);
+  border: 0;
   border-radius: 50%;
-  transition: background-color var(--transition);
+  transition: transform var(--transition);
 }
 
 .story-pause:hover {
-  background: rgb(15 23 42 / 0.8);
+  transform: scale(1.06);
 }
 
+/* White ring: the green one would not show on the dark game. */
 .story-pause:focus-visible {
-  outline-color: #fff;
+  outline-color: var(--color-on-accent);
   outline-offset: 2px;
 }
 
@@ -167,8 +340,9 @@
   display: none;
 }
 
-/* Messages during the game: the network port, the OVERCLOCK warning and the
-   last line. They sit above the middle, between the ceiling and the floor. */
+/* 5. Messages during the game: the network port, the OVERCLOCK warning and
+   the last line. They sit above the middle, between the ceiling and the
+   floor (positions matter for the game, keep them). */
 .story-banner {
   position: absolute;
   top: 32%;
@@ -182,32 +356,28 @@
   font-weight: 700;
   line-height: 1.3;
   text-align: center;
-  color: #d1fae5;
+  color: var(--color-accent-strong);
   pointer-events: none;
-  background: rgb(4 30 21 / 0.82);
-  border: 1px solid rgb(110 231 183 / 0.7);
+  background: var(--color-glass-fallback);
   border-radius: var(--radius-pill);
+  box-shadow: var(--shadow);
   transform: translateY(-50%);
-  animation: story-banner-in 0.35s ease-out;
+  animation: story-banner-in 0.35s var(--ease);
 }
 
 .story-banner.is-warning {
   letter-spacing: 0.16em;
-  color: #fff;
-  background: rgb(185 28 28 / 0.9);
-  border-color: #fecaca;
+  color: var(--color-on-accent);
+  background: var(--color-danger);
   animation: story-warning 0.5s steps(1, end) infinite; /* 2 flashes a second */
 }
 
 .story-banner.is-final {
   top: 15%;
-  padding: 0.2em 0.8em;
+  padding: 0.25em 0.9em;
   font-size: clamp(1.05rem, 5cqi, 2.2rem);
-  font-weight: 800;
-  color: #fff;
-  text-shadow: 0 0 14px rgb(34 211 238 / 0.9);
-  background: rgb(4 20 15 / 0.7);
-  border: 0;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
   animation-duration: 1s;
 }
 
@@ -219,20 +389,22 @@
   50% { opacity: 0.3; }
 }
 
-/* Results after the last world */
+/* 6. Results after the last world: a light sheet over the whole game, with
+   the numbers in one white box (like a row of iOS widgets). */
 .story-results {
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(0.3rem, 1.6cqi, 0.8rem);
-  padding: clamp(0.5rem, 3cqi, 1.5rem);
+  gap: clamp(0.35rem, 1.8cqi, 0.9rem);
+  padding: clamp(0.5rem, 3cqi, 1.75rem);
   overflow-y: auto;
   text-align: center;
+  color: var(--color-text);
   cursor: default;
-  background: rgb(15 23 42 / 0.86);
-  animation: welcome-in 0.4s ease-out;
+  background: var(--color-bg);
+  animation: welcome-in 0.4s var(--ease);
 }
 
 /* Centred, but if it is ever too tall it scrolls from the top. */
@@ -246,64 +418,65 @@
 
 .story-results-title {
   margin: 0;
-  font-size: clamp(1rem, 5cqi, 2rem);
-  font-weight: 800;
-  line-height: 1.1;
-  color: #fff;
+  font-size: clamp(1.1rem, 5cqi, 2.2rem);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
 }
 
 .story-results-stats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(0.25rem, 1.4cqi, 0.75rem);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: min(100%, 40rem);
   margin: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
 }
 
 .story-results-stats div {
-  min-width: 5.5em;
-  padding: 0.25em 0.6em;
-  background: rgb(255 255 255 / 0.08);
-  border: 1px solid rgb(255 255 255 / 0.15);
-  border-radius: var(--radius-sm);
+  padding: clamp(0.3rem, 1.6cqi, 0.8rem) 0.25rem;
+}
+
+.story-results-stats div + div {
+  border-left: 1px solid var(--color-border);
 }
 
 .story-results-stats dt {
-  font-size: clamp(0.55rem, 1.7cqi, 0.75rem);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #a5f3fc;
+  font-size: clamp(0.55rem, 1.6cqi, 0.78rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-muted);
 }
 
 .story-results-stats dd {
-  margin: 0;
-  font-size: clamp(0.8rem, 3.2cqi, 1.35rem);
-  font-weight: 800;
+  margin: 0.1em 0 0;
+  font-size: clamp(0.8rem, 3.2cqi, 1.4rem);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: #fff;
+  line-height: 1.2;
 }
 
 .story-results-record {
-  font-size: clamp(0.7rem, 2.2cqi, 1rem);
-  font-weight: 700;
-  color: #fde68a;
+  padding: 0.15em 0.8em;
+  font-size: clamp(0.68rem, 2cqi, 0.9rem);
+  font-weight: 600;
+  color: var(--color-success);
+  background: var(--color-success-soft);
+  border-radius: var(--radius-pill);
 }
 
 .story-results-secret {
-  max-width: 42ch;
-  padding: 0.3em 0.8em;
-  font-size: clamp(0.7rem, 2.2cqi, 1rem);
-  color: #ccfbf1;
-  background: rgb(15 118 110 / 0.35);
-  border: 1px dashed rgb(94 234 212 / 0.7);
-  border-radius: var(--radius-sm);
+  max-width: 44ch;
+  font-size: clamp(0.7rem, 2.1cqi, 1rem);
 }
 
 .story-results-secret-label {
   margin-right: 0.25em;
-  font-weight: 800;
-  color: #fff;
+  font-weight: 700;
+  color: var(--color-accent-strong);
 }
 
 .story-results-actions {
@@ -318,20 +491,14 @@
   font-size: clamp(0.72rem, 2.2cqi, 1rem);
 }
 
-.story-btn-ghost {
-  color: #fff;
+/* "Back to website": a plain text button, the quietest of the three */
+.story-btn-plain {
+  color: var(--color-accent-strong);
   background: transparent;
-  border-color: rgb(255 255 255 / 0.5);
 }
 
-.story-btn-ghost:hover {
-  background: rgb(255 255 255 / 0.1);
-  border-color: #fff;
-}
-
-.story-results :focus-visible {
-  outline-color: #fff;
-  outline-offset: 2px;
+.story-btn-plain:hover {
+  background: var(--color-hover);
 }
 
 /* Small game area (phones): everything on fewer, tighter lines. */
@@ -346,21 +513,16 @@
   }
 
   .story-results-stats {
-    flex-wrap: nowrap;
-    gap: 0.2rem;
-    width: 100%;
+    border-radius: var(--radius-sm);
   }
 
   .story-results-stats div {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 0.15em 0.2em;
+    padding: 0.2em 0.15em;
   }
 
   .story-results-stats dt {
     font-size: 0.5rem;
-    letter-spacing: 0.03em;
-    line-height: 1.2;
+    letter-spacing: 0.01em;
   }
 
   .story-results-stats dd {
@@ -373,11 +535,6 @@
     line-height: 1.3;
   }
 
-  .story-results-secret {
-    max-width: none;
-    padding: 0.2em 0.5em;
-  }
-
   .story-results-actions {
     gap: 0.25rem;
   }
@@ -385,7 +542,6 @@
   .story-results-actions .btn {
     padding: 0.25rem 0.6rem;
     font-size: 0.7rem;
-    border-width: 1px;
   }
 }
 
@@ -408,20 +564,23 @@
   }
 }
 
-.story-noscript {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  font-weight: 600;
-  text-align: center;
+/* 7. How to play: a grouped list below the game */
+.story-help {
+  margin-top: var(--space-6);
 }
 
-.story-help {
-  max-width: 40rem;
-  margin: 1rem auto 0;
-  font-size: 0.95rem;
+.story-key {
+  flex-shrink: 0;
+  min-width: 2rem;
+  padding: 0.15rem 0.55rem;
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.5;
   text-align: center;
-  color: var(--color-muted);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-xs);
 }

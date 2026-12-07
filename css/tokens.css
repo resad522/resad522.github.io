@@ -44,8 +44,12 @@
      Pale on purpose: the lines fade from --color-bg to this colour. */
   --color-net-line: #9ccbc3;
 
-  /* The game stage on the My Story page is dark */
+  /* The game stage on the My Story page is dark. Cards on top of it use a
+     stronger glass, so muted text on them still reaches 4.5:1. */
   --color-game-bg: #0f172a;
+  --color-game-dim: rgb(15 23 42 / 0.35);   /* dims the game behind a card */
+  --color-glass-strong: rgb(255 255 255 / 0.9);
+  --color-danger: #b91c1c;                  /* the OVERCLOCK warning */
 
   /* Typography */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
