@@ -36,12 +36,28 @@
   </header>
 
   <main id="main">
+    <!-- ===== Page title and the four worlds ===== -->
+    <header class="page-header story-header">
+      <div class="container story-header-inner">
+        <div>
+          <h1 class="page-title" id="story-title">My Story</h1>
+          <p class="section-lead">From Dasta Kend to AI hardware &middot; 2&ndash;3 min</p>
+        </div>
+        <ol class="story-route" aria-label="The four worlds">
+          <li><span class="story-route-pad" aria-hidden="true">1</span>Dasta Kend</li>
+          <li><span class="story-route-pad" aria-hidden="true">2</span>School</li>
+          <li><span class="story-route-pad" aria-hidden="true">3</span>ADA University</li>
+          <li><span class="story-route-pad" aria-hidden="true">4</span>Inside the PC</li>
+        </ol>
+      </div>
+    </header>
+
     <!-- ===== My Story game =====
          Engine: js/story-game.js. Settings and levels: js/story-levels.js.
-         Styles: css/pages/story.css. -->
+         Styles: css/pages/story.css. The game finds its parts by class name,
+         so keep the story-* classes when changing this markup. -->
     <section class="section story-section" aria-labelledby="story-title">
       <div class="container">
-        <h1 class="visually-hidden" id="story-title">My Story</h1>
         <div class="story-stage" id="story-game" tabindex="0" role="group" aria-label="My Story game" aria-describedby="story-help">
           <canvas class="story-canvas" role="img" aria-label="A boy runs through the places of my story: Dasta Kend, my school, ADA University in Baku and the inside of a computer."></canvas>
 
@@ -64,10 +80,12 @@
 
           <!-- Start, pause, "world complete" and end screens (text set by story-game.js) -->
           <div class="story-overlay">
-            <p class="story-overlay-eyebrow" hidden></p>
-            <p class="story-overlay-title">My Story</p>
-            <p class="story-overlay-note" hidden></p>
-            <p class="story-overlay-text">Press Space or tap to start</p>
+            <div class="story-card">
+              <p class="story-overlay-eyebrow" hidden></p>
+              <p class="story-overlay-title">My Story</p>
+              <p class="story-overlay-note" hidden></p>
+              <p class="story-overlay-text">Press Space or tap to start</p>
+            </div>
           </div>
 
           <button class="story-pause" type="button" aria-label="Pause game" aria-pressed="false" hidden>
@@ -90,15 +108,16 @@
               <div><dt>Memory chips</dt><dd class="story-result-chips">0/12</dd></div>
             </dl>
             <p class="story-results-record" hidden>New best time!</p>
-            <!-- Shown only when all 12 memory chips are collected -->
+            <!-- Shown only when all 12 memory chips are collected.
+                 The secret fact is still missing in MY_INFO.md. -->
             <p class="story-results-secret" hidden>
               <span class="story-results-secret-label">Secret unlocked:</span>
-              [WRITE HERE: a fun secret fact about me]
+              <span class="placeholder">[TO BE PROVIDED]</span>
             </p>
             <div class="story-results-actions">
               <button class="btn btn-primary story-replay" type="button">Play again</button>
               <a class="btn btn-light" href="projects.html">View my projects</a>
-              <a class="btn story-btn-ghost" href="index.html">Back to website</a>
+              <a class="btn story-btn-plain" href="index.html">Back to website</a>
             </div>
           </div>
 
@@ -108,11 +127,43 @@
             <p class="story-noscript">The game needs JavaScript to run.</p>
           </noscript>
         </div>
-        <p class="story-help" id="story-help">
-          Flip gravity with Space, a click or a tap. You can only flip while touching the floor or
-          the ceiling. Obstacles and falls send you back to the last checkpoint. Collect the memory
-          chips on the way. Pause with P or the pause button.
-        </p>
+
+        <!-- How to play (also read out by screen readers as the game's description) -->
+        <div class="group story-help" id="story-help">
+          <h2 class="group-label">How to play</h2>
+          <ul class="group-box">
+            <li class="row">
+              <span class="row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 20V4"/><path d="m4.5 7.5 3.5-3.5 3.5 3.5"/><path d="M16 4v16"/><path d="m12.5 16.5 3.5 3.5 3.5-3.5"/></svg></span>
+              <span class="row-main">
+                <span class="row-title">Flip gravity</span>
+                <span class="row-detail">Space, a click or a tap. You can only flip while touching the floor or the ceiling.</span>
+              </span>
+              <kbd class="story-key">Space</kbd>
+            </li>
+            <li class="row">
+              <span class="row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 21V4"/><path d="M5.5 4.5h11l-2.5 4 2.5 4h-11"/></svg></span>
+              <span class="row-main">
+                <span class="row-title">Checkpoints</span>
+                <span class="row-detail">Obstacles and falls send you back to the last checkpoint.</span>
+              </span>
+            </li>
+            <li class="row">
+              <span class="row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/></svg></span>
+              <span class="row-main">
+                <span class="row-title">Memory chips</span>
+                <span class="row-detail">Collect the memory chips on the way.</span>
+              </span>
+            </li>
+            <li class="row">
+              <span class="row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6v12M15 6v12"/></svg></span>
+              <span class="row-main">
+                <span class="row-title">Pause</span>
+                <span class="row-detail">Press P or the pause button.</span>
+              </span>
+              <kbd class="story-key">P</kbd>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
