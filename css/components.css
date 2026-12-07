@@ -79,7 +79,7 @@
 .nav-menu a:hover {
   color: var(--color-text);
   text-decoration: none;
-  background: rgb(0 0 0 / 0.04);
+  background: var(--color-hover);
 }
 
 /* The current page is marked with aria-current="page" in each HTML file. */
@@ -425,43 +425,46 @@
   outline: none;
 }
 
-/* margin: auto centres the content and still lets it scroll on short screens. */
+/* margin: auto centres the content and still lets it scroll on short screens.
+   It sits above the network layer (.net-layer, see pages/home.css). */
 .welcome-inner {
-  width: min(100% - 2.5rem, 860px);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100% - 2.5rem, 760px);
   margin: auto;
   padding-block: var(--space-7);
   text-align: center;
   animation: welcome-in 0.6s var(--ease) both;
 }
 
-.welcome-logo {
+.avatar-welcome {
+  width: clamp(96px, 16vw, 128px);
   margin-bottom: var(--space-5);
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-.welcome-logo span,
-.welcome-title span {
-  color: var(--color-accent);
+  font-size: 2.5rem;
+  border-width: 4px;
 }
 
 .welcome-title {
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
   font-size: clamp(2.2rem, 6vw, 3.5rem);
+  letter-spacing: -0.035em;
 }
 
 .welcome-subtitle {
-  margin-bottom: clamp(2rem, 5vw, 3rem);
-  font-size: clamp(1.1rem, 2.5vw, 1.3rem);
-  font-weight: 500;
-  color: var(--color-muted);
+  margin-bottom: clamp(2rem, 5vw, 2.75rem);
+  font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+  font-weight: 600;
+  color: var(--color-accent);
 }
 
-/* Two cards side by side, stacked on phones. */
+/* Two actions side by side, stacked on phones. */
 .welcome-options {
   display: grid;
-  gap: 1.25rem;
+  gap: var(--space-4);
+  width: 100%;
   padding: 0;
   list-style: none;
 }
@@ -472,14 +475,15 @@
   }
 }
 
+/* Each action: icon tile, title and text, chevron on the right */
 .welcome-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.4rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-4);
   width: 100%;
   height: 100%;
-  padding: clamp(1.5rem, 4vw, 2.25rem);
+  padding: 1.1rem 1.25rem;
   font: inherit;
   text-align: left;
   color: var(--color-text);
@@ -488,7 +492,8 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  transition: transform var(--transition), box-shadow var(--transition),
+    border-color var(--transition), background-color var(--transition);
 }
 
 .welcome-card:hover {
@@ -498,7 +503,11 @@
   box-shadow: var(--shadow);
 }
 
-/* "Play my story": the one card in the accent colour. */
+.welcome-card:focus-visible {
+  border-radius: var(--radius-lg);
+}
+
+/* "Play my story": the one action in the accent colour. */
 .welcome-card-primary {
   color: var(--color-on-accent);
   background: var(--color-accent);
@@ -513,9 +522,8 @@
 .welcome-card-icon {
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
-  margin-bottom: var(--space-4);
+  width: 48px;
+  height: 48px;
   color: var(--color-accent);
   background: var(--color-accent-soft);
   border-radius: var(--radius-sm);
@@ -523,32 +531,46 @@
 
 .welcome-card-primary .welcome-card-icon {
   color: var(--color-on-accent);
-  background: rgb(255 255 255 / 0.16);
+  background: var(--color-on-accent-faint);
+}
+
+.welcome-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
 }
 
 .welcome-card-title {
-  font-size: clamp(1.35rem, 3vw, 1.55rem);
+  font-size: var(--text-lg);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
-.welcome-card-arrow {
-  display: inline-block;
-  transition: transform var(--transition);
-}
-
-.welcome-card:hover .welcome-card-arrow,
-.welcome-card:focus-visible .welcome-card-arrow {
-  transform: translateX(4px);
-}
-
 .welcome-card-text {
+  font-size: var(--text-sm);
   color: var(--color-muted);
 }
 
 .welcome-card-primary .welcome-card-text {
-  color: rgb(255 255 255 / 0.9);
+  color: var(--color-on-accent-muted);
+}
+
+.welcome-card-chevron {
+  width: 20px;
+  height: 20px;
+  color: var(--color-muted);
+  transition: transform var(--transition);
+}
+
+.welcome-card-primary .welcome-card-chevron {
+  color: var(--color-on-accent-muted);
+}
+
+.welcome-card:hover .welcome-card-chevron,
+.welcome-card:focus-visible .welcome-card-chevron {
+  transform: translateX(3px);
 }
 
 @keyframes welcome-in {

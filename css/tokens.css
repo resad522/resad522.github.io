@@ -16,11 +16,15 @@
   --color-muted: #5f5f64;            /* secondary text: 5.6:1 on the background */
   --color-border: #e3e3e8;
   --color-border-strong: #d2d2d7;
+  --color-hover: rgb(0 0 0 / 0.04);   /* light press/hover tint on plain surfaces */
 
   --color-accent: #0f766e;           /* circuit-board green: links, active states */
   --color-accent-strong: #115e59;    /* hover / pressed */
   --color-accent-soft: #e7f3f1;      /* tinted backgrounds (tags, active nav item) */
   --color-on-accent: #ffffff;        /* text on a solid accent background */
+  --color-on-accent-muted: rgb(255 255 255 / 0.9);  /* secondary text on accent */
+  --color-on-accent-line: rgb(255 255 255 / 0.45);  /* thin lines on accent */
+  --color-on-accent-faint: rgb(255 255 255 / 0.16); /* icon tiles on accent */
 
   --color-success: #166534;
   --color-success-soft: #dcfce7;
@@ -31,6 +35,10 @@
   --color-glass: rgb(255 255 255 / 0.72);
   --color-glass-fallback: #ffffff;
   --blur-glass: saturate(180%) blur(20px);
+
+  /* Vanta NET lines behind the Home header and the welcome screen.
+     Pale on purpose: the lines fade from --color-bg to this colour. */
+  --color-net-line: #9ccbc3;
 
   /* The game stage on the My Story page is dark */
   --color-game-bg: #0f172a;
