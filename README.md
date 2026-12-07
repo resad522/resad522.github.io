@@ -33,8 +33,17 @@ resad522.github.io/
 ├── about.html          About page
 ├── projects.html       Projects page
 ├── story.html          My Story page (game)
+├── CLAUDE.md           Rules and design direction for working on the site
+├── MY_INFO.md          All personal text used on the site
 ├── css/
-│   └── style.css       All styles for every page
+│   ├── tokens.css      Design tokens: colours, type sizes, spacing, radii, shadows
+│   ├── base.css        Reset, typography, page layout and background
+│   ├── components.css  Navigation bar, footer, cards, buttons, tags, welcome screen
+│   └── pages/          Styles used by one page only
+│       ├── home.css
+│       ├── about.css
+│       ├── projects.css
+│       └── story.css
 ├── js/
 │   ├── script.js       Shared script for every page
 │   ├── welcome.js      Welcome screen (Home page only)
@@ -50,7 +59,9 @@ resad522.github.io/
 └── README.md           This file
 ```
 
-All styles live in `css/style.css`. Scripts live in `js/script.js` (every page) and
+Every page loads its styles in the same order: `tokens.css`, `base.css`, `components.css`,
+then its own file in `css/pages/`. Colours, radii and sizes are set once as variables in
+`tokens.css`, and the other files use those variables. Scripts live in `js/script.js` (every page) and
 `js/welcome.js` (Home page only), and the game in `js/story-levels.js` and `js/story-game.js`
 (My Story page only); there is no inline CSS or JavaScript in the HTML.
 Every link between pages and every file path is relative, so the site works the same when

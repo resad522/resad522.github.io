@@ -9,11 +9,11 @@
    to <html> runs before anything is drawn and the Home page never flashes
    first. sessionStorage remembers that the overlay was shown, so it does
    not come back when the visitor clicks Home in the menu. Without
-   JavaScript the overlay stays hidden (see section 10 of style.css).
+   JavaScript the overlay stays hidden (see section 8 of css/components.css).
    ========================================================================== */
 (function () {
   const STORAGE_KEY = 'welcomeShown';
-  const FADE_TIME = 450; // ms, matches the .welcome transition in style.css
+  const FADE_TIME = 450; // ms, matches the .welcome transition in components.css
   const root = document.documentElement;
 
   // Returns true if the overlay was already shown in this session, and

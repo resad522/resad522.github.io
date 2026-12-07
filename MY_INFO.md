@@ -1,0 +1,95 @@
+# MY_INFO.md – all personal text for the website
+
+Claude: use these sentences as they are. Only fix spelling, grammar and punctuation.
+Anything marked [TO BE PROVIDED] is not ready yet: ask me, don't invent it.
+
+## General
+- Full name: Rashad Asgarov
+- Logo / initials: RA
+- Title: Computer Engineering Student at ADA University
+- University: ADA University
+- Major: Computer Engineering
+- Started university: 2024
+- Hometown: Dasta Kend, Ordubad District, Nakhchivan, Azerbaijan
+- GitHub: https://github.com/resad522
+- LinkedIn: [TO BE PROVIDED, or leave out]
+
+## Home intro
+I am a Computer Engineering student at ADA University with an interest in technology,
+mathematics, and intelligent hardware systems. I have been interested in computers and
+technology since childhood, and I am especially curious about how hardware and artificial
+intelligence can work together.
+
+## Home quick facts (widgets)
+- Now building: Nannyhere backend
+- Learning: Python
+- Goal: AI-oriented hardware
+
+## About – Personal background
+I grew up in Dasta Kend, a village in the Ordubad district of Nakhchivan, Azerbaijan. Since
+childhood, I have enjoyed playing video games and watching technology-related movies,
+especially Iron Man. These interests helped develop my curiosity about computers and
+engineering. My interest in mathematics and other analytical subjects also played an
+important role in my decision to study Computer Engineering.
+
+## About – Academic journey
+I graduated from Dasta Kend Full Secondary School in 2024 with a score of 648. In the same
+year, I was admitted to ADA University to study Computer Engineering. After starting
+university, I began to understand my field more clearly: what its different areas involve
+and how they connect to real-world technologies. My university experience has helped me
+explore my interests and think more seriously about my future career.
+
+## About – Future goals
+My main career interest is working with AI-oriented hardware technologies. As artificial
+intelligence continues to develop, I believe the hardware behind these systems will become
+increasingly important. Although I am learning programming and software development, my
+long-term interest is more focused on the hardware side of computing, especially
+technologies that support and improve AI systems.
+
+## Education
+1. Dasta Kend Full Secondary School, 2013–2024
+   I completed my secondary education in 2024 with a graduation score of 648. My interest in
+   mathematics and analytical subjects helped prepare me for university.
+2. ADA University, 2024–Present, Bachelor's Degree in Computer Engineering
+   I am exploring different areas of computing and building a clearer picture of my academic
+   and professional interests, particularly AI-oriented hardware.
+
+## Skills
+- Technical: Java – good working knowledge; Python – learning; HTML and CSS – basic to
+  intermediate; JavaScript – basic; Microsoft Excel – upper-intermediate
+- Tools and software: Visual Studio Code, IntelliJ IDEA, PyCharm, Git and GitHub, Microsoft Excel
+- Languages: Azerbaijani – native; English – upper-intermediate (B2)
+- Soft skills: Problem solving, Analytical thinking, Independent learning, Adaptability, Teamwork
+
+## Courses and self-learning
+I use Udemy to improve my technical knowledge and build practical programming skills.
+1. Java Backend Development – Udemy – Java, object-oriented programming and backend development – Completed
+2. Python Programming – Udemy – Python fundamentals and programming concepts – In progress
+3. Frontend Web Development – Udemy – HTML, CSS, JavaScript and frontend fundamentals – In progress
+(No exact course titles, instructors, certificates or links yet.)
+
+## Activities and experience
+### Nannyhere – Backend Developer (ongoing)
+Nannyhere is a parental phone-tracking application that helps parents keep track of their
+children's phone activity. I am currently working on the backend of the project as part of
+the team. A new version of the app is expected to be released soon.
+Website: https://nannyhere.com/
+Technologies: [TO BE PROVIDED]
+
+### Personal Portfolio Website – SITE 1101
+This website was created for my SITE 1101 course at ADA University. It presents my
+background, interests, skills and projects. It is built with HTML, CSS and JavaScript and
+published on GitHub Pages.
+
+## Projects
+1. Project 1 – Description: [TO BE PROVIDED] – Technologies: [TO BE PROVIDED]
+2. Hour of Code – Description: [TO BE PROVIDED] – Technologies: [TO BE PROVIDED]
+3. Robotics – Description: [TO BE PROVIDED] – Technologies: [TO BE PROVIDED]
+4. Nannyhere – Backend Development – use the Nannyhere text above – https://nannyhere.com/
+
+## My Story game texts
+- World 1: "Dasta Kend, Nakhchivan — where it started."
+- World 2: "2024 — graduated with a score of 648."
+- World 3: "2024 — started Computer Engineering at ADA University."
+- World 4: "Currently building: Nannyhere backend" and "Next stop: AI hardware."
+- Secret fact (all 12 memory chips): [TO BE PROVIDED]

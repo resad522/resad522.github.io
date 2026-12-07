@@ -1,0 +1,557 @@
+/* ==========================================================================
+   Components shared by several pages
+   --------------------------------------------------------------------------
+   1. Top navigation bar
+   2. Buttons
+   3. Cards (and their meta lines and links)
+   4. Tags
+   5. Call-to-action panel
+   6. Profile photo (avatar)
+   7. Footer
+   8. Welcome overlay (Home page)
+   ========================================================================== */
+
+/* 1. Top navigation bar
+   A full-width translucent bar. The blur needs backdrop-filter; browsers
+   without it get a solid white bar instead, so the text stays readable. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-glass-fallback);
+  border-bottom: 1px solid var(--color-border);
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .site-header {
+    background: var(--color-glass);
+    -webkit-backdrop-filter: var(--blur-glass);
+    backdrop-filter: var(--blur-glass);
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--header-h);
+}
+
+/* "RA" logo: a small rounded square, like an app icon. */
+.nav-logo {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-radius: 10px;
+}
+
+.nav-logo:hover {
+  text-decoration: none;
+  background: var(--color-accent-strong);
+}
+
+.nav-menu {
+  display: flex;
+  gap: var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.nav-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  border-radius: var(--radius-pill);
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.nav-menu a:hover {
+  color: var(--color-text);
+  text-decoration: none;
+  background: rgb(0 0 0 / 0.04);
+}
+
+/* The current page is marked with aria-current="page" in each HTML file. */
+.nav-menu a[aria-current="page"] {
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+/* Small line icon in front of each link */
+.nav-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+/* Phones: a compact menu button. The .js class comes from script.js, so
+   without JavaScript the links simply stay visible. */
+@media (max-width: 767px) {
+  .js .nav-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 40px;
+    height: 40px;
+    padding: 0 11px;
+    cursor: pointer;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .nav-toggle-bar {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--color-text);
+    border-radius: 2px;
+    transition: transform var(--transition), opacity var(--transition);
+  }
+
+  /* Turn the three bars into an "X" while the menu is open. */
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .js .nav-menu {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    right: 1.25rem;
+    left: 1.25rem;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--space-2);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .js .nav-menu.is-open {
+    display: flex;
+  }
+
+  .js .nav-menu a {
+    gap: var(--space-3);
+    padding: 0.75rem var(--space-4);
+    font-size: var(--text-base);
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* 2. Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.75rem 1.35rem;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition), border-color var(--transition),
+    color var(--transition), box-shadow var(--transition);
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn-primary {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-strong);
+}
+
+.btn-outline {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+}
+
+.btn-outline:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.btn-light {
+  color: var(--color-accent-strong);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.btn-light:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow);
+}
+
+/* 3. Cards: white, a 1px border, large rounded corners, a very light shadow */
+.card {
+  padding: 1.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.card p {
+  color: var(--color-muted);
+}
+
+/* Type tag and dates above a card title (activities) */
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  margin-bottom: 0.9rem;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.card .card-org {
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Cards that keep their links at the bottom, even when they differ in length. */
+.activity-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) 1.25rem;
+  padding: var(--space-4) 0 0;
+  margin-top: auto;
+  list-style: none;
+}
+
+.card-links a {
+  font-weight: 600;
+}
+
+/* 4. Tags (skills, technologies) */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-accent-strong);
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-pill);
+}
+
+/* 5. Call-to-action panel (end of the About page): a tinted panel, no gradient */
+.cta {
+  padding: clamp(2.5rem, 6vw, 4rem) var(--space-5);
+  text-align: center;
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.cta p {
+  max-width: 36rem;
+  margin: 0 auto 1.75rem;
+  color: var(--color-muted);
+}
+
+/* 6. Profile photo (Home and About). If the photo is missing, script.js
+   removes the <img> and the plain accent circle shows instead. */
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: clamp(200px, 30vw, 300px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border: 6px solid var(--color-surface);
+  border-radius: 50%;
+  box-shadow: var(--shadow-lg);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* fill the circle without stretching */
+  object-position: 50% 40%;   /* keep the face in the middle if the photo is not square */
+  transform: scale(1.15);     /* zoom in a little, centred on the face */
+  transform-origin: 50% 40%;
+}
+
+.avatar-sm {
+  width: clamp(160px, 22vw, 220px);
+  font-size: clamp(2.75rem, 6vw, 4rem);
+}
+
+/* 7. Footer: light and minimal */
+.site-footer {
+  padding-block: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* GitHub icon + repository link. The SVG uses currentColor. */
+.footer-repo {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: 0.4rem 0.85rem 0.4rem 0.6rem;
+  font-weight: 500;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.footer-repo:hover {
+  color: var(--color-accent);
+  text-decoration: none;
+  border-color: var(--color-accent);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+/* 8. Welcome overlay (Home page)
+   Markup: the .welcome dialog at the top of index.html. Script: js/welcome.js.
+   welcome.js adds .welcome-open to <html> before the page is drawn, once per
+   browser session. Without that class (or without JavaScript) the overlay
+   is never shown. */
+.welcome {
+  display: none;
+}
+
+/* Stop the Home page behind the overlay from scrolling. */
+.welcome-open {
+  overflow: hidden;
+}
+
+.welcome-open .welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--color-bg);
+  background-image: radial-gradient(var(--color-bg-texture) 1px, transparent 1px);
+  background-size: 22px 22px;
+  transition: opacity 0.45s var(--ease), visibility 0.45s;
+}
+
+/* "Enter website" fades the overlay out; welcome.js then removes it. */
+.welcome.is-closing {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* The dialog itself gets focus when it opens; no ring around the whole screen. */
+.welcome:focus {
+  outline: none;
+}
+
+/* margin: auto centres the content and still lets it scroll on short screens. */
+.welcome-inner {
+  width: min(100% - 2.5rem, 860px);
+  margin: auto;
+  padding-block: var(--space-7);
+  text-align: center;
+  animation: welcome-in 0.6s var(--ease) both;
+}
+
+.welcome-logo {
+  margin-bottom: var(--space-5);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.welcome-logo span,
+.welcome-title span {
+  color: var(--color-accent);
+}
+
+.welcome-title {
+  margin-bottom: var(--space-3);
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+}
+
+.welcome-subtitle {
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+/* Two cards side by side, stacked on phones. */
+.welcome-options {
+  display: grid;
+  gap: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .welcome-options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.welcome-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  width: 100%;
+  height: 100%;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  font: inherit;
+  text-align: left;
+  color: var(--color-text);
+  cursor: pointer;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.welcome-card:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow);
+}
+
+/* "Play my story": the one card in the accent colour. */
+.welcome-card-primary {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-color: transparent;
+}
+
+.welcome-card-primary:hover {
+  background: var(--color-accent-strong);
+  border-color: transparent;
+}
+
+.welcome-card-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-4);
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-sm);
+}
+
+.welcome-card-primary .welcome-card-icon {
+  color: var(--color-on-accent);
+  background: rgb(255 255 255 / 0.16);
+}
+
+.welcome-card-title {
+  font-size: clamp(1.35rem, 3vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.welcome-card-arrow {
+  display: inline-block;
+  transition: transform var(--transition);
+}
+
+.welcome-card:hover .welcome-card-arrow,
+.welcome-card:focus-visible .welcome-card-arrow {
+  transform: translateX(4px);
+}
+
+.welcome-card-text {
+  color: var(--color-muted);
+}
+
+.welcome-card-primary .welcome-card-text {
+  color: rgb(255 255 255 / 0.9);
+}
+
+@keyframes welcome-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}

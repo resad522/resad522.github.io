@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Home page (index.html): hero with the profile photo and the short intro.
+   The welcome overlay lives in components.css.
+   ========================================================================== */
+.hero {
+  padding-block: clamp(4rem, 10vw, 7.5rem);
+}
+
+.hero-inner {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.hero-title {
+  margin-bottom: var(--space-2);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  letter-spacing: -0.035em;
+}
+
+.hero-subtitle {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.hero-text {
+  max-width: 34rem;
+  margin-bottom: var(--space-6);
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+/* Photo on top on phones, photo left of the text on wider screens. */
+@media (min-width: 860px) {
+  .hero-inner {
+    grid-template-columns: auto 1fr;
+    gap: var(--space-8);
+  }
+}
