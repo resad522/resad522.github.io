@@ -36,6 +36,10 @@
   --color-glass-fallback: #ffffff;
   --blur-glass: saturate(180%) blur(20px);
 
+  /* Dimmed backdrop behind a dialog, and its solid fallback */
+  --color-backdrop: rgb(15 23 42 / 0.32);
+  --color-backdrop-fallback: rgb(15 23 42 / 0.55);
+
   /* Vanta NET lines behind the Home header and the welcome screen.
      Pale on purpose: the lines fade from --color-bg to this colour. */
   --color-net-line: #9ccbc3;
