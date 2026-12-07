@@ -549,7 +549,10 @@ h3 {
 .avatar img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover;          /* fill the circle without stretching */
+  object-position: 50% 40%;   /* keep the face in the middle if the photo is not square */
+  transform: scale(1.15);     /* zoom in a little, centred on the face */
+  transform-origin: 50% 40%;
 }
 
 .avatar-sm {
