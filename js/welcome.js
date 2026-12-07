@@ -9,7 +9,7 @@
    to <html> runs before anything is drawn and the Home page never flashes
    first. sessionStorage remembers that the overlay was shown, so it does
    not come back when the visitor clicks Home in the menu. Without
-   JavaScript the overlay stays hidden (see section 8 of css/components.css).
+   JavaScript the overlay stays hidden (see section 7 of css/components.css).
 
    Two events tell js/background.js where to draw the network lines:
    "welcome:closing" when the fade-out starts and "welcome:closed" when the

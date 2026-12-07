@@ -1,15 +1,36 @@
 /* ==========================================================================
    Projects page (projects.html)
-   Cards sit in a .grid, so a new card fills the next free spot automatically:
-   1 column on phones, 2 on tablets, 3 on wide screens.
+   --------------------------------------------------------------------------
+   Cards with a cover, title, short text and tags. The whole card is one
+   button that opens the project's <dialog> (dialog styles: components.css).
+   1 column on phones, 2 from tablets up.
    ========================================================================== */
+.projects-section {
+  padding-block: clamp(1rem, 3vw, 2rem) clamp(3.5rem, 8vw, 6rem);
+}
+
+.project-grid {
+  display: grid;
+  gap: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 720px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .project-card {
+  position: relative;
   display: flex;
   flex-direction: column;
+  height: 100%;
   overflow: hidden;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
@@ -20,16 +41,34 @@
   box-shadow: var(--shadow);
 }
 
-/* Project image: every image is cropped to the same 16:9 shape so the cards
-   line up. The tinted background shows if the image file is missing. */
-.project-thumb {
+/* Keyboard focus on the button shows a ring around the whole card. */
+.project-card:has(.project-open:focus-visible) {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Cover: every image is cropped to 16:9. Until a photo exists (or if it
+   fails to load), the line icon behind it shows on a tinted background. */
+.project-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--color-accent-soft);
   border-bottom: 1px solid var(--color-border);
 }
 
-.project-thumb img {
+.project-cover-icon {
+  width: 56px;
+  height: 56px;
+  color: var(--color-accent);
+  opacity: 0.7;
+}
+
+.project-cover img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -39,24 +78,73 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-3);
-  padding: var(--space-5);
+  padding: 1.25rem 1.5rem 1.5rem;
 }
 
 .project-title {
   font-size: var(--text-lg);
 }
 
-.project-body p {
+/* The title is the button. Its ::after covers the whole card, so a click
+   anywhere on the card opens the details. */
+.project-open {
+  padding: 0;
+  font: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  color: var(--color-text);
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.project-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.project-open:focus-visible {
+  outline: none; /* the card shows the ring instead */
+}
+
+.project-summary {
   color: var(--color-muted);
 }
 
-/* "Technologies:" line under the description */
-.project-body .project-tech {
-  font-size: 0.95rem;
+/* "Details >" at the bottom of the card */
+.project-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-weight: 600;
+  color: var(--color-accent);
 }
 
-.project-label {
+.project-more-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--transition);
+}
+
+.project-card:hover .project-more-icon {
+  transform: translateX(3px);
+}
+
+/* Role line in the Nannyhere dialog */
+.dialog-role {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
   font-weight: 600;
+}
+
+.dialog-section .dialog-role {
   color: var(--color-text);
 }

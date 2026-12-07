@@ -37,86 +37,193 @@
   <main id="main">
     <header class="page-header">
       <div class="container">
-        <span class="eyebrow">Portfolio</span>
         <h1 class="page-title">Projects</h1>
-        <p class="page-lead">Here are projects from my university courses and my own work.</p>
       </div>
     </header>
 
-    <section class="section">
+    <section class="projects-section" aria-label="Project list">
       <div class="container">
         <!--
           HOW TO ADD A PROJECT
-          1. Save its image as images/project4.jpg (then project5.jpg, ...).
-             Any size works: it is cropped to a 16:9 shape.
-          2. Copy one whole <article class="project-card"> ... </article> block
-             and paste it after the last one.
-          3. Change the image file name, the alt text, the title, the description
-             and the Technologies line.
-          4. Optional: keep the <ul class="card-links"> block for an external link
-             (see the Nannyhere card), or leave it out.
-          The grid places the new card automatically.
+          1. Save its cover as images/projects/project5.jpg (any size: it is cropped to 16:9).
+             Until the file exists, the line icon in .project-cover shows instead.
+          2. Copy one <li> card below and one <dialog> further down.
+          3. Give the dialog a new id (project-5) and use the same id in the
+             card's commandfor="..." and in the dialog's close button.
+          4. Change the title, text, tags and alt text. All text comes from MY_INFO.md.
+          Text that is not written yet stays as [TO BE PROVIDED] (class "placeholder").
         -->
-        <div class="grid grid-2 reveal">
+        <ul class="project-grid">
+          <li>
+            <article class="project-card">
+              <div class="project-cover">
+                <svg class="project-cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 6 20V4a.5.5 0 0 1 .5-.5Z"/><path d="M13.5 3.5V8H18M9 12.5h6M9 16h6"/></svg>
+                <img src="images/projects/project1.jpg" alt="Cover image for Project 1" width="640" height="360" loading="lazy">
+              </div>
+              <div class="project-body">
+                <h2 class="project-title">
+                  <button class="project-open" type="button" commandfor="project-1" command="show-modal" aria-haspopup="dialog">Project 1</button>
+                </h2>
+                <p class="project-summary"><span class="placeholder">[TO BE PROVIDED]</span></p>
+                <ul class="tag-list" aria-label="Technologies">
+                  <li><span class="placeholder">[TO BE PROVIDED]</span></li>
+                </ul>
+                <span class="project-more" aria-hidden="true">Details <svg class="project-more-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
+              </div>
+            </article>
+          </li>
 
-          <!-- ===== Project 1 ===== -->
-          <article class="project-card">
-            <div class="project-thumb">
-              <img src="images/project1.jpg" alt="Project 1" width="640" height="360">
-            </div>
-            <div class="project-body">
-              <h2 class="project-title">Project 1</h2>
-              <p>[WRITE HERE]</p>
-              <p class="project-tech"><span class="project-label">Technologies:</span> [WRITE HERE]</p>
-            </div>
-          </article>
+          <li>
+            <article class="project-card">
+              <div class="project-cover">
+                <svg class="project-cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/></svg>
+                <img src="images/projects/project2.jpg" alt="Cover image for the Hour of Code project" width="640" height="360" loading="lazy">
+              </div>
+              <div class="project-body">
+                <h2 class="project-title">
+                  <button class="project-open" type="button" commandfor="project-2" command="show-modal" aria-haspopup="dialog">Hour of Code</button>
+                </h2>
+                <p class="project-summary"><span class="placeholder">[TO BE PROVIDED]</span></p>
+                <ul class="tag-list" aria-label="Technologies">
+                  <li><span class="placeholder">[TO BE PROVIDED]</span></li>
+                </ul>
+                <span class="project-more" aria-hidden="true">Details <svg class="project-more-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
+              </div>
+            </article>
+          </li>
 
-          <!-- ===== Project 2 ===== -->
-          <article class="project-card">
-            <div class="project-thumb">
-              <img src="images/project2.jpg" alt="Hour of Code project" width="640" height="360">
-            </div>
-            <div class="project-body">
-              <h2 class="project-title">Hour of Code</h2>
-              <p>[WRITE HERE]</p>
-              <p class="project-tech"><span class="project-label">Technologies:</span> [WRITE HERE]</p>
-            </div>
-          </article>
+          <li>
+            <article class="project-card">
+              <div class="project-cover">
+                <svg class="project-cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4.5V8M9.5 12.5h.01M14.5 12.5h.01M9.5 16h5M3 12v3M21 12v3"/><circle cx="12" cy="3.5" r="1"/></svg>
+                <img src="images/projects/project3.jpg" alt="Cover image for the Robotics project" width="640" height="360" loading="lazy">
+              </div>
+              <div class="project-body">
+                <h2 class="project-title">
+                  <button class="project-open" type="button" commandfor="project-3" command="show-modal" aria-haspopup="dialog">Robotics</button>
+                </h2>
+                <p class="project-summary"><span class="placeholder">[TO BE PROVIDED]</span></p>
+                <ul class="tag-list" aria-label="Technologies">
+                  <li><span class="placeholder">[TO BE PROVIDED]</span></li>
+                </ul>
+                <span class="project-more" aria-hidden="true">Details <svg class="project-more-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
+              </div>
+            </article>
+          </li>
 
-          <!-- ===== Project 3 ===== -->
-          <article class="project-card">
-            <div class="project-thumb">
-              <img src="images/project3.jpg" alt="Robotics project" width="640" height="360">
-            </div>
-            <div class="project-body">
-              <h2 class="project-title">Robotics</h2>
-              <p>[WRITE HERE]</p>
-              <p class="project-tech"><span class="project-label">Technologies:</span> [WRITE HERE]</p>
-            </div>
-          </article>
+          <li>
+            <article class="project-card">
+              <div class="project-cover">
+                <svg class="project-cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></svg>
+                <img src="images/projects/project4.jpg" alt="Cover image for the Nannyhere project" width="640" height="360" loading="lazy">
+              </div>
+              <div class="project-body">
+                <div class="project-meta"><span class="status status-ongoing">Ongoing</span></div>
+                <h2 class="project-title">
+                  <button class="project-open" type="button" commandfor="project-4" command="show-modal" aria-haspopup="dialog">Nannyhere &ndash; Backend Development</button>
+                </h2>
+                <p class="project-summary">Nannyhere is a parental phone-tracking application that helps parents keep track of their children's phone activity.</p>
+                <ul class="tag-list" aria-label="Technologies">
+                  <li><span class="placeholder">[TO BE PROVIDED]</span></li>
+                </ul>
+                <span class="project-more" aria-hidden="true">Details <svg class="project-more-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-          <!-- ===== Project 4 ===== -->
-          <article class="project-card">
-            <div class="project-thumb">
-              <img src="images/project4.jpg" alt="Nannyhere project" width="640" height="360">
-            </div>
-            <div class="project-body">
-              <h2 class="project-title">Nannyhere &ndash; Backend Development</h2>
-              <p>
+    <!-- ===== Project details =====
+         One native <dialog> per project. The card's button opens it with
+         command="show-modal"; older browsers use the fallback in js/script.js.
+         Styles: section 9 of css/components.css. -->
+    <dialog class="dialog" id="project-1" aria-labelledby="project-1-title" closedby="any">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="project-1-title">Project 1</h2>
+        <button class="dialog-close" type="button" commandfor="project-1" command="close" aria-label="Close"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <section class="dialog-section">
+          <h3>Description</h3>
+          <p><span class="placeholder">[TO BE PROVIDED]</span></p>
+        </section>
+        <section class="dialog-section">
+          <h3>Technologies</h3>
+          <ul class="tag-list">
+            <li><span class="placeholder">[TO BE PROVIDED]</span></li>
+          </ul>
+        </section>
+      </div>
+    </dialog>
+
+    <dialog class="dialog" id="project-2" aria-labelledby="project-2-title" closedby="any">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="project-2-title">Hour of Code</h2>
+        <button class="dialog-close" type="button" commandfor="project-2" command="close" aria-label="Close"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <section class="dialog-section">
+          <h3>Description</h3>
+          <p><span class="placeholder">[TO BE PROVIDED]</span></p>
+        </section>
+        <section class="dialog-section">
+          <h3>Technologies</h3>
+          <ul class="tag-list">
+            <li><span class="placeholder">[TO BE PROVIDED]</span></li>
+          </ul>
+        </section>
+      </div>
+    </dialog>
+
+    <dialog class="dialog" id="project-3" aria-labelledby="project-3-title" closedby="any">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="project-3-title">Robotics</h2>
+        <button class="dialog-close" type="button" commandfor="project-3" command="close" aria-label="Close"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <section class="dialog-section">
+          <h3>Description</h3>
+          <p><span class="placeholder">[TO BE PROVIDED]</span></p>
+        </section>
+        <section class="dialog-section">
+          <h3>Technologies</h3>
+          <ul class="tag-list">
+            <li><span class="placeholder">[TO BE PROVIDED]</span></li>
+          </ul>
+        </section>
+      </div>
+    </dialog>
+
+    <dialog class="dialog" id="project-4" aria-labelledby="project-4-title" closedby="any">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="project-4-title">Nannyhere &ndash; Backend Development</h2>
+        <button class="dialog-close" type="button" commandfor="project-4" command="close" aria-label="Close"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="dialog-body">
+        <section class="dialog-section">
+          <h3>Role</h3>
+          <p class="dialog-role">Backend Developer <span class="status status-ongoing">Ongoing</span></p>
+        </section>
+        <section class="dialog-section">
+          <h3>Description</h3>
+          <p>
                 Nannyhere is a parental phone-tracking application that helps parents keep track of their
                 children's phone activity. I am currently working on the backend of the project as part of
                 the team. A new version of the app is expected to be released soon.
               </p>
-              <p class="project-tech"><span class="project-label">Technologies:</span> [WRITE HERE]</p>
-              <ul class="card-links">
-                <li><a href="https://nannyhere.com/" target="_blank" rel="noopener noreferrer">Visit Nannyhere <span aria-hidden="true">&#8599;</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-        </div>
+        </section>
+        <section class="dialog-section">
+          <h3>Technologies</h3>
+          <ul class="tag-list">
+            <li><span class="placeholder">[TO BE PROVIDED]</span></li>
+          </ul>
+        </section>
+        <p>
+          <a class="btn btn-primary" href="https://nannyhere.com/" target="_blank" rel="noopener noreferrer">Visit nannyhere.com <span aria-hidden="true">&#8599;</span></a>
+        </p>
       </div>
-    </section>
+    </dialog>
   </main>
 
   <!-- ===== Footer (same on every page) ===== -->

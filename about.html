@@ -37,247 +37,250 @@
   <main id="main">
     <header class="page-header">
       <div class="container">
-        <span class="eyebrow">About me</span>
-        <h1 class="page-title">A little about me</h1>
-        <!-- One sentence that sums you up -->
-        <p class="page-lead">[WRITE HERE]</p>
+        <h1 class="page-title">About</h1>
       </div>
     </header>
 
-    <!-- ===== Background & Education ===== -->
-    <section class="section" aria-labelledby="background-title">
+    <!--
+      All text on this page comes from MY_INFO.md. Each section has a large
+      title and one or more groups: a small label above a white box with rows
+      (styles: section 8 of css/components.css and css/pages/about.css).
+      To add a row, copy an <li class="row"> line inside the same box.
+    -->
+
+    <!-- ===== Background ===== -->
+    <section class="about-section" aria-labelledby="background-title">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Who I am</span>
-          <h2 class="section-title" id="background-title">Background &amp; Education</h2>
-        </div>
-
-        <div class="about-intro reveal">
-          <!-- Same photo as the Home page: images/profile.jpg -->
-          <div class="avatar avatar-sm">
-            <img src="images/profile.jpg" alt="Photo of Rashad Asgarov" width="220" height="220">
-          </div>
-          <div>
-            <div class="prose">
-              <h3>Personal background</h3>
-              <p>
-                I grew up in Dasta Kend, a village in the Ordubad district of Nakhchivan, Azerbaijan.
-                Since childhood, I have enjoyed playing video games and watching technology-related
-                movies, especially Iron Man. These interests helped develop my curiosity about computers
-                and engineering. My interest in mathematics and other analytical subjects also played an
-                important role in my decision to study Computer Engineering.
-              </p>
-
-              <h3>Academic journey</h3>
-              <p>
-                I graduated from Dasta Kend Full Secondary School in 2024 with a score of 648. In the same
-                year, I was admitted to ADA University to study Computer Engineering. After starting
-                university, I began to understand my field more clearly: what its different areas involve
-                and how they connect to real-world technologies. My university experience has helped me
-                explore my interests and think more seriously about my future career.
-              </p>
-
-              <h3>Future goals</h3>
-              <p>
-                My main career interest is working with AI-oriented hardware technologies. As artificial
-                intelligence continues to develop, I believe the hardware behind these systems will become
-                increasingly important. Although I am learning programming and software development, my
-                long-term interest is more focused on the hardware side of computing, especially
-                technologies that support and improve AI systems.
-              </p>
+        <h2 class="section-title" id="background-title">Background</h2>
+        <div class="about-background">
+          <div class="about-side">
+            <!-- Same photo as the Home page: images/profile.jpg -->
+            <div class="avatar avatar-sm">
+              <img src="images/profile.jpg" alt="Photo of Rashad Asgarov" width="220" height="220">
             </div>
-            <ul class="fact-list">
-              <li class="fact"><span class="fact-label">University</span><span class="fact-value">ADA University</span></li>
-              <li class="fact"><span class="fact-label">Major</span><span class="fact-value">Computer Engineering</span></li>
-              <li class="fact"><span class="fact-label">Year of study</span><span class="fact-value">Started in 2024</span></li>
-              <li class="fact"><span class="fact-label">Based in</span><span class="fact-value">Dasta Kend, Ordubad, Nakhchivan, Azerbaijan</span></li>
-            </ul>
+            <div class="group">
+              <h3 class="group-label">At a glance</h3>
+              <ul class="group-box">
+                <li class="row"><span class="row-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17M5.5 20.5v-10M18.5 20.5v-10M9.5 20.5v-10M14.5 20.5v-10M3.5 9.5 12 4l8.5 5.5Z"/></svg></span><span class="row-main row-title">University</span><span class="row-value">ADA University</span></li>
+                <li class="row"><span class="row-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10" y="10" width="4" height="4" rx="0.5"/><path d="M10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/></svg></span><span class="row-main row-title">Major</span><span class="row-value">Computer Engineering</span></li>
+                <li class="row"><span class="row-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="row-main row-title">Started university</span><span class="row-value">2024</span></li>
+                <li class="row"><span class="row-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="row-main row-title">Hometown</span><span class="row-value">Dasta Kend, Ordubad District, Nakhchivan, Azerbaijan</span></li>
+                <li class="row"><span class="row-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><span class="row-main row-title">GitHub</span><span class="row-value"><a href="https://github.com/resad522" target="_blank" rel="noopener noreferrer">resad522</a></span></li>
+                <li class="row"><span class="row-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><span class="row-main row-title">LinkedIn</span><span class="row-value"><span class="placeholder">[TO BE PROVIDED]</span></span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="about-story">
+            <div class="group">
+              <h3 class="group-label">Personal background</h3>
+              <div class="group-box group-text">
+                <p>
+                  I grew up in Dasta Kend, a village in the Ordubad district of Nakhchivan, Azerbaijan.
+                  Since childhood, I have enjoyed playing video games and watching technology-related
+                  movies, especially Iron Man. These interests helped develop my curiosity about computers
+                  and engineering. My interest in mathematics and other analytical subjects also played an
+                  important role in my decision to study Computer Engineering.
+                </p>
+              </div>
+            </div>
+            <div class="group">
+              <h3 class="group-label">Academic journey</h3>
+              <div class="group-box group-text">
+                <p>
+                  I graduated from Dasta Kend Full Secondary School in 2024 with a score of 648. In the same
+                  year, I was admitted to ADA University to study Computer Engineering. After starting
+                  university, I began to understand my field more clearly: what its different areas involve
+                  and how they connect to real-world technologies. My university experience has helped me
+                  explore my interests and think more seriously about my future career.
+                </p>
+              </div>
+            </div>
+            <div class="group">
+              <h3 class="group-label">Future goals</h3>
+              <div class="group-box group-text">
+                <p>
+                  My main career interest is working with AI-oriented hardware technologies. As artificial
+                  intelligence continues to develop, I believe the hardware behind these systems will become
+                  increasingly important. Although I am learning programming and software development, my
+                  long-term interest is more focused on the hardware side of computing, especially
+                  technologies that support and improve AI systems.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <h3 class="subsection-title reveal">Education</h3>
-        <!-- Most recent first. Copy an <li> block to add more. -->
-        <ol class="timeline reveal">
-          <li class="timeline-item">
-            <span class="timeline-date">2024 &ndash; Present</span>
-            <h4>ADA University</h4>
-            <p class="timeline-degree">Bachelor's Degree in Computer Engineering</p>
-            <p>
-              I am exploring different areas of computing and building a clearer picture of my academic
-              and professional interests, particularly AI-oriented hardware.
-            </p>
+    <!-- ===== Education (most recent first) ===== -->
+    <section class="about-section" aria-labelledby="education-title">
+      <div class="container">
+        <h2 class="section-title" id="education-title">Education</h2>
+        <ol class="group-box timeline">
+          <li class="row timeline-item">
+            <span class="row-main">
+              <span class="timeline-date">2024 &ndash; Present</span>
+              <span class="row-title">ADA University</span>
+              <span class="row-detail">Bachelor's Degree in Computer Engineering</span>
+              <span class="timeline-text">
+                I am exploring different areas of computing and building a clearer picture of my academic
+                and professional interests, particularly AI-oriented hardware.
+              </span>
+            </span>
           </li>
-          <li class="timeline-item">
-            <span class="timeline-date">2013 &ndash; 2024</span>
-            <h4>Dasta Kend Full Secondary School</h4>
-            <p>
-              I completed my secondary education in 2024 with a graduation score of 648. My interest in
-              mathematics and analytical subjects helped prepare me for university.
-            </p>
+          <li class="row timeline-item">
+            <span class="row-main">
+              <span class="timeline-date">2013 &ndash; 2024</span>
+              <span class="row-title">Dasta Kend Full Secondary School</span>
+              <span class="timeline-text">
+                I completed my secondary education in 2024 with a graduation score of 648. My interest in
+                mathematics and analytical subjects helped prepare me for university.
+              </span>
+            </span>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- ===== Skills ===== -->
-    <section class="section section-alt" aria-labelledby="skills-title">
+    <!-- ===== Skills =====
+         Levels are plain labels (class "level"), never percentages. -->
+    <section class="about-section" aria-labelledby="skills-title">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">What I can do</span>
-          <h2 class="section-title" id="skills-title">Skills</h2>
-          <p class="section-lead">
-            These are the main skills I use and am developing as a Computer Engineering student.
-            Java is the language I know best, and I am still learning Python and web development.
-          </p>
-        </div>
-        <!--
-          Skills with a level: one <li> per skill in a .skill-list.
-          Skills without a level: one <li class="tag"> per skill in a .tag-list.
-          Add or remove items as needed; the cards adjust their height.
-        -->
-        <div class="grid grid-2 reveal">
-          <article class="card">
-            <h3>Technical skills</h3>
-            <ul class="skill-list">
-              <li><span class="skill-name">Java</span><span class="skill-level">Good working knowledge</span></li>
-              <li><span class="skill-name">Python</span><span class="skill-level">Learning</span></li>
-              <li><span class="skill-name">HTML and CSS</span><span class="skill-level">Basic to intermediate</span></li>
-              <li><span class="skill-name">JavaScript</span><span class="skill-level">Basic</span></li>
-              <li><span class="skill-name">Microsoft Excel</span><span class="skill-level">Upper-intermediate</span></li>
+        <h2 class="section-title" id="skills-title">Skills</h2>
+        <div class="about-columns">
+          <div class="group">
+            <h3 class="group-label">Technical</h3>
+            <ul class="group-box">
+              <li class="row"><span class="row-main row-title">Java</span><span class="level">Good working knowledge</span></li>
+              <li class="row"><span class="row-main row-title">Python</span><span class="level">Learning</span></li>
+              <li class="row"><span class="row-main row-title">HTML and CSS</span><span class="level">Basic to intermediate</span></li>
+              <li class="row"><span class="row-main row-title">JavaScript</span><span class="level">Basic</span></li>
+              <li class="row"><span class="row-main row-title">Microsoft Excel</span><span class="level">Upper-intermediate</span></li>
             </ul>
-          </article>
-          <article class="card">
-            <h3>Tools &amp; software</h3>
-            <ul class="tag-list">
-              <li class="tag">Visual Studio Code</li>
-              <li class="tag">IntelliJ IDEA</li>
-              <li class="tag">PyCharm</li>
-              <li class="tag">Git and GitHub</li>
-              <li class="tag">Microsoft Excel</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Languages</h3>
-            <ul class="skill-list">
-              <li><span class="skill-name">Azerbaijani</span><span class="skill-level">Native</span></li>
-              <li><span class="skill-name">English</span><span class="skill-level">Upper-intermediate (B2)</span></li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Soft skills</h3>
-            <ul class="tag-list">
-              <li class="tag">Problem solving</li>
-              <li class="tag">Analytical thinking</li>
-              <li class="tag">Independent learning</li>
-              <li class="tag">Adaptability</li>
-              <li class="tag">Teamwork</li>
-            </ul>
-          </article>
+          </div>
+          <div class="about-stack">
+            <div class="group">
+              <h3 class="group-label">Languages</h3>
+              <ul class="group-box">
+                <li class="row"><span class="row-main row-title">Azerbaijani</span><span class="level">Native</span></li>
+                <li class="row"><span class="row-main row-title">English</span><span class="level">Upper-intermediate (B2)</span></li>
+              </ul>
+            </div>
+            <div class="group">
+              <h3 class="group-label">Tools and software</h3>
+              <div class="group-box">
+                <ul class="tag-list">
+                  <li class="tag">Visual Studio Code</li>
+                  <li class="tag">IntelliJ IDEA</li>
+                  <li class="tag">PyCharm</li>
+                  <li class="tag">Git and GitHub</li>
+                  <li class="tag">Microsoft Excel</li>
+                </ul>
+              </div>
+            </div>
+            <div class="group">
+              <h3 class="group-label">Soft skills</h3>
+              <div class="group-box">
+                <ul class="tag-list">
+                  <li class="tag">Problem solving</li>
+                  <li class="tag">Analytical thinking</li>
+                  <li class="tag">Independent learning</li>
+                  <li class="tag">Adaptability</li>
+                  <li class="tag">Teamwork</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== Courses & Self-Learning ===== -->
-    <section class="section" aria-labelledby="courses-title">
+    <!-- ===== Courses and self-learning =====
+         Status: class "status status-completed" (Completed)
+              or class "status status-progress" (In progress) -->
+    <section class="about-section" aria-labelledby="courses-title">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Online courses</span>
-          <h2 class="section-title" id="courses-title">Courses &amp; Self-Learning</h2>
-          <p class="section-lead">I use Udemy to improve my technical knowledge and build practical programming skills.</p>
-        </div>
-        <!--
-          Status badge: <span class="status status-completed">Completed</span>
-                    or  <span class="status status-progress">In progress</span>
-          To add a link to a course, uncomment the <a> line in its card and put the URL in href.
-        -->
-        <div class="grid reveal">
-          <article class="card course-card">
-            <div class="course-meta">
-              <span class="course-platform">Udemy</span>
-              <span class="status status-completed">Completed</span>
-            </div>
-            <h3>Java Backend Development</h3>
-            <p><span class="course-label">Focus:</span> Java, object-oriented programming and backend development</p>
-            <!-- <a class="course-link" href="" target="_blank" rel="noopener noreferrer">View course</a> -->
-          </article>
-          <article class="card course-card">
-            <div class="course-meta">
-              <span class="course-platform">Udemy</span>
-              <span class="status status-progress">In progress</span>
-            </div>
-            <h3>Python Programming</h3>
-            <p><span class="course-label">Focus:</span> Python fundamentals and programming concepts</p>
-            <!-- <a class="course-link" href="" target="_blank" rel="noopener noreferrer">View course</a> -->
-          </article>
-          <article class="card course-card">
-            <div class="course-meta">
-              <span class="course-platform">Udemy</span>
-              <span class="status status-progress">In progress</span>
-            </div>
-            <h3>Frontend Web Development</h3>
-            <p><span class="course-label">Focus:</span> HTML, CSS, JavaScript and frontend fundamentals</p>
-            <!-- <a class="course-link" href="" target="_blank" rel="noopener noreferrer">View course</a> -->
-          </article>
+        <h2 class="section-title" id="courses-title">Courses and self-learning</h2>
+        <p class="section-lead">I use Udemy to improve my technical knowledge and build practical programming skills.</p>
+        <div class="group">
+          <h3 class="group-label">Udemy</h3>
+          <ul class="group-box">
+            <li class="row">
+                <span class="row-main">
+                  <span class="row-title">Java Backend Development</span>
+                  <span class="row-detail">Java, object-oriented programming and backend development</span>
+                </span>
+                <span class="status status-completed">Completed</span>
+              </li>
+            <li class="row">
+                <span class="row-main">
+                  <span class="row-title">Python Programming</span>
+                  <span class="row-detail">Python fundamentals and programming concepts</span>
+                </span>
+                <span class="status status-progress">In progress</span>
+              </li>
+            <li class="row">
+                <span class="row-main">
+                  <span class="row-title">Frontend Web Development</span>
+                  <span class="row-detail">HTML, CSS, JavaScript and frontend fundamentals</span>
+                </span>
+                <span class="status status-progress">In progress</span>
+              </li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- ===== Activities & Experience ===== -->
-    <section class="section" aria-labelledby="experience-title">
+    <!-- ===== Activities and experience ===== -->
+    <section class="about-section" aria-labelledby="experience-title">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Beyond the classroom</span>
-          <h2 class="section-title" id="experience-title">Activities &amp; Experience</h2>
-          <p class="section-lead">
-            Besides my coursework, I am part of a team working on a phone-tracking app, where I work
-            on the backend. I also created this website for my SITE 1101 course.
-          </p>
-        </div>
-        <!-- To add an activity, copy an <article> block and change its content. -->
-        <div class="grid reveal">
-          <article class="card activity-card">
-            <div class="card-meta">
-              <span class="tag">Project</span>
-              <span class="status status-progress">Ongoing</span>
-            </div>
-            <h3>Backend Developer</h3>
-            <p class="card-org">Nannyhere</p>
-            <p>
-              Nannyhere is a parental phone-tracking application that helps parents keep track of their
-              children's phone activity. I am currently working on the backend of the project as part of
-              the team. A new version of the app is expected to be released soon.
-            </p>
-            <ul class="card-links">
-              <li><a href="https://nannyhere.com/" target="_blank" rel="noopener noreferrer">Visit Nannyhere <span aria-hidden="true">&#8599;</span></a></li>
+        <h2 class="section-title" id="experience-title">Activities and experience</h2>
+        <div class="about-columns">
+          <div class="group">
+            <h3 class="group-label">Nannyhere</h3>
+            <ul class="group-box">
+              <li class="row">
+                <span class="row-main row-title">Backend Developer</span>
+                <span class="status status-ongoing">Ongoing</span>
+              </li>
+              <li class="row row-text">
+                Nannyhere is a parental phone-tracking application that helps parents keep track of their
+                children's phone activity. I am currently working on the backend of the project as part of
+                the team. A new version of the app is expected to be released soon.
+              </li>
+              <li class="row">
+                <span class="row-main row-title">Technologies</span>
+                <span class="row-value"><span class="placeholder">[TO BE PROVIDED]</span></span>
+              </li>
+              <li><a class="row" href="https://nannyhere.com/" target="_blank" rel="noopener noreferrer"><span class="row-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.3 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.3-3.5-8.5S9.7 5.9 12 3.5Z"/></svg></span><span class="row-main"><span class="row-title">Website</span><span class="row-detail">nannyhere.com</span></span><svg class="row-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a></li>
             </ul>
-          </article>
-          <article class="card activity-card">
-            <div class="card-meta">
-              <span class="tag">Course project</span>
-            </div>
-            <h3>Personal Portfolio Website</h3>
-            <p class="card-org">SITE 1101</p>
-            <p>
-              This website was created for my SITE 1101 course at ADA University. It presents my
-              background, interests, skills and projects. It is built with HTML, CSS and JavaScript and
-              published on GitHub Pages.
-            </p>
-            <ul class="card-links">
-              <li><a href="https://github.com/resad522/resad522.github.io" target="_blank" rel="noopener noreferrer">GitHub repository <span aria-hidden="true">&#8599;</span></a></li>
-              <li><a href="https://resad522.github.io">Live site</a></li>
+          </div>
+          <div class="group">
+            <h3 class="group-label">Personal Portfolio Website &ndash; SITE 1101</h3>
+            <ul class="group-box">
+              <li class="row row-text">
+                This website was created for my SITE 1101 course at ADA University. It presents my
+                background, interests, skills and projects. It is built with HTML, CSS and JavaScript and
+                published on GitHub Pages.
+              </li>
+              <li><a class="row" href="https://github.com/resad522/resad522.github.io" target="_blank" rel="noopener noreferrer"><span class="row-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><span class="row-main"><span class="row-title">GitHub repository</span></span><svg class="row-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a></li>
+              <li><a class="row" href="https://resad522.github.io"><span class="row-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.3 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.3-3.5-8.5S9.7 5.9 12 3.5Z"/></svg></span><span class="row-main"><span class="row-title">Live site</span></span><svg class="row-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a></li>
             </ul>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Call to action -->
-    <section class="section">
+    <!-- ===== More ===== -->
+    <section class="about-section about-more" aria-labelledby="more-title">
       <div class="container">
-        <div class="cta reveal">
-          <h2 class="section-title">Want to see my work?</h2>
-          <p>Browse the projects from my university courses and my own work.</p>
-          <a class="btn btn-light" href="projects.html">View projects <span aria-hidden="true">&rarr;</span></a>
+        <div class="group">
+          <h2 class="group-label" id="more-title">More</h2>
+          <ul class="group-box">
+            <li><a class="row" href="projects.html"><span class="row-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5V18a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18Z"/></svg></span><span class="row-main"><span class="row-title">Projects</span></span><svg class="row-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a></li>
+            <li><a class="row" href="story.html"><span class="row-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m10.25 8.75 5 3.25-5 3.25Z"/></svg></span><span class="row-main"><span class="row-title">My Story</span></span><svg class="row-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a></li>
+          </ul>
         </div>
       </div>
     </section>

@@ -16,8 +16,8 @@ Vanta.js for the moving network background on the Home page.
 | Page | File | What it shows |
 | --- | --- | --- |
 | Home | `index.html` | A profile header (photo, name, title and a short introduction) over a moving network background, then widget cards with quick facts (now building, learning, goal) and links to My Story, About and Projects. On the first visit of a browser session, a welcome screen lets visitors choose between *Play my story* and *Enter website* |
-| About | `about.html` | Background & Education, Skills, Courses & Self-Learning and Activities & Experience |
-| Projects | `projects.html` | Project cards, each with an image, a title, a description, the technologies used and an optional link |
+| About | `about.html` | Grouped sections with large titles, like iOS Settings: Background (with an "At a glance" list), Education, Skills (with plain level labels), Courses and self-learning, and Activities and experience |
+| Projects | `projects.html` | Project cards with a cover, a title, a short text and technology tags. Clicking a card opens its details in a native `<dialog>` |
 | My Story | `story.html` | *My Story*, a 2D gravity-flip runner through four worlds of my story: Dasta Kend, School, ADA University in Baku and Inside the PC, followed by a results screen |
 
 Every page shares the same navigation bar (Home, About, Projects, My Story) and the same footer,
@@ -54,10 +54,11 @@ resad522.github.io/
 ├── images/
 │   ├── favicon.svg     Browser tab icon
 │   ├── profile.jpg     Profile photo (Home and About)
-│   ├── project1.jpg    Image for Project 1
-│   ├── project2.jpg    Image for Hour of Code
-│   ├── project3.jpg    Image for Robotics
-│   └── project4.jpg    Image for Nannyhere
+│   └── projects/       Project covers (16:9 is best; until a file exists the card shows a line icon)
+│       ├── project1.jpg  Project 1
+│       ├── project2.jpg  Hour of Code
+│       ├── project3.jpg  Robotics
+│       └── project4.jpg  Nannyhere
 └── README.md           This file
 ```
 
@@ -79,7 +80,8 @@ opened from the folder and when served from GitHub Pages.
   with `sessionStorage`, closes with a fade or the Esc key, and works with the keyboard),
   the mobile navigation menu, fade-in animations on scroll
   (`IntersectionObserver`, turned off for visitors who prefer reduced motion), a fallback
-  for missing images, and the current year in the footer.
+  for missing images, a fallback for opening the project dialogs in older browsers, and the
+  current year in the footer. The dialogs themselves open with the HTML `command` attributes.
 - **three.js r134 and Vanta.js 0.5.24 (NET effect)**: thin, pale lines between moving points,
   like a circuit or a neural network, behind the Home profile header and the welcome screen.
   `js/background.js` only downloads the two libraries when the effect may run (pinned versions,
