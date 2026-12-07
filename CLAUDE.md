@@ -1,0 +1,125 @@
+# CLAUDE.md – Rashad Asgarov's portfolio (SITE 1101, Project 4)
+
+Personal portfolio for SITE 1101 (Principles of Information Systems), ADA University.
+Live: https://resad522.github.io · Repo: https://github.com/resad522/resad522.github.io
+
+Read this file and MY_INFO.md before every task. These rules outrank convenience.
+
+---
+
+## 1. Hard rules
+
+### Tech
+- Static site: plain HTML, CSS and vanilla JavaScript. No frameworks, no build step, no npm.
+- Only allowed external scripts: three.js r134 (cdnjs) and Vanta.js 0.5.24 NET (jsDelivr),
+  on the Home page only. Keep the versions pinned.
+- Relative paths only (`css/base.css`, never `/css/base.css`).
+- Must work on GitHub Pages, on phones, tablets and desktops.
+
+### Course requirements (do not break)
+- Pages: index.html (Home: profile photo + short intro), about.html (background, education,
+  skills, courses, activities), projects.html (Project 1, Hour of Code, Robotics, Nannyhere),
+  story.html (the "My Story" gravity-flip game = gamified resume).
+- Navigation bar and footer on every page, with an icon linking to the GitHub repository.
+- Clean, modular code and folder structure. README.md explains the project.
+- No email address anywhere on the site.
+
+### Text: the most important rule
+- All personal text comes from MY_INFO.md. Use my sentences as they are.
+- Allowed: fixing spelling, grammar and punctuation. Do not rewrite the style or "improve" the tone.
+- Never invent achievements, skills, numbers, dates, technologies, course titles or certificates.
+- Forbidden words: passionate, dedicated, driven, innovative, seamless, cutting-edge, leverage.
+- If text is missing or still a placeholder ([TO BE PROVIDED], [WRITE HERE]), stop and ask me.
+- Short UI labels (buttons, nav, alt text) may be written by you. Keep them plain.
+
+---
+
+## 2. Design direction: "iOS-inspired, clean, with a hardware touch"
+
+Simple, calm and modern, like a well-made iPhone app. Not flashy. My own identity comes from
+the hardware / AI theme of my story, not from decoration.
+
+### Look
+- Light mode only. Page background: soft off-white (#f5f5f7) with very faint grey texture.
+- Surfaces: white cards with a subtle 1px border, generous rounded corners (16–24px), soft and
+  very light shadows. Translucent blurred surfaces (backdrop-filter, always with
+  -webkit-backdrop-filter and a solid fallback) only for the top navigation bar and overlays.
+- One accent color: circuit-board green (#0f766e family). No purple, no gradients on text.
+- Typography: system font stack (-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  sans-serif). iOS-style large page titles (bold, tight). Body 17px, comfortable line height.
+  Do not bundle Apple font files.
+- Icons: simple line icons as inline SVG. No emoji as icons, no icon libraries.
+
+### Layout patterns
+- Navigation: a full-width translucent top bar (blur), logo "RA" on the left, links on the right
+  with small line icons: Home, About, Projects, My Story. On phones: a compact menu button.
+- Home: iOS home-screen "widget" style cards (different sizes) for quick facts, e.g.
+  "Now building", "Learning", "Goal", plus links to About, Projects and My Story.
+- About: content grouped into clean sections with large titles. Skill levels shown as simple
+  bars or labels, never as fake percentages.
+- Projects: cards with cover, title, short text and tags. Details open in a native <dialog>.
+- Footer: light, minimal: GitHub icon + repository link + "© 2026 Rashad Asgarov".
+
+### Vanta.js (Home only)
+- Vanta NET effect (nodes connected by lines, like a neural network / circuit), behind the hero
+  and the welcome screen. Colors from the design tokens: thin, low-contrast green/grey lines,
+  transparent or off-white background. It must stay subtle: text readability comes first.
+- Disable it with prefers-reduced-motion, destroy it while the tab is hidden, and switch it off
+  on slow devices (if the first ~3 seconds run below ~40 fps). It must never block clicks.
+
+### Accessibility and motion
+- WCAG AA contrast (4.5:1 body text). Readability beats transparency.
+- Semantic HTML, alt text on every image, visible focus styles, keyboard-usable controls.
+- Respect prefers-reduced-motion.
+
+### AVOID: "AI template" patterns
+- Purple/blue gradient blobs, neon glow, particle confetti, gradient text.
+- "Hi, I'm X – a passionate developer" style headlines.
+- Three identical icon feature cards in a row.
+- Fake stats, animated counters, typing-effect headlines.
+- Stock illustrations, emoji used as icons.
+- A heavy dark footer.
+
+---
+
+## 3. Folder structure
+
+```
+index.html  about.html  projects.html  story.html
+README.md   CLAUDE.md   MY_INFO.md
+css/
+  tokens.css       colors, radii, spacing, type scale, shadows, motion
+  base.css         reset, typography, page layout, background
+  components.css   nav bar, footer, cards, widgets, buttons, dialog, welcome overlay
+  pages/           home.css, about.css, projects.css, story.css (only what is page-specific)
+js/
+  main.js          nav (mobile menu, active link), shared helpers, footer year
+  welcome.js       welcome overlay (once per session)
+  background.js    Vanta NET (Home only)
+  story-game.js    My Story game engine
+  story-levels.js  My Story levels + CONFIG
+images/
+  profile.jpg, favicon.svg, projects/ (project photos), about/ (other photos)
+```
+
+CSS load order on every page: tokens.css → base.css → components.css → pages/<page>.css.
+Use variables from tokens.css. Do not hard-code colors or radii in other files.
+
+---
+
+## 4. The My Story game
+- Gravity-flip runner on story.html (canvas, vanilla JS). Worlds: Dasta Kend → School →
+  ADA University → Inside the PC (Overclock + AI chip finale).
+- Do not change the game's mechanics or levels unless I ask. Restyling the page around the
+  canvas (title, buttons, results screen) to match the design is allowed.
+
+---
+
+## 5. Working process
+- I send prompts step by step and check each step in the browser. Do one step at a time.
+- Commit after each meaningful step with a clear message. Push when I ask.
+- When I make a design decision ("I like X", "remove Y"), add it to section 6 below.
+- If something is unclear, ask me instead of guessing.
+
+## 6. My decisions
+- (empty – add decisions here as we go)

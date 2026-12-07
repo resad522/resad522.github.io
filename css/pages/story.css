@@ -1,0 +1,427 @@
+/* ==========================================================================
+   My Story page (story.html): the gravity-flip runner
+   --------------------------------------------------------------------------
+   Markup: story.html. Engine: js/story-game.js. Settings: js/story-levels.js.
+   story-game.js sets --game-ratio and --game-aspect from CONFIG, so the stage
+   always has the same shape as the game.
+   The game stage is dark on purpose (it shows the game's own world), so the
+   light colours inside it belong to the game art and are set here directly.
+   ========================================================================== */
+.story-section {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* Full width, but never taller than the screen (useful on phones held
+   sideways): the width is capped by the height that is left. */
+.story-stage {
+  position: relative;
+  width: 100%;
+  max-width: calc((100vh - var(--header-h) - 3rem) * var(--game-aspect, 1.7857));
+  max-width: calc((100svh - var(--header-h) - 3rem) * var(--game-aspect, 1.7857));
+  min-width: min(100%, 280px);
+  margin-inline: auto;
+  aspect-ratio: var(--game-ratio, 400 / 224);
+  container-type: inline-size; /* text inside scales with the game (cqi units) */
+  overflow: hidden;
+  color: #fff;
+  background: var(--color-game-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.story-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* Start, pause and "level complete" screens */
+.story-overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-content: center;
+  gap: 0.35rem;
+  padding: 1rem;
+  text-align: center;
+  background: rgb(15 23 42 / 0.55);
+}
+
+.js .story-overlay {
+  display: grid;
+}
+
+.story-overlay-title {
+  font-size: clamp(1.4rem, 5vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.story-overlay-text {
+  font-size: clamp(0.95rem, 2.6vw, 1.3rem);
+  font-weight: 600;
+  color: #e2e8f0;
+  animation: story-blink 1.6s ease-in-out infinite;
+}
+
+.story-overlay-eyebrow {
+  font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a5f3fc;
+}
+
+.story-overlay-note {
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  font-weight: 600;
+  color: #fde68a;
+}
+
+/* "World complete" and end screens: a longer line of text, so a smaller title. */
+.story-overlay.is-card .story-overlay-title {
+  max-width: 30ch;
+  margin-inline: auto;
+  font-size: clamp(1.05rem, 3.6vw, 2rem);
+  line-height: 1.25;
+}
+
+.story-overlay.is-card .story-overlay-text {
+  margin-top: 0.25rem;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+}
+
+/* HUD: world name, memory chips and time, top left */
+.story-hud {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  max-width: calc(100% - 4.5rem);
+  pointer-events: none;
+}
+
+.story-hud > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  font-size: clamp(0.65rem, 1.6vw, 0.85rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  white-space: nowrap;
+  background: rgb(15 23 42 / 0.6);
+  border-radius: var(--radius-pill);
+}
+
+.story-hud-icon {
+  display: block;
+  width: 1.1em;
+  height: auto;
+  shape-rendering: crispEdges;
+}
+
+@keyframes story-blink {
+  50% { opacity: 0.55; }
+}
+
+.story-pause {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: #fff;
+  cursor: pointer;
+  background: rgb(15 23 42 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 50%;
+  transition: background-color var(--transition);
+}
+
+.story-pause:hover {
+  background: rgb(15 23 42 / 0.8);
+}
+
+.story-pause:focus-visible {
+  outline-color: #fff;
+  outline-offset: 2px;
+}
+
+/* Pause icon while playing, play icon while paused. */
+.story-pause[aria-pressed="true"] .story-icon-pause,
+.story-pause:not([aria-pressed="true"]) .story-icon-play {
+  display: none;
+}
+
+/* Messages during the game: the network port, the OVERCLOCK warning and the
+   last line. They sit above the middle, between the ceiling and the floor. */
+.story-banner {
+  position: absolute;
+  top: 32%;
+  right: 0;
+  left: 0;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  margin-inline: auto;
+  padding: 0.35em 1em;
+  font-size: clamp(0.75rem, 2.6cqi, 1.2rem);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: #d1fae5;
+  pointer-events: none;
+  background: rgb(4 30 21 / 0.82);
+  border: 1px solid rgb(110 231 183 / 0.7);
+  border-radius: var(--radius-pill);
+  transform: translateY(-50%);
+  animation: story-banner-in 0.35s ease-out;
+}
+
+.story-banner.is-warning {
+  letter-spacing: 0.16em;
+  color: #fff;
+  background: rgb(185 28 28 / 0.9);
+  border-color: #fecaca;
+  animation: story-warning 0.5s steps(1, end) infinite; /* 2 flashes a second */
+}
+
+.story-banner.is-final {
+  top: 15%;
+  padding: 0.2em 0.8em;
+  font-size: clamp(1.05rem, 5cqi, 2.2rem);
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 0 14px rgb(34 211 238 / 0.9);
+  background: rgb(4 20 15 / 0.7);
+  border: 0;
+  animation-duration: 1s;
+}
+
+@keyframes story-banner-in {
+  from { opacity: 0; transform: translateY(-20%); }
+}
+
+@keyframes story-warning {
+  50% { opacity: 0.3; }
+}
+
+/* Results after the last world */
+.story-results {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.3rem, 1.6cqi, 0.8rem);
+  padding: clamp(0.5rem, 3cqi, 1.5rem);
+  overflow-y: auto;
+  text-align: center;
+  cursor: default;
+  background: rgb(15 23 42 / 0.86);
+  animation: welcome-in 0.4s ease-out;
+}
+
+/* Centred, but if it is ever too tall it scrolls from the top. */
+.story-results > :first-child {
+  margin-top: auto;
+}
+
+.story-results > :last-child {
+  margin-bottom: auto;
+}
+
+.story-results-title {
+  margin: 0;
+  font-size: clamp(1rem, 5cqi, 2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.story-results-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.25rem, 1.4cqi, 0.75rem);
+  margin: 0;
+}
+
+.story-results-stats div {
+  min-width: 5.5em;
+  padding: 0.25em 0.6em;
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: var(--radius-sm);
+}
+
+.story-results-stats dt {
+  font-size: clamp(0.55rem, 1.7cqi, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a5f3fc;
+}
+
+.story-results-stats dd {
+  margin: 0;
+  font-size: clamp(0.8rem, 3.2cqi, 1.35rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.story-results-record {
+  font-size: clamp(0.7rem, 2.2cqi, 1rem);
+  font-weight: 700;
+  color: #fde68a;
+}
+
+.story-results-secret {
+  max-width: 42ch;
+  padding: 0.3em 0.8em;
+  font-size: clamp(0.7rem, 2.2cqi, 1rem);
+  color: #ccfbf1;
+  background: rgb(15 118 110 / 0.35);
+  border: 1px dashed rgb(94 234 212 / 0.7);
+  border-radius: var(--radius-sm);
+}
+
+.story-results-secret-label {
+  margin-right: 0.25em;
+  font-weight: 800;
+  color: #fff;
+}
+
+.story-results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.3rem, 1.4cqi, 0.6rem);
+}
+
+.story-results-actions .btn {
+  padding: clamp(0.3rem, 1.3cqi, 0.7rem) clamp(0.7rem, 2.6cqi, 1.3rem);
+  font-size: clamp(0.72rem, 2.2cqi, 1rem);
+}
+
+.story-btn-ghost {
+  color: #fff;
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.5);
+}
+
+.story-btn-ghost:hover {
+  background: rgb(255 255 255 / 0.1);
+  border-color: #fff;
+}
+
+.story-results :focus-visible {
+  outline-color: #fff;
+  outline-offset: 2px;
+}
+
+/* Small game area (phones): everything on fewer, tighter lines. */
+@container (max-width: 560px) {
+  .story-results {
+    gap: 0.3rem;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .story-results-title {
+    font-size: 1rem;
+  }
+
+  .story-results-stats {
+    flex-wrap: nowrap;
+    gap: 0.2rem;
+    width: 100%;
+  }
+
+  .story-results-stats div {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.15em 0.2em;
+  }
+
+  .story-results-stats dt {
+    font-size: 0.5rem;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+  }
+
+  .story-results-stats dd {
+    font-size: 0.8rem;
+  }
+
+  .story-results-record,
+  .story-results-secret {
+    font-size: 0.68rem;
+    line-height: 1.3;
+  }
+
+  .story-results-secret {
+    max-width: none;
+    padding: 0.2em 0.5em;
+  }
+
+  .story-results-actions {
+    gap: 0.25rem;
+  }
+
+  .story-results-actions .btn {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.7rem;
+    border-width: 1px;
+  }
+}
+
+/* The smallest phones: keep the three buttons on one line. */
+@container (max-width: 360px) {
+  .story-results {
+    gap: 0.25rem;
+    padding-block: 0.3rem;
+  }
+
+  .story-results-actions {
+    flex-wrap: nowrap;
+    gap: 0.2rem;
+  }
+
+  .story-results-actions .btn {
+    padding: 0.22rem 0.4rem;
+    font-size: 0.62rem;
+    white-space: nowrap;
+  }
+}
+
+.story-noscript {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.story-help {
+  max-width: 40rem;
+  margin: 1rem auto 0;
+  font-size: 0.95rem;
+  text-align: center;
+  color: var(--color-muted);
+}
