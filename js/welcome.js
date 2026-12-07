@@ -10,6 +10,10 @@
    first. sessionStorage remembers that the overlay was shown, so it does
    not come back when the visitor clicks Home in the menu. Without
    JavaScript the overlay stays hidden (see section 8 of css/components.css).
+
+   Two events tell js/background.js where to draw the network lines:
+   "welcome:closing" when the fade-out starts and "welcome:closed" when the
+   overlay is gone.
    ========================================================================== */
 (function () {
   const STORAGE_KEY = 'welcomeShown';
@@ -60,6 +64,7 @@
       closing = true;
       document.removeEventListener('keydown', onKeydown);
       overlay.classList.add('is-closing'); // starts the fade-out
+      document.dispatchEvent(new CustomEvent('welcome:closing'));
 
       let finished = false;
       function finish() {
@@ -72,6 +77,7 @@
         });
         // Keyboard users continue from the top of the Home page.
         if (overlay.contains(document.activeElement)) document.activeElement.blur();
+        document.dispatchEvent(new CustomEvent('welcome:closed'));
       }
 
       overlay.addEventListener('transitionend', function (event) {
