@@ -130,3 +130,4 @@ Use variables from tokens.css. Do not hard-code colors or radii in other files.
 
 ## 6. My decisions
 - Vanta NET background on every page (owner's decision, Dec 2026)
+- Project dialogs show no Technologies section.
