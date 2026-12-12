@@ -76,6 +76,9 @@ Nannyhere is a parental phone-tracking application that helps parents keep track
 children's phone activity. I am currently working on the backend of the project as part of
 the team. A new version of the app is expected to be released soon.
 Website: https://nannyhere.com/
+App screenshot (About page, shown inside an iPhone frame): images/projects/nannyhere/app-dashboard.png
+  (screen only, no phone frame in the image; 596x1295)
+  alt: "Nannyhere app home screen for parents, showing location, screen time and app usage"
 
 ### Personal Portfolio Website – SITE 1101
 (Not shown on the website any more.)
