@@ -94,6 +94,9 @@ published on GitHub Pages.
    Technologies: Breadboard, transistors, resistors, LEDs, digital logic
    (Technologies are not shown on the website: the project details have no Technologies section.)
    Video: https://www.youtube.com/watch?v=R4L-VfKTRec
+   Photos (images/projects/project1/):
+   - 1.jpg – alt: "Our logic gate circuit on a breadboard, with push buttons and a red LED"
+   - 2.jpg – alt: "Our team in the lab, holding the finished breadboard circuit"
 2. Hour of Code
    Description: We visited Lokbatan School No. 166 and gave the children an Hour of Code lesson
    about AI and programming. We showed them how to use logic blocks to guide a character, and
@@ -101,6 +104,9 @@ published on GitHub Pages.
    Technologies: Microsoft MakeCode, presentation, laptops
    (Technologies are not shown on the website: the project details have no Technologies section.)
    Video: https://www.youtube.com/watch?v=i5em0Go1DGE
+   Photos (images/projects/project2/):
+   - 1.jpg – alt: "Our team in front of School-Lyceum No. 166"
+   - 2.jpg – alt: "Students holding their CS Education Week 2026 certificates, with our team"
 3. Robotics
    Description: We programmed a LEGO Mindstorms EV3 robot to follow a black line on its own,
    using JavaScript in Microsoft MakeCode. We only had three one-hour visits to ADA's MakerSpace
