@@ -36,6 +36,18 @@
   --color-glass-fallback: #ffffff;
   --blur-glass: saturate(180%) blur(20px);
 
+  /* Navigation pill ("liquid glass", used only by the top navigation).
+     Nav text is --color-text, so it stays readable over any page part,
+     even the dark game stage. */
+  --color-nav-glass: rgb(255 255 255 / 0.62);
+  --color-nav-glass-menu: rgb(255 255 255 / 0.9);   /* phone menu panel */
+  --color-nav-glass-fallback: #ffffff;
+  --blur-nav-glass: saturate(180%) blur(22px);
+  --color-nav-edge: rgb(255 255 255 / 0.75);        /* light inner rim */
+  --color-nav-line: rgb(0 0 0 / 0.07);              /* hairline outside the rim */
+  --shadow-nav: 0 1px 2px rgb(0 0 0 / 0.05), 0 10px 30px -10px rgb(15 23 42 / 0.22);
+  --color-nav-active: rgb(15 118 110 / 0.13);       /* highlight behind the current page */
+
   /* Dimmed backdrop behind a dialog, and its solid fallback */
   --color-backdrop: rgb(15 23 42 / 0.32);
   --color-backdrop-fallback: rgb(15 23 42 / 0.55);

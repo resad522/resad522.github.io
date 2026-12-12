@@ -1,7 +1,7 @@
 /* ==========================================================================
    Components shared by several pages
    --------------------------------------------------------------------------
-   1. Top navigation bar
+   1. Top navigation (floating glass pill, page-change animation)
    2. Buttons
    3. Tags
    4. Status labels, level labels and placeholders
@@ -13,36 +13,63 @@
   10. Network background layer (Vanta NET)
    ========================================================================== */
 
-/* 1. Top navigation bar
-   A full-width translucent bar. The blur needs backdrop-filter; browsers
-   without it get a solid white bar instead, so the text stays readable. */
+/* 1. Top navigation: a floating "liquid glass" pill
+   The header is a transparent strip that stays at the top (the same height
+   as before, --header-h); only the centred pill inside it takes clicks.
+   The pill is translucent and blurred, with a light rim, a hairline and a
+   soft shadow. The glass needs backdrop-filter; browsers without it get a
+   solid white pill instead. This is the only glass of this kind on the
+   site (tokens: --color-nav-*). */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--color-glass-fallback);
-  border-bottom: 1px solid var(--color-border);
-}
-
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .site-header {
-    background: var(--color-glass);
-    -webkit-backdrop-filter: var(--blur-glass);
-    backdrop-filter: var(--blur-glass);
-  }
+  display: flex;
+  align-items: flex-start;
+  height: var(--header-h);
+  padding-top: var(--space-2);
+  pointer-events: none;
 }
 
 .nav {
+  position: relative;
+  z-index: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  min-height: var(--header-h);
+  gap: var(--space-2);
+  width: fit-content;
+  max-width: calc(100% - 1.5rem);
+  min-height: 48px;
+  padding: 6px;
+  margin-inline: auto;
+  pointer-events: auto;
 }
 
-/* "RA" logo: a small rounded square, like an app icon. */
+/* The glass sits in a layer behind the pill's content, not on the pill
+   itself: an element with backdrop-filter would stop the phone menu panel
+   inside it from blurring the page. */
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-nav-glass-fallback);
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--color-nav-edge), 0 0 0 1px var(--color-nav-line), var(--shadow-nav);
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .nav::before {
+    background: var(--color-nav-glass);
+    -webkit-backdrop-filter: var(--blur-nav-glass);
+    backdrop-filter: var(--blur-nav-glass);
+  }
+}
+
+/* "RA" logo: a small round app icon at the start of the pill. */
 .nav-logo {
   display: grid;
+  flex-shrink: 0;
   place-items: center;
   width: 36px;
   height: 36px;
@@ -51,7 +78,7 @@
   letter-spacing: -0.02em;
   color: var(--color-on-accent);
   background: var(--color-accent);
-  border-radius: 10px;
+  border-radius: var(--radius-pill);
 }
 
 .nav-logo:hover {
@@ -61,33 +88,59 @@
 
 .nav-menu {
   display: flex;
-  gap: var(--space-1);
+  gap: 2px;
   padding: 0;
   list-style: none;
 }
 
 .nav-menu a {
+  position: relative;
+  isolation: isolate; /* keeps the highlight behind the icon and text */
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.45rem 0.8rem;
+  min-height: 36px;
+  padding: 0.4rem 0.85rem;
   font-size: 0.95rem;
   font-weight: 500;
-  color: var(--color-muted);
+  line-height: 1.2;
+  color: var(--color-text);
   border-radius: var(--radius-pill);
-  transition: color var(--transition), background-color var(--transition);
+  transition: background-color var(--transition);
 }
 
 .nav-menu a:hover {
-  color: var(--color-text);
   text-decoration: none;
   background: var(--color-hover);
 }
 
+.nav-menu a:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
 /* The current page is marked with aria-current="page" in each HTML file. */
 .nav-menu a[aria-current="page"] {
+  font-weight: 600;
+}
+
+.nav-menu a[aria-current="page"]:hover {
+  background: none;
+}
+
+.nav-menu a[aria-current="page"] .nav-icon {
   color: var(--color-accent);
-  background: var(--color-accent-soft);
+}
+
+/* The highlighted pill behind the current page's link. It has a
+   view-transition-name, so when another page opens, the browser slides it
+   from the old link to the new one (see "Page changes" below). */
+.nav-indicator {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-nav-active);
+  border-radius: var(--radius-pill);
+  view-transition-name: nav-indicator;
 }
 
 /* Small line icon in front of each link */
@@ -101,21 +154,32 @@
   display: none;
 }
 
-/* Phones: a compact menu button. The .js class comes from script.js, so
-   without JavaScript the links simply stay visible. */
+/* Phones: the pill spans the width, with the logo on the left and a round
+   menu button on the right; the links open in a panel below it. The .js
+   class comes from script.js, so without JavaScript the links simply stay
+   visible. */
 @media (max-width: 767px) {
+  .js .nav {
+    justify-content: space-between;
+    width: calc(100% - 1.5rem);
+  }
+
   .js .nav-toggle {
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 4px;
-    width: 40px;
-    height: 40px;
-    padding: 0 11px;
+    width: 36px;
+    height: 36px;
+    padding: 0 10px;
     cursor: pointer;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-pill);
+  }
+
+  .js .nav-toggle:hover {
+    background: var(--color-hover);
   }
 
   .nav-toggle-bar {
@@ -140,19 +204,27 @@
     transform: translateY(-6px) rotate(-45deg);
   }
 
+  /* The menu panel: the same glass, a little more solid for easy reading. */
   .js .nav-menu {
     position: absolute;
     top: calc(100% + var(--space-2));
-    right: 1.25rem;
-    left: 1.25rem;
+    right: 0;
+    left: 0;
     display: none;
     flex-direction: column;
     gap: 2px;
     padding: var(--space-2);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-lg);
+    background: var(--color-nav-glass-fallback);
+    border-radius: var(--radius-lg);
+    box-shadow: inset 0 0 0 1px var(--color-nav-edge), 0 0 0 1px var(--color-nav-line), var(--shadow-nav);
+  }
+
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .js .nav-menu {
+      background: var(--color-nav-glass-menu);
+      -webkit-backdrop-filter: var(--blur-nav-glass);
+      backdrop-filter: var(--blur-nav-glass);
+    }
   }
 
   .js .nav-menu.is-open {
@@ -163,7 +235,45 @@
     gap: var(--space-3);
     padding: 0.75rem var(--space-4);
     font-size: var(--text-base);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
+  }
+
+  .js .nav-indicator {
+    border-radius: var(--radius);
+  }
+}
+
+/* Page changes: cross-document View Transitions. Both pages opt in with
+   @view-transition, so moving between them (for example Home -> About)
+   slides the highlight from the old link to the new one. Everything else
+   changes at once, as without the transition. Browsers without View
+   Transitions simply open the new page. Off for reduced motion. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(root) {
+  animation: none;
+}
+
+::view-transition-image-pair(root) {
+  isolation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(nav-indicator) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.32, 1.25, 0.6, 1); /* a soft, springy stop */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
   }
 }
 

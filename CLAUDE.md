@@ -43,7 +43,7 @@ the hardware / AI theme of my story, not from decoration.
 - Light mode only. Page background: soft off-white (#f5f5f7) with very faint grey texture.
 - Surfaces: white cards with a subtle 1px border, generous rounded corners (16–24px), soft and
   very light shadows. Translucent blurred surfaces (backdrop-filter, always with
-  -webkit-backdrop-filter and a solid fallback) only for the top navigation bar and overlays.
+  -webkit-backdrop-filter and a solid fallback) only for the top navigation and overlays.
 - One accent color: circuit-board green (#0f766e family). No purple, no gradients on text.
 - Typography: system font stack (-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
   sans-serif). iOS-style large page titles (bold, tight). Body 17px, comfortable line height.
@@ -51,8 +51,10 @@ the hardware / AI theme of my story, not from decoration.
 - Icons: simple line icons as inline SVG. No emoji as icons, no icon libraries.
 
 ### Layout patterns
-- Navigation: a full-width translucent top bar (blur), logo "RA" on the left, links on the right
-  with small line icons: Home, About, Projects, My Story. On phones: a compact menu button.
+- Navigation: a centered floating "liquid glass" pill (translucent, blurred, soft light border
+  and shadow), logo "RA" first, then links with small line icons: Home, About, Projects,
+  My Story. The active page has a highlighted pill behind it that slides to the new link when
+  the page changes (cross-document View Transitions). On phones: a compact menu button.
 - Home: iOS home-screen "widget" style cards (different sizes) for quick facts, e.g.
   "Now building", "Learning", "Goal", plus links to About, Projects and My Story.
 - About: content grouped into clean sections with large titles. Skill levels shown as simple
@@ -136,3 +138,7 @@ Use variables from tokens.css. Do not hard-code colors or radii in other files.
 - Project dialogs show no Technologies section.
 - Projects page: one column of wide cards; details in an iOS-style bottom sheet with a photo
   gallery, "About the project" and an optional Video section (Dec 2026).
+- Top navigation: a centered floating "liquid glass" pill. The active page's highlight slides
+  from the old link to the new one between pages with cross-document View Transitions (no
+  libraries; browsers without support switch pages without the animation; off with
+  prefers-reduced-motion). The glass effect is used only on the nav (Dec 2026).

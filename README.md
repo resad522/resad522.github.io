@@ -20,8 +20,12 @@ Vanta.js for the moving network background behind every page.
 | Projects | `projects.html` | One column of wide cards: cover on the left (on top on phones), a small "Project N" line, the title, a short summary and a "Details & photos" button. Clicking a card opens an iOS-style bottom sheet (a native `<dialog>`) with a photo gallery (shown once there are photos), "About the project", and a Video section for Project 1, Hour of Code and Robotics |
 | My Story | `story.html` | A large title with the four worlds of my story (Dasta, School, ADA University in Baku and Inside the PC), then *My Story*, a 2D gravity-flip runner through those worlds. Start, pause and "world complete" screens are frosted cards on top of the game, the results come up as a light sheet, and a "How to play" list sits below the game |
 
-Every page shares the same navigation bar (Home, About, Projects, My Story) and the same footer,
-which includes a GitHub icon linking to this repository.
+Every page shares the same navigation (Home, About, Projects, My Story) and the same footer,
+which includes a GitHub icon linking to this repository. The navigation is a floating, blurred
+"glass" pill in the middle of the top of the page. The current page has a highlight behind its
+link, and when you open another page the highlight slides over to the new link (cross-document
+View Transitions; browsers without them simply switch pages, and the slide is off when the
+device asks for reduced motion).
 
 The layout is responsive: on phones the navigation collapses into a menu button, and the
 cards rearrange into fewer columns, down to one.
@@ -79,7 +83,7 @@ opened from the folder and when served from GitHub Pages.
 
 - **Look**: light mode only, inspired by iOS: a soft off-white background, white cards with
   thin borders and large rounded corners, very light shadows, and one accent colour
-  (circuit-board green, `#0f766e`). The top bar and the cards on top of the game are
+  (circuit-board green, `#0f766e`). The navigation pill and the cards on top of the game are
   translucent and blurred, with a solid fallback in browsers without `backdrop-filter`.
 - **Type and icons**: the system font of each device, large bold page titles, 17px body text,
   and simple line icons drawn in inline SVG.
