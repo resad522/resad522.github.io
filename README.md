@@ -17,7 +17,7 @@ Vanta.js for the moving network background behind every page.
 | --- | --- | --- |
 | Home | `index.html` | A profile header (photo, name, title and a short introduction) over a moving network background, then widget cards with quick facts (now building, learning, goal) and links to My Story, About and Projects. On the first visit of a browser session, a welcome screen lets visitors choose between *Play my story* and *Enter website* |
 | About | `about.html` | Grouped sections with large titles, like iOS Settings: Background (with an "At a glance" list), Education, Skills (with plain level labels), Courses and self-learning, and Activities and experience |
-| Projects | `projects.html` | Project cards with a cover, a title, a short text and technology tags. Clicking a card opens its details in a native `<dialog>`; Project 1, Hour of Code and Robotics link to their videos on YouTube |
+| Projects | `projects.html` | One column of wide cards: cover on the left (on top on phones), a small "Project N" line, the title, a short summary and a "Details & photos" button. Clicking a card opens an iOS-style bottom sheet (a native `<dialog>`) with a photo gallery (shown once there are photos), "About the project", and a Video section for Project 1, Hour of Code and Robotics |
 | My Story | `story.html` | A large title with the four worlds of my story (Dasta, School, ADA University in Baku and Inside the PC), then *My Story*, a 2D gravity-flip runner through those worlds. Start, pause and "world complete" screens are frosted cards on top of the game, the results come up as a light sheet, and a "How to play" list sits below the game |
 
 Every page shares the same navigation bar (Home, About, Projects, My Story) and the same footer,
@@ -40,18 +40,19 @@ resad522.github.io/
 │   ├── tokens.css      Design tokens: colours, type sizes, spacing, radii, shadows, motion
 │   ├── base.css        Reset, typography, page layout, background, reduced motion
 │   ├── components.css  Navigation bar, buttons, tags, status and level labels, profile
-│   │                   photo, footer, welcome screen, grouped lists, dialog, network
+│   │                   photo, footer, welcome screen, grouped lists, network
 │   │                   background layer
 │   └── pages/          Styles used by one page only
 │       ├── home.css      Profile header, widget cards, where the network lines sit on Home
 │       ├── about.css     Section layout and the education timeline
-│       ├── projects.css  Project cards and covers
+│       ├── projects.css  Project cards, the bottom sheet and the photo gallery
 │       └── story.css     Title with the four worlds, game stage, cards on the game,
 │                         HUD, results sheet, "How to play" list
 ├── js/
 │   ├── script.js       Shared script for every page
 │   ├── welcome.js      Welcome screen (Home page only)
 │   ├── background.js   Network background with Vanta NET (every page)
+│   ├── projects.js     Bottom sheets and photo galleries (Projects page only)
 │   ├── story-levels.js Game settings (CONFIG), level pieces and worlds (My Story page only)
 │   └── story-game.js   Game engine and pixel-art sprites (My Story page only)
 ├── images/
@@ -68,9 +69,9 @@ resad522.github.io/
 Every page loads its styles in the same order: `tokens.css`, `base.css`, `components.css`,
 then its own file in `css/pages/`. Colours, radii and sizes are set once as variables in
 `tokens.css`, and the other files use those variables. Scripts live in `js/script.js` and
-`js/background.js` (every page), `js/welcome.js` (Home page only), and the game in
-`js/story-levels.js` and `js/story-game.js` (My Story page only); there is no inline CSS or
-JavaScript in the HTML.
+`js/background.js` (every page), `js/welcome.js` (Home page only), `js/projects.js` (Projects
+page only), and the game in `js/story-levels.js` and `js/story-game.js` (My Story page only);
+there is no inline CSS or JavaScript in the HTML.
 Every link between pages and every file path is relative, so the site works the same when
 opened from the folder and when served from GitHub Pages.
 
@@ -104,8 +105,12 @@ opened from the folder and when served from GitHub Pages.
   with `sessionStorage`, closes with a fade or the Esc key, and works with the keyboard),
   the mobile navigation menu, fade-in animations on scroll
   (`IntersectionObserver`, turned off for visitors who prefer reduced motion), a fallback
-  for missing images, a fallback for opening the project dialogs in older browsers, and the
-  current year in the footer. The dialogs themselves open with the HTML `command` attributes.
+  for missing images, and the current year in the footer. On the Projects page,
+  `js/projects.js` runs the bottom sheets: they open with the HTML `command` attributes (with
+  a fallback for older browsers), slide up with CSS transitions (`@starting-style`), close with
+  Esc, the close button, a click on the dimmed page or by dragging them down, and lock the page
+  scroll while open. It also runs the photo galleries (scroll snapping, previous/next buttons on
+  devices with a mouse) and hides a gallery that has no photos.
 - **three.js r134 and Vanta.js 0.5.24 (NET effect)**: thin, pale lines between moving points,
   like a circuit or a neural network. On About, Projects and My Story they sit in one fixed
   layer the size of the window, behind everything, and the page scrolls over it; on Home they
