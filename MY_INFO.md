@@ -101,7 +101,18 @@ published on GitHub Pages.
    Technologies: Microsoft MakeCode, presentation, laptops
    (Technologies are not shown on the website: the project details have no Technologies section.)
    Video: https://www.youtube.com/watch?v=i5em0Go1DGE
-3. Robotics – Description: [TO BE PROVIDED]
+3. Robotics
+   Description: We programmed a LEGO Mindstorms EV3 robot to follow a black line on its own,
+   using JavaScript in Microsoft MakeCode. We only had three one-hour visits to ADA's MakerSpace
+   (B011), so we wrote most of the code beforehand and used lab time for testing. At the start
+   the robot calibrates itself by reading the darkest and brightest values; if the gyro sensor
+   doesn't respond, it measures turns with the wheel motors instead. It follows the edge of the
+   line with PD control, speeds up on straight parts and slows down in turns, and searches right
+   and then left if it loses the line. We also built a settings menu on the EV3 screen to change
+   speed, KP and KD without re-uploading the program.
+   Technologies: LEGO Mindstorms EV3, Microsoft MakeCode, JavaScript, color sensor, gyro sensor,
+   PD control
+   (Technologies are not shown on the website: the project details have no Technologies section.)
    Video: https://www.youtube.com/watch?v=eXMsBifDjJ4
 4. Nannyhere – Backend Development – use the Nannyhere text above – https://nannyhere.com/
 
