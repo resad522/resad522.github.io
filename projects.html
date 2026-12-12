@@ -12,8 +12,14 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/projects.css">
   <script src="js/script.js"></script>
+  <!-- Vanta NET background, the same on every page; loads its libraries itself, only when allowed. -->
+  <script src="js/background.js" defer></script>
 </head>
 <body>
+  <!-- Network background: one fixed layer behind the whole page, filled by js/background.js
+       (styles: section 10 of css/components.css). -->
+  <div class="net-layer net-layer-page" data-net="page" aria-hidden="true"></div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===== Navigation (same on every page) ===== -->

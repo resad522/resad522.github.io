@@ -1,37 +1,15 @@
 /* ==========================================================================
    Home page (index.html)
    --------------------------------------------------------------------------
-   1. Network background layer (Vanta NET, started by js/background.js)
+   1. Network background layer: where Home places it (the layer itself is
+      styled in components.css, section 10)
    2. Profile header: photo, name, title, intro
    3. Widgets: quick facts and links, like an iOS home screen
    The welcome overlay itself is styled in components.css.
    ========================================================================== */
 
-/* 1. Network background layer
-   An empty box that js/background.js fills with the Vanta NET canvas. It sits
-   under the content, never takes clicks, and fades in once the effect runs.
-   The mask keeps the lines away from the text in the middle and fades them
-   out at the bottom, so readability always comes first. Without the effect
-   (reduced motion, slow device, no WebGL) the box simply stays empty. */
-.net-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 1.2s var(--ease);
-  -webkit-mask-image: radial-gradient(ellipse 52% 60% at 50% 48%, transparent 45%, #000 100%);
-  mask-image: radial-gradient(ellipse 52% 60% at 50% 48%, transparent 45%, #000 100%);
-}
-
-.net-layer.is-on {
-  opacity: 1;
-}
-
-.net-layer canvas {
-  pointer-events: none;
-}
+/* 1. Network background layer: on Home the layer (components.css, section 10)
+   sits behind the welcome screen and behind the profile header. */
 
 /* Behind the welcome screen the layer covers the whole window. */
 .welcome .net-layer {

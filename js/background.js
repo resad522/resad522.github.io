@@ -1,20 +1,28 @@
 /* ==========================================================================
-   Network background (index.html only)
+   Network background (every page)
    --------------------------------------------------------------------------
    Draws the Vanta NET effect (nodes joined by thin lines, like a circuit or
-   a neural network) into the empty .net-layer boxes of the Home page:
-   behind the welcome screen while it is open, then behind the profile
-   header. The boxes are styled in css/pages/home.css.
+   a neural network) into the empty .net-layer boxes of a page. Each box says
+   where it is with data-net:
+   - "page"    About, Projects, My Story: one layer the size of the window,
+               fixed behind the content (styled in components.css, section 10)
+   - "welcome" Home: behind the welcome screen while it is open
+   - "hero"    Home: behind the profile header once the welcome screen closes
+   Every page includes this file the same way:
+     <script src="js/background.js" defer></script>
 
    Rules (see CLAUDE.md):
    - three.js r134 and Vanta 0.5.24 are pinned and only loaded when the
      effect is allowed. The integrity hashes make the browser refuse a
-     changed file.
+     changed file. Nothing starts before the page has finished loading, so
+     the content is always drawn first.
    - Off for visitors who prefer reduced motion (also if they switch it on
      while the page is open).
    - Destroyed while the tab is hidden, started again when it comes back.
    - Switched off on slow devices: if the first ~3 seconds run below 40
      frames per second, it stops and stays off for the rest of the visit.
+   - My Story: while a run is active the lines stand still, so the game has
+     the frames to itself (see the "story:run" event in js/story-game.js).
    - Never blocks clicks: the boxes have pointer-events: none, and Vanta's
      own mouse and touch tracking is turned off.
    - Colours come from the design tokens in css/tokens.css.
@@ -39,27 +47,31 @@
 
   const root = document.documentElement;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const pageLayer = document.querySelector('[data-net="page"]');
   const heroLayer = document.querySelector('[data-net="hero"]');
   const welcomeLayer = document.querySelector('[data-net="welcome"]');
-  if (!heroLayer && !welcomeLayer) return;
+  if (!pageLayer && !heroLayer && !welcomeLayer) return;
 
   const effects = new Map(); // layer element -> running Vanta effect
   let librariesLoading = null;
+  let pageLoaded = false;
   let welcomeClosing = false;
+  let runActive = false;     // My Story: a run is being played
   let speedTested = false;
   let turnedOff = readTurnedOff();
 
   /* ---------- When may the effect run, and where? ---------- */
 
   function allowed() {
-    return !turnedOff && !reducedMotion.matches && !document.hidden;
+    return pageLoaded && !turnedOff && !reducedMotion.matches && !document.hidden;
   }
 
-  // Behind the welcome screen while it is open; during its fade-out the
-  // profile header starts too, so the lines are already there underneath.
+  // Home: behind the welcome screen while it is open; during its fade-out
+  // the profile header starts too, so the lines are already there underneath.
+  // Other pages: always the one page layer.
   function wantedLayers() {
     const welcomeOpen = root.classList.contains('welcome-open') && welcomeLayer;
-    const layers = [];
+    const layers = [pageLayer];
     if (welcomeOpen) layers.push(welcomeLayer);
     if (!welcomeOpen || welcomeClosing) layers.push(heroLayer);
     return layers.filter(Boolean);
@@ -150,7 +162,8 @@
     requestAnimationFrame(function () {
       layer.classList.add('is-on'); // fades the lines in
     });
-    if (!speedTested) testSpeed();
+    if (runActive) hold(effect);
+    if (!speedTested && !runActive) testSpeed();
   }
 
   function stop(layer) {
@@ -165,17 +178,64 @@
     Array.from(effects.keys()).forEach(stop);
   }
 
+  /* ---------- Holding still during a My Story run ---------- */
+
+  // Vanta draws one frame in animationLoop() and asks for the next one in
+  // effect.req. Cancelling that request stops the drawing; the last frame
+  // stays on screen. Calling animationLoop() again carries on. If a future
+  // Vanta works differently, the effect is removed for the run instead.
+  function canHold(effect) {
+    return typeof effect.animationLoop === 'function' && 'req' in effect;
+  }
+
+  function hold(effect) {
+    if (effect.held) return;
+    if (!canHold(effect)) return;
+    window.cancelAnimationFrame(effect.req);
+    effect.held = true;
+  }
+
+  function release(effect) {
+    if (!effect.held) return;
+    effect.held = false;
+    effect.prevNow = null; // no jump in time after the pause
+    effect.animationLoop();
+  }
+
+  function setRunActive(active) {
+    if (active === runActive) return;
+    runActive = active;
+    effects.forEach(function (effect, layer) {
+      if (!active) release(effect);
+      else if (canHold(effect)) hold(effect);
+      else stop(layer);
+    });
+    if (active) return;
+    update(); // starts a layer that was removed for the run
+    if (!speedTested && effects.size > 0) testSpeed();
+  }
+
+  // A held canvas is cleared when the window changes size: draw it once more.
+  window.addEventListener('resize', function () {
+    effects.forEach(function (effect) {
+      if (effect.held && effect.renderer && effect.scene && effect.camera) {
+        effect.renderer.render(effect.scene, effect.camera);
+      }
+    });
+  });
+
   /* ---------- Slow device check ---------- */
 
-  // Counts animation frames for TEST_TIME ms. If the tab is hidden or the
-  // effect stops in the middle, the test runs again next time.
+  // Counts animation frames for TEST_TIME ms. If the tab is hidden, the
+  // effect stops or a My Story run starts in the middle, the test runs again
+  // next time the lines move.
   function testSpeed() {
     speedTested = true;
     let frames = 0;
     let startTime = null;
 
     function tick(now) {
-      if (document.hidden || effects.size === 0) {
+      if (document.hidden || effects.size === 0 || runActive) {
         speedTested = false;
         return;
       }
@@ -233,5 +293,36 @@
     update();
   });
 
-  update();
+  // Sent by js/story-game.js when a run starts and when it stops.
+  document.addEventListener('story:run', function (event) {
+    setRunActive(!!(event.detail && event.detail.active));
+  });
+
+  // Start only after the page (text, images, styles) is loaded and its
+  // content is on screen: the browser reports that as the first contentful
+  // paint. Browsers without that report wait two animation frames instead
+  // (the second one comes after a paint).
+  function go() {
+    if (pageLoaded) return;
+    pageLoaded = true;
+    update();
+  }
+
+  function afterFirstPaint() {
+    const types = (window.PerformanceObserver && PerformanceObserver.supportedEntryTypes) || [];
+    if (types.indexOf('paint') === -1) {
+      requestAnimationFrame(function () { requestAnimationFrame(go); });
+      return;
+    }
+    const observer = new PerformanceObserver(function (list) {
+      if (list.getEntriesByName('first-contentful-paint').length === 0) return;
+      observer.disconnect();
+      go();
+    });
+    observer.observe({ type: 'paint', buffered: true });
+    setTimeout(go, 3000); // a page with nothing to paint still gets the lines
+  }
+
+  if (document.readyState === 'complete') afterFirstPaint();
+  else window.addEventListener('load', afterFirstPaint, { once: true });
 })();
