@@ -119,6 +119,65 @@
   color: var(--color-muted);
 }
 
+/* Activities and experience: Nannyhere text on the left, the app inside an
+   iPhone frame on the right. On phones and tablets the phone goes under the
+   text, centred. The frame is CSS only: a dark bezel, a screen with rounded
+   corners, and a Dynamic Island pill on top of the screenshot. */
+.experience-item {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.phone {
+  --phone-bezel: 10px;
+  justify-self: center;
+  width: 220px;
+  margin: 0;
+  padding: var(--phone-bezel);
+  background: var(--color-phone-bezel);
+  border-radius: var(--radius-phone);
+  box-shadow: 0 0 0 1px var(--color-phone-edge), var(--shadow-phone);
+}
+
+.phone-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-phone-screen);
+  background: var(--color-surface);
+}
+
+/* Dynamic Island */
+.phone-screen::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 1;
+  width: 32%;
+  height: 20px;
+  background: var(--color-phone-island);
+  border-radius: var(--radius-pill);
+  transform: translateX(-50%);
+}
+
+.phone-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 900px) {
+  .experience-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-7);
+  }
+
+  .phone {
+    width: 250px;
+  }
+}
+
 /* Phones: long values (hometown, levels) go under the title instead of
    squeezing next to it. */
 @media (max-width: 480px) {
