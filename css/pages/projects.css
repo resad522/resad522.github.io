@@ -480,6 +480,25 @@ html:has(.sheet[open]) {
   max-height: clamp(200px, 42vh, 360px);
 }
 
+/* Phone screenshots (Nannyhere) already have their own phone frame with
+   transparent corners: no box, border or crop around them, a little taller
+   so the screens can be read, and the whole phone is always shown. When the
+   phones fit side by side, they are centred in the row. */
+.gallery-track:has(.gallery-slide-phone) {
+  justify-content: safe center;
+}
+
+.gallery-slide-phone {
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.gallery-slide-phone img {
+  max-height: clamp(300px, 56vh, 460px);
+}
+
 /* Previous / next: only on devices with a mouse or trackpad. */
 .gallery-button {
   position: absolute;

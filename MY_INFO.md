@@ -129,6 +129,12 @@ published on GitHub Pages.
    - 3.jpg – alt: "The settings menu code in Microsoft MakeCode, with the EV3 simulator showing KP, KD and speed values"
    - 4.jpg – alt: "Our EV3 robot in a glass display case"
 4. Nannyhere – Backend Development – use the Nannyhere text above – https://nannyhere.com/
+   Cover (Projects card): images/projects/project4.jpg (1600x900, three app screens side by side)
+   cover alt: "Three screens of the Nannyhere app"
+   Photos (images/projects/nannyhere/, phone screenshots with a phone frame, transparent corners):
+   - 1.png (620x1319) – alt: "Nannyhere parent dashboard with the child's location, screen time and most used apps"
+   - 2.png (620x1319) – alt: "Telescope screen in Nannyhere, showing screenshots from the child's phone by time"
+   - 3.png (620x1216) – alt: "Lock mode screen on the child's phone: Phone is locked"
 
 ## My Story game texts
 - World 1: "Dasta, Nakhchivan — where it started."
