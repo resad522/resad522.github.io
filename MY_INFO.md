@@ -123,6 +123,11 @@ published on GitHub Pages.
    PD control
    (Technologies are not shown on the website: the project details have no Technologies section.)
    Video: https://www.youtube.com/watch?v=eXMsBifDjJ4
+   Photos (images/projects/project3/):
+   - 1.jpg – alt: "Our EV3 robot following the black line on the test track"
+   - 2.jpg – alt: "Testing the line-following program on a laptop in the lab"
+   - 3.jpg – alt: "The settings menu code in Microsoft MakeCode, with the EV3 simulator showing KP, KD and speed values"
+   - 4.jpg – alt: "Our EV3 robot in a glass display case"
 4. Nannyhere – Backend Development – use the Nannyhere text above – https://nannyhere.com/
 
 ## My Story game texts
