@@ -84,7 +84,15 @@ background, interests, skills and projects. It is built with HTML, CSS and JavaS
 published on GitHub Pages.
 
 ## Projects
-1. Project 1 – Description: [TO BE PROVIDED]
+1. Project 1 – Logic Gates (Team 69)
+   Description: Our first team project in SITE 1101. Instead of only drawing logic gates, our
+   team of four (Rashad Asgarov, Elmaddin Gasimov, Duyghu Asgarova, Nihad Mammadzade) built
+   NOT, AND and OR gates on a breadboard. Transistors worked as switches, resistors limited the
+   current, and an LED showed the output: on for 1, off for 0. We tested each gate against its
+   truth table. When an LED would not light up, we found a broken resistor and a button placed
+   the wrong way, and fixed both.
+   Technologies: Breadboard, transistors, resistors, LEDs, digital logic
+   (Technologies are not shown on the website: the project details have no Technologies section.)
    Video: https://www.youtube.com/watch?v=R4L-VfKTRec
 2. Hour of Code – Description: [TO BE PROVIDED]
    Video: https://www.youtube.com/watch?v=i5em0Go1DGE
