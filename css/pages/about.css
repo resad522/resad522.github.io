@@ -18,6 +18,12 @@
   margin: calc(var(--space-2) * -1) 0 var(--space-5);
 }
 
+/* The first section (Background) has no visible heading, so it starts
+   close under the page title, like the cards on the Projects page. */
+.page-header + .about-section {
+  padding-top: clamp(1rem, 3vw, 2rem);
+}
+
 .about-more {
   padding-bottom: clamp(3.5rem, 8vw, 6rem);
 }
