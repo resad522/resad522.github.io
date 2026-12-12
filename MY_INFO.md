@@ -85,11 +85,11 @@ background, interests, skills and projects. It is built with HTML, CSS and JavaS
 published on GitHub Pages.
 
 ## Projects
-1. Project 1 – Description: [TO BE PROVIDED] – Technologies: [TO BE PROVIDED]
+1. Project 1 – Description: [TO BE PROVIDED]
    Video: https://www.youtube.com/watch?v=R4L-VfKTRec
-2. Hour of Code – Description: [TO BE PROVIDED] – Technologies: [TO BE PROVIDED]
+2. Hour of Code – Description: [TO BE PROVIDED]
    Video: https://www.youtube.com/watch?v=i5em0Go1DGE
-3. Robotics – Description: [TO BE PROVIDED] – Technologies: [TO BE PROVIDED]
+3. Robotics – Description: [TO BE PROVIDED]
    Video: https://www.youtube.com/watch?v=eXMsBifDjJ4
 4. Nannyhere – Backend Development – use the Nannyhere text above – https://nannyhere.com/
 
