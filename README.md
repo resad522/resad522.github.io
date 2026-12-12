@@ -17,8 +17,8 @@ Vanta.js for the moving network background on the Home page.
 | --- | --- | --- |
 | Home | `index.html` | A profile header (photo, name, title and a short introduction) over a moving network background, then widget cards with quick facts (now building, learning, goal) and links to My Story, About and Projects. On the first visit of a browser session, a welcome screen lets visitors choose between *Play my story* and *Enter website* |
 | About | `about.html` | Grouped sections with large titles, like iOS Settings: Background (with an "At a glance" list), Education, Skills (with plain level labels), Courses and self-learning, and Activities and experience |
-| Projects | `projects.html` | Project cards with a cover, a title, a short text and technology tags. Clicking a card opens its details in a native `<dialog>` |
-| My Story | `story.html` | A large title with the four worlds of my story (Dasta Kend, School, ADA University in Baku and Inside the PC), then *My Story*, a 2D gravity-flip runner through those worlds. Start, pause and "world complete" screens are frosted cards on top of the game, the results come up as a light sheet, and a "How to play" list sits below the game |
+| Projects | `projects.html` | Project cards with a cover, a title, a short text and technology tags. Clicking a card opens its details in a native `<dialog>`; Project 1, Hour of Code and Robotics link to their videos on YouTube |
+| My Story | `story.html` | A large title with the four worlds of my story (Dasta, School, ADA University in Baku and Inside the PC), then *My Story*, a 2D gravity-flip runner through those worlds. Start, pause and "world complete" screens are frosted cards on top of the game, the results come up as a light sheet, and a "How to play" list sits below the game |
 
 Every page shares the same navigation bar (Home, About, Projects, My Story) and the same footer,
 which includes a GitHub icon linking to this repository.

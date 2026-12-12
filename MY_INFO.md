@@ -10,9 +10,11 @@ Anything marked [TO BE PROVIDED] is not ready yet: ask me, don't invent it.
 - University: ADA University
 - Major: Computer Engineering
 - Started university: 2024
-- Hometown: Dasta Kend, Ordubad District, Nakhchivan, Azerbaijan
+- Hometown: Dasta, Ordubad District, Nakhchivan, Azerbaijan
+  (Spelling: the village is "Dasta", in Azerbaijani "Dəstə". Never add the Azerbaijani
+  word for "village" after the name. The school is "Dasta Village Full Secondary School".)
 - GitHub: https://github.com/resad522
-- LinkedIn: [TO BE PROVIDED, or leave out]
+- LinkedIn: https://www.linkedin.com/in/rashad-asgarov
 
 ## Home intro
 I am a Computer Engineering student at ADA University with an interest in technology,
@@ -26,14 +28,14 @@ intelligence can work together.
 - Goal: AI-oriented hardware
 
 ## About – Personal background
-I grew up in Dasta Kend, a village in the Ordubad district of Nakhchivan, Azerbaijan. Since
+I grew up in Dasta, a village in the Ordubad district of Nakhchivan, Azerbaijan. Since
 childhood, I have enjoyed playing video games and watching technology-related movies,
 especially Iron Man. These interests helped develop my curiosity about computers and
 engineering. My interest in mathematics and other analytical subjects also played an
 important role in my decision to study Computer Engineering.
 
 ## About – Academic journey
-I graduated from Dasta Kend Full Secondary School in 2024 with a score of 648. In the same
+I graduated from Dasta Village Full Secondary School in 2024 with a score of 648. In the same
 year, I was admitted to ADA University to study Computer Engineering. After starting
 university, I began to understand my field more clearly: what its different areas involve
 and how they connect to real-world technologies. My university experience has helped me
@@ -47,7 +49,7 @@ long-term interest is more focused on the hardware side of computing, especially
 technologies that support and improve AI systems.
 
 ## Education
-1. Dasta Kend Full Secondary School, 2013–2024
+1. Dasta Village Full Secondary School, 2013–2024
    I completed my secondary education in 2024 with a graduation score of 648. My interest in
    mathematics and analytical subjects helped prepare me for university.
 2. ADA University, 2024–Present, Bachelor's Degree in Computer Engineering
@@ -77,18 +79,22 @@ Website: https://nannyhere.com/
 Technologies: [TO BE PROVIDED]
 
 ### Personal Portfolio Website – SITE 1101
+(Not shown on the website any more.)
 This website was created for my SITE 1101 course at ADA University. It presents my
 background, interests, skills and projects. It is built with HTML, CSS and JavaScript and
 published on GitHub Pages.
 
 ## Projects
 1. Project 1 – Description: [TO BE PROVIDED] – Technologies: [TO BE PROVIDED]
+   Video: https://www.youtube.com/watch?v=R4L-VfKTRec
 2. Hour of Code – Description: [TO BE PROVIDED] – Technologies: [TO BE PROVIDED]
+   Video: https://www.youtube.com/watch?v=i5em0Go1DGE
 3. Robotics – Description: [TO BE PROVIDED] – Technologies: [TO BE PROVIDED]
+   Video: https://www.youtube.com/watch?v=eXMsBifDjJ4
 4. Nannyhere – Backend Development – use the Nannyhere text above – https://nannyhere.com/
 
 ## My Story game texts
-- World 1: "Dasta Kend, Nakhchivan — where it started."
+- World 1: "Dasta, Nakhchivan — where it started."
 - World 2: "2024 — graduated with a score of 648."
 - World 3: "2024 — started Computer Engineering at ADA University."
 - World 4: "Currently building: Nannyhere backend" and "Next stop: AI hardware."
