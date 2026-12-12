@@ -12,7 +12,7 @@ Read this file and MY_INFO.md before every task. These rules outrank convenience
 ### Tech
 - Static site: plain HTML, CSS and vanilla JavaScript. No frameworks, no build step, no npm.
 - Only allowed external scripts: three.js r134 (cdnjs) and Vanta.js 0.5.24 NET (jsDelivr),
-  on the Home page only. Keep the versions pinned.
+  loaded by js/background.js on every page. Keep the versions pinned.
 - Relative paths only (`css/base.css`, never `/css/base.css`).
 - Must work on GitHub Pages, on phones, tablets and desktops.
 
@@ -60,10 +60,16 @@ the hardware / AI theme of my story, not from decoration.
 - Projects: cards with cover, title, short text and tags. Details open in a native <dialog>.
 - Footer: light, minimal: GitHub icon + repository link + "© 2026 Rashad Asgarov".
 
-### Vanta.js (Home only)
-- Vanta NET effect (nodes connected by lines, like a neural network / circuit), behind the hero
-  and the welcome screen. Colors from the design tokens: thin, low-contrast green/grey lines,
-  transparent or off-white background. It must stay subtle: text readability comes first.
+### Vanta.js (every page)
+- Vanta NET effect (nodes connected by lines, like a neural network / circuit) on all pages,
+  with the same settings everywhere. About, Projects and My Story have one fixed background
+  layer the size of the window (position: fixed, behind everything, never page-tall); Home
+  keeps it behind the hero and the welcome screen. Colors from the design tokens: thin,
+  low-contrast green/grey lines, transparent or off-white background. It must stay subtle:
+  text readability comes first (text that sits on the background keeps a halo in the page color).
+- Start it only after the page has loaded and its content is on screen.
+- On the My Story page it pauses (the lines hold still) while a run is active, and moves again
+  on the start screen, pause menu, ending and results screen.
 - Disable it with prefers-reduced-motion, destroy it while the tab is hidden, and switch it off
   on slow devices (if the first ~3 seconds run below ~40 fps). It must never block clicks.
 
@@ -95,7 +101,7 @@ css/
 js/
   main.js          nav (mobile menu, active link), shared helpers, footer year
   welcome.js       welcome overlay (once per session)
-  background.js    Vanta NET (Home only)
+  background.js    Vanta NET (every page)
   story-game.js    My Story game engine
   story-levels.js  My Story levels + CONFIG
 images/
@@ -123,4 +129,4 @@ Use variables from tokens.css. Do not hard-code colors or radii in other files.
 - If something is unclear, ask me instead of guessing.
 
 ## 6. My decisions
-- (empty – add decisions here as we go)
+- Vanta NET background on every page (owner's decision, Dec 2026)

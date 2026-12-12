@@ -83,6 +83,7 @@
   background: var(--color-accent-soft);
   border: 1px solid var(--color-accent);
   border-radius: var(--radius-xs);
+  text-shadow: none; /* no background halo on the pad (components.css, section 10) */
 }
 
 /* Phones: two rows of two, so no trace would start a line. */

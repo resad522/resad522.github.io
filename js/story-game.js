@@ -2022,6 +2022,20 @@
       shownTime = time;
     }
     render(state === 'running' ? accumulator / STEP : 1);
+    reportRun();
+  }
+
+  // Tells the page when a run starts and stops (the "story:run" event), so
+  // js/background.js can hold the network lines still while the game plays.
+  // A run is active from the start until the AI chip is reached, except
+  // while paused. Only reads the state; the game never depends on it.
+  let reportedRun = false;
+
+  function reportRun() {
+    const active = state === 'running' || state === 'between' || state === 'transition';
+    if (active === reportedRun) return;
+    reportedRun = active;
+    document.dispatchEvent(new CustomEvent('story:run', { detail: { active: active } }));
   }
 
   if ('ResizeObserver' in window) {

@@ -10,6 +10,7 @@
    7. Welcome overlay (Home page)
    8. Grouped lists (iOS Settings style)
    9. Dialog (project details)
+  10. Network background layer (Vanta NET)
    ========================================================================== */
 
 /* 1. Top navigation bar
@@ -401,7 +402,7 @@
 }
 
 /* margin: auto centres the content and still lets it scroll on short screens.
-   It sits above the network layer (.net-layer, see pages/home.css). */
+   It sits above the network layer (.net-layer, section 10). */
 .welcome-inner {
   position: relative;
   z-index: 1;
@@ -792,4 +793,68 @@ html:has(.dialog[open]) {
 
 @keyframes sheet-in {
   from { transform: translateY(100%); }
+}
+
+/* 10. Network background layer (Vanta NET, started by js/background.js)
+   An empty box that js/background.js fills with the Vanta NET canvas. It sits
+   under the content, never takes clicks, and fades in once the effect runs.
+   The mask keeps the lines away from the text in the middle and fades them
+   in towards the edges, so readability always comes first. Without the effect
+   (reduced motion, slow device, no WebGL, CDN blocked) the box stays empty
+   and the plain page background shows. Home places it behind the welcome
+   screen and the profile header (pages/home.css); every other page has one
+   .net-layer-page right after <body>. */
+.net-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+  -webkit-mask-image: radial-gradient(ellipse 52% 60% at 50% 48%, transparent 45%, #000 100%);
+  mask-image: radial-gradient(ellipse 52% 60% at 50% 48%, transparent 45%, #000 100%);
+}
+
+.net-layer.is-on {
+  opacity: 1;
+}
+
+.net-layer canvas {
+  pointer-events: none;
+}
+
+/* About, Projects and My Story: one layer the size of the window, fixed in
+   place. The content scrolls over it, and the canvas is never as tall as the
+   page. z-index -1 puts it under everything, but above the page background. */
+.net-layer-page {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/* Text that sits straight on the page background (page title and intro,
+   section titles, group labels, footer) gets a halo in the background
+   colour (--text-halo in tokens.css). Where no line runs behind it, the halo
+   is invisible; where one does, the line stops just before the letters, so
+   the text keeps its WCAG AA contrast. White cards and pills have their own
+   background and no halo. Home does not need it: its lines stay away from
+   the text. */
+.net-layer-page ~ main .page-header,
+.net-layer-page ~ main .section-title,
+.net-layer-page ~ main .section-lead,
+.net-layer-page ~ main .group-label,
+.net-layer-page ~ .site-footer {
+  text-shadow: var(--text-halo);
+}
+
+.net-layer-page ~ .site-footer .footer-repo {
+  text-shadow: none;
+}
+
+/* The footer sits at the bottom of the window, where the lines are
+   strongest. It takes the page background (off-white with the dot grid, from
+   the body), so the lines stop at its top border. */
+.net-layer-page ~ .site-footer {
+  background: inherit;
 }

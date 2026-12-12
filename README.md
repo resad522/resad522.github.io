@@ -5,7 +5,7 @@ my background and skills, and the projects I have worked on, both in this course
 
 The site is written by hand in plain HTML, CSS and JavaScript, with no frameworks, build tools
 or backend, and is hosted for free on GitHub Pages. The only outside code is three.js and
-Vanta.js for the moving network background on the Home page.
+Vanta.js for the moving network background behind every page.
 
 ## Live site
 
@@ -40,9 +40,10 @@ resad522.github.io/
 │   ├── tokens.css      Design tokens: colours, type sizes, spacing, radii, shadows, motion
 │   ├── base.css        Reset, typography, page layout, background, reduced motion
 │   ├── components.css  Navigation bar, buttons, tags, status and level labels, profile
-│   │                   photo, footer, welcome screen, grouped lists, dialog
+│   │                   photo, footer, welcome screen, grouped lists, dialog, network
+│   │                   background layer
 │   └── pages/          Styles used by one page only
-│       ├── home.css      Profile header, widget cards, network background layers
+│       ├── home.css      Profile header, widget cards, where the network lines sit on Home
 │       ├── about.css     Section layout and the education timeline
 │       ├── projects.css  Project cards and covers
 │       └── story.css     Title with the four worlds, game stage, cards on the game,
@@ -50,7 +51,7 @@ resad522.github.io/
 ├── js/
 │   ├── script.js       Shared script for every page
 │   ├── welcome.js      Welcome screen (Home page only)
-│   ├── background.js   Network background with Vanta NET (Home page only)
+│   ├── background.js   Network background with Vanta NET (every page)
 │   ├── story-levels.js Game settings (CONFIG), level pieces and worlds (My Story page only)
 │   └── story-game.js   Game engine and pixel-art sprites (My Story page only)
 ├── images/
@@ -66,9 +67,10 @@ resad522.github.io/
 
 Every page loads its styles in the same order: `tokens.css`, `base.css`, `components.css`,
 then its own file in `css/pages/`. Colours, radii and sizes are set once as variables in
-`tokens.css`, and the other files use those variables. Scripts live in `js/script.js` (every page),
-`js/welcome.js` and `js/background.js` (Home page only), and the game in `js/story-levels.js` and `js/story-game.js`
-(My Story page only); there is no inline CSS or JavaScript in the HTML.
+`tokens.css`, and the other files use those variables. Scripts live in `js/script.js` and
+`js/background.js` (every page), `js/welcome.js` (Home page only), and the game in
+`js/story-levels.js` and `js/story-game.js` (My Story page only); there is no inline CSS or
+JavaScript in the HTML.
 Every link between pages and every file path is relative, so the site works the same when
 opened from the folder and when served from GitHub Pages.
 
@@ -81,8 +83,11 @@ opened from the folder and when served from GitHub Pages.
 - **Type and icons**: the system font of each device, large bold page titles, 17px body text,
   and simple line icons drawn in inline SVG.
 - **Hardware theme**: small touches from my story about computers and AI hardware, such as
-  the network background on Home and the worlds shown as pads joined by circuit traces.
-- **Accessibility**: text meets WCAG AA contrast (4.5:1), every page starts with a skip link,
+  the network background behind every page and the worlds shown as pads joined by circuit
+  traces.
+- **Accessibility**: text meets WCAG AA contrast (4.5:1), also where a network line passes
+  behind it: titles, labels and the footer keep a thin halo in the page colour (invisible on
+  the plain background), so a line stops just before the letters. Every page starts with a skip link,
   all controls work with the keyboard and show a visible focus ring, images have alt text,
   and animations are turned off for visitors who prefer reduced motion.
 - **Responsive**: checked at phone (360px and 390px), tablet (768px and 1024px) and desktop
@@ -102,11 +107,17 @@ opened from the folder and when served from GitHub Pages.
   for missing images, a fallback for opening the project dialogs in older browsers, and the
   current year in the footer. The dialogs themselves open with the HTML `command` attributes.
 - **three.js r134 and Vanta.js 0.5.24 (NET effect)**: thin, pale lines between moving points,
-  like a circuit or a neural network, behind the Home profile header and the welcome screen.
-  `js/background.js` only downloads the two libraries when the effect may run (pinned versions,
-  checked with integrity hashes). It stays off for visitors who prefer reduced motion, stops
-  while the tab is hidden, switches itself off on slow devices (under 40 frames per second in
-  the first 3 seconds) and never takes clicks. Without it the page keeps its plain background.
+  like a circuit or a neural network. On About, Projects and My Story they sit in one fixed
+  layer the size of the window, behind everything, and the page scrolls over it; on Home they
+  sit behind the profile header and the welcome screen. Every page includes
+  `js/background.js` the same way; it downloads the two libraries only when the effect may
+  run (pinned versions, checked with integrity hashes) and only after the page has loaded and
+  its content is on screen. It stays off for visitors who prefer reduced motion, stops while
+  the tab is hidden, switches itself off on slow devices (under 40 frames per second in the
+  first 3 seconds) and never takes clicks. On the My Story page the lines hold still while a
+  run is being played, so the game has the frames to itself, and move again on the start
+  screen, the pause menu, the ending and the results. Without the effect the page keeps its
+  plain background.
 - **HTML canvas**: the *My Story* game. The player runs right on their own and flips gravity
   with Space, a click or a tap; obstacles and falls send them back to the last checkpoint.
   Each world has its own background (flat shapes in parallax layers), colours, obstacles,
