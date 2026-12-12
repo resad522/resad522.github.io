@@ -117,7 +117,8 @@ Use variables from tokens.css. Do not hard-code colors or radii in other files.
 
 ## 5. Working process
 - I send prompts step by step and check each step in the browser. Do one step at a time.
-- Commit after each meaningful step with a clear message. Push when I ask.
+- Commit after each meaningful step with a clear message, and push to GitHub at the end of
+  every prompt.
 - When I make a design decision ("I like X", "remove Y"), add it to section 6 below.
 - If something is unclear, ask me instead of guessing.
 
