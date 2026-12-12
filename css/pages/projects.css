@@ -195,7 +195,10 @@ html {
 }
 
 /* 2. Bottom sheet
-   Slides up from the bottom; on wide screens it is centred, at most 760px.
+   A tall sheet like a full iOS sheet: it slides up from the bottom and
+   starts near the top of the screen (92% of the screen height on phones,
+   88% on wider screens), centred and at most 760px wide. The title row stays
+   at the top; only the body under it scrolls.
    The slide uses CSS transitions with @starting-style; browsers without it
    simply show and hide the sheet. With reduced motion (base.css) it appears
    at once. While it is dragged, js/projects.js moves it with an inline
@@ -203,16 +206,18 @@ html {
 .sheet {
   width: 100%;
   max-width: 760px;
-  max-height: calc(100% - var(--space-6));
+  height: 92vh;  /* fallback for browsers without dvh */
+  height: 92dvh;
+  max-height: 100%;
   margin: auto auto 0; /* bottom, centred (base.css resets every margin to 0) */
-  padding: 0 0 env(safe-area-inset-bottom);
+  padding: 0;
+  overflow: hidden;
   color: var(--color-text);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-bottom: 0;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   box-shadow: var(--shadow-lg);
-  overscroll-behavior: contain;
   transform: translateY(100%);
   transition:
     transform 0.32s var(--ease),
@@ -221,7 +226,15 @@ html {
 }
 
 .sheet[open] {
+  display: flex;
+  flex-direction: column;
   transform: none;
+}
+
+@media (min-width: 768px) {
+  .sheet {
+    height: 88vh;
+  }
 }
 
 @starting-style {
@@ -273,13 +286,12 @@ html:has(.sheet[open]) {
   overflow: hidden;
 }
 
-/* Handle and title row: stay at the top while the sheet scrolls. The whole
-   area can be dragged down to close the sheet. */
+/* Handle and title row: always at the top of the sheet, with a thin line
+   under it. The whole area can be dragged down to close the sheet. */
 .sheet-head {
-  position: sticky;
-  top: 0;
-  z-index: 2;
+  flex: none;
   padding: var(--space-2) 1.25rem var(--space-3) 1.5rem;
+  border-bottom: 1px solid var(--color-border);
   cursor: grab;
   touch-action: none;
   background: var(--color-surface);
@@ -337,9 +349,18 @@ html:has(.sheet[open]) {
 
 .sheet-body {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: var(--space-6);
-  padding: var(--space-2) 1.5rem var(--space-6);
+  min-height: 0;
+  padding: var(--space-5) 1.5rem calc(var(--space-6) + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sheet-body:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: -3px;
 }
 
 .sheet-section {
@@ -368,6 +389,38 @@ html:has(.sheet[open]) {
   align-items: center;
   font-weight: 600;
   color: var(--color-text);
+}
+
+/* Video: the YouTube player at 16:9, as wide as the text, with rounded
+   corners; a small "Open on YouTube" link under it. */
+.video-frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.video-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.sheet-section .video-link {
+  font-size: var(--text-sm);
+}
+
+.video-link a {
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.video-link a:hover {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
 }
 
 /* 3. Photo gallery

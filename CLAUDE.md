@@ -138,6 +138,10 @@ Use variables from tokens.css. Do not hard-code colors or radii in other files.
 - Project dialogs show no Technologies section.
 - Projects page: one column of wide cards; details in an iOS-style bottom sheet with a photo
   gallery, "About the project" and an optional Video section (Dec 2026).
+- Project sheets are tall like a full iOS sheet (about 92dvh on phones, 88vh on desktop); the
+  header (handle, title, close button) stays at the top with a thin line under it and only the
+  body scrolls. Videos are embedded YouTube players (youtube-nocookie.com, 16:9) with an
+  "Open on YouTube" link under them; the video stops when the sheet closes (Dec 2026).
 - Top navigation: a centered floating "liquid glass" pill. The active page's highlight slides
   from the old link to the new one between pages with cross-document View Transitions (no
   libraries; browsers without support switch pages without the animation; off with

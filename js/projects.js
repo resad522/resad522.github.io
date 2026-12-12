@@ -11,6 +11,8 @@
    - focus goes back to the project card when the sheet closes
    - the photo gallery: previous/next buttons, and hiding a gallery that
      has no photos (or whose photos fail to load)
+   - the YouTube player stops when the sheet closes (its src is reset) and
+     is loaded again the next time the sheet opens
    The slide-up animation itself is CSS (css/pages/projects.css).
    ========================================================================== */
 (function () {
@@ -58,12 +60,15 @@
     new MutationObserver(function () {
       lockPage();
       if (sheet.open) {
-        sheet.scrollTop = 0;
+        const body = sheet.querySelector('.sheet-body');
+        if (body) body.scrollTop = 0;
+        startVideos(sheet);
         sheet.querySelectorAll('.gallery').forEach(refreshGallery);
       }
     }).observe(sheet, { attributes: true, attributeFilter: ['open'] });
 
     sheet.addEventListener('close', function () {
+      stopVideos(sheet);
       sheet.style.transform = '';
       if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
       opener = null;
@@ -83,6 +88,26 @@
 
     initDrag(sheet);
   });
+
+  /* ---------- Video ---------- */
+
+  // Pointing the player at an empty page stops the video at once, also
+  // while the sheet is still sliding away. The real address is kept in
+  // data-src and put back when the sheet opens again.
+  function stopVideos(sheet) {
+    sheet.querySelectorAll('.video-frame iframe').forEach(function (frame) {
+      if (!frame.dataset.src) frame.dataset.src = frame.getAttribute('src');
+      frame.setAttribute('src', 'about:blank');
+    });
+  }
+
+  function startVideos(sheet) {
+    sheet.querySelectorAll('.video-frame iframe').forEach(function (frame) {
+      if (frame.dataset.src && frame.getAttribute('src') !== frame.dataset.src) {
+        frame.setAttribute('src', frame.dataset.src);
+      }
+    });
+  }
 
   /* ---------- Dragging the sheet down ---------- */
 
