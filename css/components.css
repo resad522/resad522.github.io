@@ -11,6 +11,7 @@
    8. Grouped lists (iOS Settings style)
    9. (Project details: see pages/projects.css)
   10. Network background layer (Vanta NET)
+  11. Background glow (body.page-glow)
    ========================================================================== */
 
 /* 1. Top navigation: a floating "liquid glass" pill
@@ -847,4 +848,24 @@ a.row:focus-visible {
    the body), so the lines stop at its top border. */
 .net-layer-page ~ .site-footer {
   background: inherit;
+}
+
+/* 11. Background glow (turned on per page with <body class="page-glow">;
+   Projects for now)
+   A few large, very soft colour glows in the accent tones, fixed behind
+   everything: under the network lines (.net-layer-page, z-index -1) and over
+   the plain page background. Frosted glass surfaces on top pick up the
+   tint. Very low opacity, so text contrast does not change. The top left
+   stays clear, where the large page title sits: there its halo (in the
+   plain page colour, see section 10) would show as a pale outline. */
+.page-glow::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(42rem 34rem at -4% 64%, var(--color-glow-teal), transparent 70%),
+    radial-gradient(38rem 32rem at 96% 38%, var(--color-glow-blue), transparent 70%),
+    radial-gradient(46rem 36rem at 34% 100%, var(--color-glow-mint), transparent 70%);
 }

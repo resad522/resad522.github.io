@@ -63,6 +63,21 @@
   --color-glass-strong: rgb(255 255 255 / 0.9);
   --color-danger: #b91c1c;                  /* the OVERCLOCK warning */
 
+  /* Soft background glow (components.css, section 11; on with
+     <body class="page-glow">) and frosted glass project cards (Projects).
+     Low opacity on purpose: a light tint, never neon. */
+  --color-glow-teal: rgb(15 118 110 / 0.16);
+  --color-glow-mint: rgb(20 184 166 / 0.11);
+  --color-glow-blue: rgb(96 165 250 / 0.13);
+  --color-card-glass: rgb(255 255 255 / 0.65);
+  --color-card-glass-edge: rgb(255 255 255 / 0.7);      /* thin border */
+  --color-card-glass-highlight: rgb(255 255 255 / 0.9); /* 1px line at the top */
+  --blur-card-glass: saturate(180%) blur(20px);
+  --shadow-card-glass: 0 1px 3px rgb(15 23 42 / 0.05), 0 16px 40px -12px rgb(15 52 82 / 0.18);
+  --shadow-card-glass-hover: 0 2px 6px rgb(15 23 42 / 0.06), 0 24px 52px -14px rgb(15 52 82 / 0.26);
+  --color-pill-glass: rgb(15 118 110 / 0.1);
+  --color-pill-glass-edge: rgb(255 255 255 / 0.8);
+
   /* iPhone frame around the Nannyhere screenshot (About page), CSS only */
   --color-phone-bezel: #1c1c1e;             /* dark frame */
   --color-phone-edge: #3a3a3c;              /* thin metal rim around the frame */

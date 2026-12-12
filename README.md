@@ -83,8 +83,10 @@ opened from the folder and when served from GitHub Pages.
 
 - **Look**: light mode only, inspired by iOS: a soft off-white background, white cards with
   thin borders and large rounded corners, very light shadows, and one accent colour
-  (circuit-board green, `#0f766e`). The navigation pill and the cards on top of the game are
-  translucent and blurred, with a solid fallback in browsers without `backdrop-filter`.
+  (circuit-board green, `#0f766e`). The navigation pill, the project cards and the cards on
+  top of the game are translucent and blurred, with a solid fallback in browsers without
+  `backdrop-filter`. On the Projects page a few very soft teal and blue glows sit behind
+  everything, so the frosted cards pick up a light tint.
 - **Type and icons**: the system font of each device, large bold page titles, 17px body text,
   and simple line icons drawn in inline SVG.
 - **Hardware theme**: small touches from my story about computers and AI hardware, such as

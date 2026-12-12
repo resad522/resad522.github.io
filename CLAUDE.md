@@ -43,7 +43,8 @@ the hardware / AI theme of my story, not from decoration.
 - Light mode only. Page background: soft off-white (#f5f5f7) with very faint grey texture.
 - Surfaces: white cards with a subtle 1px border, generous rounded corners (16–24px), soft and
   very light shadows. Translucent blurred surfaces (backdrop-filter, always with
-  -webkit-backdrop-filter and a solid fallback) only for the top navigation and overlays.
+  -webkit-backdrop-filter and a solid fallback) only for the top navigation, overlays and the
+  project cards (see section 6).
 - One accent color: circuit-board green (#0f766e family). No purple, no gradients on text.
 - Typography: system font stack (-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
   sans-serif). iOS-style large page titles (bold, tight). Body 17px, comfortable line height.
@@ -145,4 +146,11 @@ Use variables from tokens.css. Do not hard-code colors or radii in other files.
 - Top navigation: a centered floating "liquid glass" pill. The active page's highlight slides
   from the old link to the new one between pages with cross-document View Transitions (no
   libraries; browsers without support switch pages without the animation; off with
-  prefers-reduced-motion). The glass effect is used only on the nav (Dec 2026).
+  prefers-reduced-motion). The glass effect was first used only on the nav (Dec 2026); the
+  project cards now use it too (see below).
+- Projects page: frosted glass project cards (65% white, blur and saturate, thin light edge, top
+  highlight, wide cool shadow; solid white without backdrop-filter) and a glass "Details &
+  photos" pill, over a soft background glow: a few large, low-opacity teal/mint/blue radial
+  glows, fixed under the Vanta lines (body.page-glow, components.css section 11; on for
+  projects.html only). Owner's decision, Dec 2026: it replaces "glass only on the nav", and the
+  glows are a deliberate exception to "no gradient blobs" (kept faint, no purple, no neon).
