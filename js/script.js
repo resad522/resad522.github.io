@@ -14,7 +14,6 @@ document.addEventListener('DOMContentLoaded', function () {
   initMobileNav();
   initImageFallbacks();
   initScrollReveal();
-  initDialogs();
   setFooterYear();
 });
 
@@ -109,42 +108,6 @@ function initScrollReveal() {
 
   items.forEach(function (item) {
     observer.observe(item);
-  });
-}
-
-/* --------------------------------------------------------------------------
-   Dialogs (project details on the Projects page)
-   The buttons use the HTML command attributes (commandfor + command
-   "show-modal" or "close"), which open and close a <dialog> without any
-   script in current browsers. This adds the same behaviour for older
-   browsers, and closes a dialog when the dimmed area around it is clicked
-   if the browser does not support closedby="any".
-   -------------------------------------------------------------------------- */
-function initDialogs() {
-  const dialogs = document.querySelectorAll('dialog.dialog');
-  if (dialogs.length === 0) return;
-
-  if (!('command' in HTMLButtonElement.prototype)) {
-    document.addEventListener('click', function (event) {
-      const button = event.target.closest('button[commandfor]');
-      if (!button) return;
-      const dialog = document.getElementById(button.getAttribute('commandfor'));
-      if (!dialog || typeof dialog.showModal !== 'function') return;
-      const command = button.getAttribute('command');
-      if (command === 'show-modal' && !dialog.open) dialog.showModal();
-      if (command === 'close') dialog.close();
-    });
-  }
-
-  dialogs.forEach(function (dialog) {
-    if ('closedBy' in dialog) return;
-    dialog.addEventListener('click', function (event) {
-      if (event.target !== dialog) return;
-      const box = dialog.getBoundingClientRect();
-      const inside = event.clientX >= box.left && event.clientX <= box.right &&
-        event.clientY >= box.top && event.clientY <= box.bottom;
-      if (!inside) dialog.close();
-    });
   });
 }
 

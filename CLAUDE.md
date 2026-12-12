@@ -57,7 +57,9 @@ the hardware / AI theme of my story, not from decoration.
   "Now building", "Learning", "Goal", plus links to About, Projects and My Story.
 - About: content grouped into clean sections with large titles. Skill levels shown as simple
   bars or labels, never as fake percentages.
-- Projects: cards with cover, title, short text and tags. Details open in a native <dialog>.
+- Projects: one column of wide cards (cover left on desktop, on top on phones; eyebrow, title,
+  summary, "Details & photos" pill). Details open in an iOS-style bottom sheet (native <dialog>):
+  Photos gallery (hidden when there are no photos), About the project, optional Video.
 - Footer: light, minimal: GitHub icon + repository link + "© 2026 Rashad Asgarov".
 
 ### Vanta.js (every page)
@@ -96,12 +98,13 @@ README.md   CLAUDE.md   MY_INFO.md
 css/
   tokens.css       colors, radii, spacing, type scale, shadows, motion
   base.css         reset, typography, page layout, background
-  components.css   nav bar, footer, cards, widgets, buttons, dialog, welcome overlay
+  components.css   nav bar, footer, cards, widgets, buttons, welcome overlay
   pages/           home.css, about.css, projects.css, story.css (only what is page-specific)
 js/
   main.js          nav (mobile menu, active link), shared helpers, footer year
   welcome.js       welcome overlay (once per session)
   background.js    Vanta NET (every page)
+  projects.js      Projects page: bottom sheets and photo galleries
   story-game.js    My Story game engine
   story-levels.js  My Story levels + CONFIG
 images/
@@ -131,3 +134,5 @@ Use variables from tokens.css. Do not hard-code colors or radii in other files.
 ## 6. My decisions
 - Vanta NET background on every page (owner's decision, Dec 2026)
 - Project dialogs show no Technologies section.
+- Projects page: one column of wide cards; details in an iOS-style bottom sheet with a photo
+  gallery, "About the project" and an optional Video section (Dec 2026).
