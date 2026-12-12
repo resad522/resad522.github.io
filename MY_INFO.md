@@ -94,7 +94,12 @@ published on GitHub Pages.
    Technologies: Breadboard, transistors, resistors, LEDs, digital logic
    (Technologies are not shown on the website: the project details have no Technologies section.)
    Video: https://www.youtube.com/watch?v=R4L-VfKTRec
-2. Hour of Code – Description: [TO BE PROVIDED]
+2. Hour of Code
+   Description: We visited Lokbatan School No. 166 and gave the children an Hour of Code lesson
+   about AI and programming. We showed them how to use logic blocks to guide a character, and
+   introduced basic coding ideas with Microsoft MakeCode.
+   Technologies: Microsoft MakeCode, presentation, laptops
+   (Technologies are not shown on the website: the project details have no Technologies section.)
    Video: https://www.youtube.com/watch?v=i5em0Go1DGE
 3. Robotics – Description: [TO BE PROVIDED]
    Video: https://www.youtube.com/watch?v=eXMsBifDjJ4
