@@ -47,7 +47,7 @@
   }
 }
 
-/* Two columns of groups (skills, activities) on wide screens */
+/* Skills: two columns of groups on wide screens */
 .about-columns {
   display: grid;
   gap: var(--space-6);
@@ -60,12 +60,7 @@
   }
 }
 
-/* Groups side by side line up at the top; groups in a column keep the
-   normal space between them. */
-.about-columns > .group + .group {
-  margin-top: 0;
-}
-
+/* Groups in a column keep the normal space between them. */
 .about-stack .group + .group,
 .about-story .group + .group {
   margin-top: var(--space-6);

@@ -261,7 +261,7 @@ const CHUNKS = {
     '###########'
   ],
 
-  /* ----- Spikes (rocks in Dasta Kend, books in School, metal in the city) ----- */
+  /* ----- Spikes (rocks in Dasta, books in School, metal in the city) ----- */
   hazFloor1: [
     '########',
     '########',
@@ -893,11 +893,11 @@ const CHUNKS = {
    pixels from the start) for this world's picture in the journey view. */
 const WORLDS = [
   {
-    name: 'Dasta Kend',
-    shortName: 'Dasta Kend',
+    name: 'Dasta',
+    shortName: 'Dasta',
     postcard: 0,
     runSpeed: 120,
-    endText: 'Dasta Kend, Nakhchivan — where it started.',
+    endText: 'Dasta, Nakhchivan — where it started.',
     chunks: [
       'start', 'flat8', 'gapFloorWide', 'flat8', 'gapCeilWide', 'chipFloor', 'flat8',
       'hazFloor1', 'flat8', 'gapFloor3', 'chipCeil', 'hazCeil1', 'flat8',

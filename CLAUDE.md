@@ -108,7 +108,7 @@ Use variables from tokens.css. Do not hard-code colors or radii in other files.
 ---
 
 ## 4. The My Story game
-- Gravity-flip runner on story.html (canvas, vanilla JS). Worlds: Dasta Kend → School →
+- Gravity-flip runner on story.html (canvas, vanilla JS). Worlds: Dasta → School →
   ADA University → Inside the PC (Overclock + AI chip finale).
 - Do not change the game's mechanics or levels unless I ask. Restyling the page around the
   canvas (title, buttons, results screen) to match the design is allowed.
